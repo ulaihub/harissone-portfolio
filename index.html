@@ -517,9 +517,9 @@ footer a:hover{color:var(--ink)}
 .pcard[hidden]{display:none}
 .pc-copy{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(26px,3.4vw,48px);min-height:0}
 .pc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.pc-num{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(255,255,255,.35)}
+.pc-num{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(255,255,255,.35);white-space:nowrap;flex:none}
 .pc-num b{color:#f2f2f4}.pc-num i{font-style:normal}
-.pc-tag{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;white-space:nowrap}
+.pc-tag{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .pc-main h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(46px,6.2vw,104px);line-height:.92;letter-spacing:-.005em;color:#efeee9}
 .pc-line{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.02em;margin-top:16px;color:#e9e7e1}
 .pc-desc{margin-top:16px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.62);max-width:520px}
@@ -816,6 +816,7 @@ a.pbtn{transition:transform .4s var(--ease)}a.pbtn:hover{transform:translateY(-2
         <div class="cats rv" role="tablist" aria-label="Categories">
           <button class="on" data-cat="all" data-fr="Tous">All</button>
           <button data-cat="web" data-fr="Sites web">Websites</button>
+          <button data-cat="app" data-fr="Applications web">Web apps</button>
           <button data-cat="design" data-fr="Design graphique">Graphic design</button>
         </div>
       </div>
@@ -838,6 +839,26 @@ a.pbtn{transition:transform .4s var(--ease)}a.pbtn:hover{transform:translateY(-2
         <div class="pc-media">
           <img src="assets/work-web.jpg" alt="NFM Avocats Associés website: home, awards and practice areas" loading="lazy">
           <a class="pc-open" href="https://nfmavocats.com/" target="_blank" rel="noopener"><span data-fr="OUVRIR NFM">OPEN NFM</span> <svg><use href="#arrow-ur"/></svg></a>
+        </div>
+      </article>
+
+      <article class="pcard" data-cat="app" style="--panel:radial-gradient(120% 90% at 70% 20%,#1aa3ff,#0b4fa8 60%,#06214a);--hi:#5cc8ff">
+        <div class="pc-copy">
+          <div class="pc-top"><span class="pc-num"><b>02</b> / <i class="pc-total">03</i></span><span class="pc-tag" data-fr="App web · React + Laravel">Web app · React + Laravel</span></div>
+          <div class="pc-main">
+            <h3>BYTESDESK</h3>
+            <p class="pc-line" data-fr="Le support IT de votre entreprise, centralisé.">Your company’s IT support, centralized.</p>
+            <p class="pc-desc" data-fr="BytesDesk est la plateforme de support informatique de Bytes-Corp : tickets avec suivi des délais (SLA), gestion des tâches en Kanban et pointage du personnel par QR code et géolocalisation. Trois profils (client sans compte, technicien, administrateur), des notifications par e-mail, des statistiques et des rapports PDF, en français et en anglais. J’ai travaillé sur le front-end en React de cette application Laravel.">BytesDesk is Bytes-Corp’s IT support platform: tickets with deadline (SLA) tracking, Kanban task management and staff check-in by QR code and geolocation. Three profiles (customer with no account, technician, administrator), email notifications, statistics and PDF reports, in French and English. I worked on the React front-end of this Laravel application.</p>
+          </div>
+          <div class="pc-btns">
+            <a class="pbtn hi" href="https://bytesdesk.com/" target="_blank" rel="noopener"><span data-fr="Voir l’app">See the app</span> <svg><use href="#arrow-ur"/></svg></a>
+            <span class="pbtn">React · Laravel</span>
+            <span class="pbtn">Front-end</span>
+          </div>
+        </div>
+        <div class="pc-media">
+          <img src="assets/work-bytesdesk.jpg" alt="BytesDesk web app: home page, modules and how it works" loading="lazy">
+          <a class="pc-open" href="https://bytesdesk.com/" target="_blank" rel="noopener"><span data-fr="OUVRIR BYTESDESK">OPEN BYTESDESK</span> <svg><use href="#arrow-ur"/></svg></a>
         </div>
       </article>
 
