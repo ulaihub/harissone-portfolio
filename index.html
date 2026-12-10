@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0b0b0c;
@@ -500,7 +500,48 @@ footer a:hover{color:var(--ink)}
 .lang-btn{font-weight:600;letter-spacing:.06em;cursor:pointer}
 .big-glyph{width:min(340px,80%)}
 .big-glyph svg{fill:#e6e6ec;stroke:none}
-@media (max-width:900px){ .case p + p{display:none} }
+/* work: project cards that stack on scroll */
+.stackwork{background:#0b0b0d;color:#f2f2f4;border-radius:var(--radius);margin-top:40px;padding-bottom:14vh}
+.stackwork .work-intro{padding:120px 0 50px}
+.stackwork .h2{color:#f5f5f7}
+.stackwork .eyebrow{color:rgba(255,255,255,.6)}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats button{font:600 12px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#d8d8de;background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:12px 16px;cursor:pointer;transition:background .3s,color .3s}
+.cats button:hover{border-color:rgba(255,255,255,.4)}
+.cats button.on{background:#f2f2f4;color:#0b0b0d;border-color:#f2f2f4}
+.stack{padding:0 var(--gutter)}
+.pcard{--s:1;--b:1;position:sticky;top:calc(84px + var(--i,0) * 26px);height:min(76vh,700px);margin:0 auto 9vh;max-width:1400px;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-radius:30px;overflow:hidden;
+  background:#151518;border:1px solid rgba(255,255,255,.08);box-shadow:0 -30px 80px -30px rgba(0,0,0,.85);
+  transform:scale(var(--s));transform-origin:50% 0;filter:brightness(var(--b));will-change:transform}
+.pcard[hidden]{display:none}
+.pc-copy{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(26px,3.4vw,48px);min-height:0}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pc-num{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(255,255,255,.35)}
+.pc-num b{color:#f2f2f4}.pc-num i{font-style:normal}
+.pc-tag{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;white-space:nowrap}
+.pc-main h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(46px,6.2vw,104px);line-height:.92;letter-spacing:-.005em;color:#efeee9}
+.pc-line{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.02em;margin-top:16px;color:#e9e7e1}
+.pc-desc{margin-top:16px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.62);max-width:520px}
+.pc-btns{display:flex;flex-wrap:wrap;gap:10px}
+.pbtn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;background:#ecebe6;color:#0b0b0d;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.pbtn.hi{background:var(--hi);color:#120d06}
+.pbtn svg{width:14px;height:14px}
+a.pbtn{transition:transform .4s var(--ease)}a.pbtn:hover{transform:translateY(-2px)}
+.pc-media{position:relative;background:var(--panel);overflow:hidden;min-height:0}
+.pc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.06 - (1 - var(--s)) * .4))}
+.pc-open{position:absolute;top:22px;right:22px;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;background:#f2f1ec;color:#0b0b0d;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.pc-open svg{width:14px;height:14px}
+@media (max-width:900px){
+  .stackwork .work-intro{padding:80px 0 34px}
+  .pcard{grid-template-columns:1fr;grid-template-rows:40% minmax(0,1fr);height:min(84svh,760px);top:calc(64px + var(--i,0) * 16px)}
+  .pc-media{order:-1}
+  .pc-desc{display:none}
+  .pc-open{top:14px;right:14px;height:38px;padding:0 14px}
+  .pbtn{height:40px;padding:0 14px}
+}
+@media (max-width:560px){ .pc-btns .pbtn:not(.hi){display:none} }
+@media (prefers-reduced-motion:reduce){ .pcard{transform:none;filter:none} }
 </style>
 <body>
 
@@ -764,46 +805,62 @@ footer a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <!-- ═════════ WORK ═════════ -->
-  <div class="wrap" id="work">
-    <section class="work-intro">
-      <div class="rv">
-        <span class="eyebrow"><i class="dot"></i><span data-fr="Projets choisis">Selected work</span></span>
-        <h2 class="h2" data-fr="Des sites et des visuels faits pour de vraies entreprises.">Websites and visuals, made for real businesses.</h2>
+  <!-- ═════════ WORK · stacked project cards ═════════ -->
+  <section class="stackwork" id="work">
+    <div class="wrap">
+      <div class="work-intro">
+        <div class="rv">
+          <span class="eyebrow"><i class="dot"></i><span data-fr="Projets choisis">Selected work</span></span>
+          <h2 class="h2" data-fr="Des sites et des visuels faits pour de vraies entreprises.">Websites and visuals, made for real businesses.</h2>
+        </div>
+        <div class="cats rv" role="tablist" aria-label="Categories">
+          <button class="on" data-cat="all" data-fr="Tous">All</button>
+          <button data-cat="web" data-fr="Sites web">Websites</button>
+          <button data-cat="design" data-fr="Design graphique">Graphic design</button>
+        </div>
       </div>
-      <p class="rv" data-fr="Les deux faces de mon travail : les sites que je développe et les visuels que je crée.">Two sides of what I do: the websites I build and the graphics I design.</p>
-    </section>
-  </div>
+    </div>
+    <div class="stack" id="stack">
+      <article class="pcard" data-cat="web" style="--panel:radial-gradient(120% 90% at 70% 20%,#4a3a26,#1c150d 70%);--hi:#c9a36b">
+        <div class="pc-copy">
+          <div class="pc-top"><span class="pc-num"><b>01</b> / <i class="pc-total">02</i></span><span class="pc-tag" data-fr="Site web · WordPress">Website · WordPress</span></div>
+          <div class="pc-main">
+            <h3>NFM AVOCATS</h3>
+            <p class="pc-line" data-fr="Votre sécurité juridique en Afrique, mise en page.">Legal certainty in Africa, put on a page.</p>
+            <p class="pc-desc" data-fr="NFM Avocats Associés, fondé en 2001 à Douala, est un cabinet de premier plan en droit des affaires, classé par Chambers, Legal 500 et Leaders League. Chez Bytes-corp, j’ai conçu et développé son site sous WordPress : une vitrine noir et or, bilingue français/anglais, avec neuf domaines d’expertise, l’équipe, les carrières, des publications sur les arrêts CCJA et un formulaire pour demander des textes de lois.">NFM Avocats Associés, founded in 2001 in Douala, is a leading business law firm ranked by Chambers, Legal 500 and Leaders League. At Bytes-corp I designed and built its WordPress site: a black-and-gold showcase in French and English, with nine practice areas, the team, careers, publications on CCJA rulings and a form to request law texts.</p>
+          </div>
+          <div class="pc-btns">
+            <a class="pbtn hi" href="https://nfmavocats.com/" target="_blank" rel="noopener"><span data-fr="Voir le site">Visit the site</span> <svg><use href="#arrow-ur"/></svg></a>
+            <span class="pbtn" data-fr="Bilingue FR / EN">Bilingual FR / EN</span>
+            <span class="pbtn" data-fr="Projet client">Client project</span>
+          </div>
+        </div>
+        <div class="pc-media">
+          <img src="assets/work-web.jpg" alt="NFM Avocats Associés website: home, awards and practice areas" loading="lazy">
+          <a class="pc-open" href="https://nfmavocats.com/" target="_blank" rel="noopener"><span data-fr="OUVRIR NFM">OPEN NFM</span> <svg><use href="#arrow-ur"/></svg></a>
+        </div>
+      </article>
 
-  <section class="case" id="case-web" style="--bg:#f4efe7;--fg:#1d1710;--halo:radial-gradient(circle,#b8925f,transparent 70%);--shadow:rgba(90,60,20,.55)">
-    <div class="stick">
-      <div class="copyc">
-        <div class="num">01 / 02</div>
-        <h3>NFM Avocats</h3>
-        <div class="cat" data-fr="Cabinet d’avocats d’affaires, Douala · WordPress">Business law firm, Douala · WordPress</div>
-        <p data-fr="NFM Avocats Associés, fondé en 2001, est un cabinet de premier plan en droit des affaires, classé par Chambers, Legal 500 et Leaders League. J’ai conçu et développé son site sous WordPress chez Bytes-corp : une vitrine sobre, noir et or, à la hauteur de sa réputation.">NFM Avocats Associés, founded in 2001, is a leading business law firm in Cameroon, ranked by Chambers, Legal 500 and Leaders League. At Bytes-corp I designed and built its website in WordPress: a sober black-and-gold showcase that lives up to its reputation.</p>
-        <p data-fr="Un site entièrement bilingue français/anglais : présentation du cabinet et de ses distinctions, neuf domaines d’expertise (arbitrage, banque et finance, fusions-acquisitions, contentieux…), l’équipe, les carrières, des publications comme les rapports statistiques des arrêts CCJA, et un formulaire pour demander des textes de lois camerounais et des arrêts CCJA.">Fully bilingual in French and English: the firm and its awards, nine practice areas (arbitration, banking and finance, M&amp;A, litigation…), the team, careers, publications such as statistical reports on CCJA rulings, and a form to request Cameroonian law texts and CCJA rulings.</p>
-        <div class="chips"><span>WordPress</span><span data-fr="Design web">Web design</span><span data-fr="Bilingue FR / EN">Bilingual FR / EN</span><span data-fr="Projet client">Client project</span><a href="https://nfmavocats.com/" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:#1d1710;color:#fff" data-fr="Voir le site ↗">Visit the site ↗</a></div>
-      </div>
-      <div class="media"><div class="halo"></div><div class="vcard"><img src="assets/work-web.jpg" alt="NFM Avocats Associés website, home page" loading="lazy"></div></div>
-      <div class="progress"><i></i></div>
+      <article class="pcard" data-cat="design" style="--panel:radial-gradient(120% 90% at 70% 20%,#ff5fc8,#5b2bd6 60%,#1b1033);--hi:#ff8ad8">
+        <div class="pc-copy">
+          <div class="pc-top"><span class="pc-num"><b>02</b> / <i class="pc-total">02</i></span><span class="pc-tag" data-fr="Design graphique">Graphic design</span></div>
+          <div class="pc-main">
+            <h3 data-fr="VISUELS">VISUALS</h3>
+            <p class="pc-line" data-fr="Donner un visage aux marques.">Giving brands a face.</p>
+            <p class="pc-desc" data-fr="Des visuels créés pour des marques et des entreprises : identités, infographies et contenus pour les réseaux sociaux.">Visuals designed for brands and businesses: identities, graphics and social media content.</p>
+          </div>
+          <div class="pc-btns">
+            <a class="pbtn hi" href="https://www.instagram.com/winterflye/" target="_blank" rel="noopener"><span data-fr="Voir sur Instagram">See on Instagram</span> <svg><use href="#arrow-ur"/></svg></a>
+            <span class="pbtn" data-fr="Identité">Branding</span>
+            <span class="pbtn" data-fr="Réseaux sociaux">Social media</span>
+          </div>
+        </div>
+        <div class="pc-media">
+          <img src="assets/work-design.jpg" alt="Graphic design work" loading="lazy">
+        </div>
+      </article>
     </div>
   </section>
-
-  <section class="case" id="case-design" style="--bg:#fbeefa;--fg:#22122a;--halo:radial-gradient(circle,#ff5fc8,#6f7dff 55%,transparent 72%);--shadow:rgba(200,60,170,.45)">
-    <div class="stick">
-      <div class="copyc">
-        <div class="num">02 / 02</div>
-        <h3 data-fr="Design graphique">Graphic design</h3>
-        <div class="cat" data-fr="Identité visuelle et infographie">Visual identity &amp; graphics</div>
-        <p data-fr="Des visuels créés pour donner un visage aux marques et aux entreprises.">Visuals designed to give brands and businesses a face.</p>
-        <div class="chips"><span data-fr="Infographie">Graphics</span><span data-fr="Identité">Branding</span><span data-fr="Réseaux sociaux">Social media</span></div>
-      </div>
-      <div class="media"><div class="halo"></div><div class="vcard"><img src="assets/work-design.jpg" alt="Graphic design work" loading="lazy"></div></div>
-      <div class="progress"><i></i></div>
-    </div>
-  </section>
-
 
   <!-- ═════════ SERVICES ═════════ -->
   <div class="wrap">
@@ -1446,6 +1503,32 @@ footer a:hover{color:var(--ink)}
     const r = c.getBoundingClientRect();
     c.style.setProperty('--mx', (e.clientX-r.left)+'px'); c.style.setProperty('--my', (e.clientY-r.top)+'px');
   }));
+
+  /* ───────── work: cards stack, category filter ───────── */
+  const cards = [...document.querySelectorAll('.pcard')];
+  function renumber(){
+    const vis = cards.filter(c => !c.hidden), n = String(vis.length).padStart(2,'0');
+    vis.forEach((c,i) => { c.style.setProperty('--i', i); c.querySelector('.pc-num b').textContent = String(i+1).padStart(2,'0'); c.querySelector('.pc-total').textContent = n; });
+  }
+  document.querySelectorAll('.cats button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.cats button').forEach(x => x.classList.toggle('on', x===b));
+    cards.forEach(c => { c.hidden = b.dataset.cat !== 'all' && c.dataset.cat !== b.dataset.cat; });
+    renumber(); stackFx();
+  }));
+  let stTick = false;
+  function stackFx(){
+    stTick = false;
+    const vis = cards.filter(c => !c.hidden);
+    vis.forEach((c,i) => {
+      const nx = vis[i+1];
+      let k = 0;
+      if (nx && !reduce){ const top = parseFloat(getComputedStyle(nx).top)||0; k = clamp01(1 - (nx.getBoundingClientRect().top - top) / (innerHeight*.8)); }
+      c.style.setProperty('--s', (1 - k*.06).toFixed(4)); c.style.setProperty('--b', (1 - k*.45).toFixed(3));
+    });
+  }
+  addEventListener('scroll', () => { if(!stTick){ stTick = true; requestAnimationFrame(stackFx); } }, {passive:true});
+  addEventListener('resize', stackFx);
+  renumber(); stackFx();
 
   langHooks.push(() => { tick(); lbl.textContent = slides()[si][0]; ttl.textContent = slides()[si][1]; });
   applyLang();
