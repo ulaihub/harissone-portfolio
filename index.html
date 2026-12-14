@@ -578,6 +578,7 @@ a.pbtn{transition:transform .4s var(--ease)}a.pbtn:hover{transform:translateY(-2
       </nav>
       <div class="nav-right">
         <div class="pill-glass time"><span class="k">Douala</span><b id="clock">4:30pm</b><i class="sep"></i><b id="date">10 December, 2026</b></div>
+        <button class="pill-glass theme-btn" id="themeBtn" aria-label="Theme"><svg viewBox="0 0 24 24" class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" class="i-sun"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
         <button class="pill-glass lang-btn" id="langBtn" aria-label="Passer en français">FR</button>
         <button class="pill-glass menu-btn" id="openMenu"><svg viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>MENU</button>
       </div>
@@ -1031,6 +1032,162 @@ addEventListener('keydown',e=>{if(g.hidden)return;if(e.key==='Escape')close();if
     </footer>
   </div>
 </main>
+
+<!-- ═════════ THEME + TERMINAL ═════════ -->
+<button class="term-pill" id="termPill" type="button"><span class="tp-ic">&gt;_</span><span>TERMINAL</span><kbd id="termKbd">⌘K</kbd></button>
+<div class="term" id="term" hidden role="dialog" aria-modal="true" aria-label="Terminal">
+  <div class="term-win">
+    <div class="term-top"><i class="on"></i><i></i><i></i><span>visitor@harissone: ~</span><button type="button" class="term-esc">ESC</button></div>
+    <div class="term-out" id="termOut" aria-live="polite"></div>
+    <div class="term-chips" id="termChips"></div>
+    <form class="term-in" id="termForm" autocomplete="off"><span>❯</span><input id="termInput" spellcheck="false" aria-label="Command"></form>
+  </div>
+</div>
+<style>
+/* ---- dark theme ---- */
+.theme-btn{width:44px;padding:0;display:grid;place-items:center}
+.theme-btn svg{width:18px;height:18px}
+.theme-btn .i-sun{display:none}
+html[data-theme=dark] .theme-btn .i-sun{display:block}
+html[data-theme=dark] .theme-btn .i-moon{display:none}
+html[data-theme=dark]{color-scheme:dark;--ink:#f4f4f6;--ink-2:#b4b4bd;--muted:#8a8a94;--line:rgba(255,255,255,.12);--paper:#0b0b0e;--soft:#17171c}
+html[data-theme=dark] .hero{background:radial-gradient(120% 90% at 50% 8%,#2a2a33 0%,#141419 55%,#0b0b0e 100%)}
+html[data-theme=dark] .portrait img{filter:grayscale(1) contrast(1.1) brightness(.85)}
+html[data-theme=dark] .btn-dark{background:#fff;color:#0b0b0e}
+html[data-theme=dark] .btn-dark .arr{background:#0b0b0e;color:#fff}
+html[data-theme=dark] .btn-line .arr{background:#fff;color:#0b0b0e}
+html[data-theme=dark] .pill-glass{background:rgba(255,255,255,.08);color:#f4f4f6;border-color:rgba(255,255,255,.14)}
+html[data-theme=dark] #ch-2019{--bg:#121218!important;--fg:#f4f4f6!important}
+html[data-theme=dark] #ch-2024{--bg:#0a1424!important;--fg:#e8f1fb!important}
+html[data-theme=dark] .card-glass{background:rgba(30,30,36,.72);color:#f4f4f6;border-color:rgba(255,255,255,.12)}
+html[data-theme=dark] .arrows button{background:rgba(255,255,255,.1);color:#fff}
+html[data-theme=dark] .bars i{background:rgba(255,255,255,.25)}html[data-theme=dark] .bars i.on{background:#fff}
+html[data-theme=dark] .menu{background:#0b0b0e;color:#f4f4f6}
+/* light theme: the work section goes light too, so the two themes really differ */
+html:not([data-theme=dark]) .stackwork{background:#f4f4f6;color:#0b0b0c}
+html:not([data-theme=dark]) .stackwork .work-intro p,html:not([data-theme=dark]) .stackwork .eyebrow{color:#3a3a3d}
+html:not([data-theme=dark]) .stackwork .cats button{color:#0b0b0c;border-color:rgba(0,0,0,.15)}
+html:not([data-theme=dark]) .stackwork .cats button.on{background:#0b0b0c;color:#fff}
+html:not([data-theme=dark]) .pcard{background:#fff;color:#0b0b0c;border-color:rgba(0,0,0,.08);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+html:not([data-theme=dark]) .pcard .pc-desc,html:not([data-theme=dark]) .pcard .pc-num{color:#5a5a60}
+html:not([data-theme=dark]) .pcard .pc-tag{border-color:rgba(0,0,0,.15);color:#0b0b0c}
+html:not([data-theme=dark]) .pcard .pbtn:not(.hi){background:#f0f0f2;color:#0b0b0c}
+html{transition:background-color .4s}
+
+/* ---- terminal ---- */
+.term-pill{position:fixed;left:20px;bottom:20px;z-index:150;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(18,18,22,.86);backdrop-filter:blur(12px);color:#e9e9ee;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s}
+.term-pill:hover{transform:translateY(-2px)}
+.term-pill .tp-ic{color:#b6f36a;letter-spacing:0}
+.term-pill kbd{font:inherit;letter-spacing:.05em;color:#9a9aa3;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:5px 7px}
+.term{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:16px}
+.term[hidden]{display:none}
+.term-win{width:min(960px,100%);height:min(640px,86vh);display:flex;flex-direction:column;background:#0e0e11;color:#d8d8de;border:1px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-shadow:0 40px 120px rgba(0,0,0,.5);animation:tin .35s cubic-bezier(.22,1,.36,1)}
+@keyframes tin{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.term-top{display:flex;align-items:center;gap:8px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.08);color:#8d8d96}
+.term-top i{width:13px;height:13px;border-radius:50%;background:#3a3a40}.term-top i.on{background:#b6f36a}
+.term-top span{margin-left:14px;flex:1}
+.term-esc{background:none;border:0;color:#8d8d96;font:inherit;letter-spacing:.12em;cursor:pointer}
+.term-out{flex:1;overflow:auto;padding:22px 28px}
+.term-out .l{white-space:pre-wrap;word-break:break-word}
+.term-out .cmd{color:#fff;margin-top:14px}.term-out .cmd::before{content:"❯ ";color:#b6f36a}
+.term-out .dim{color:#8d8d96}.term-out b{color:#fff}
+.term-out a,.term-out .k{color:#d7f7a8;text-decoration:underline;text-decoration-color:#b6f36a;text-underline-offset:5px;cursor:pointer}
+.term-out .row{display:grid;grid-template-columns:3ch minmax(0,22ch) 1fr;gap:16px}
+.term-out .row span:first-child{color:#6c6c75}
+.term-chips{display:flex;gap:10px;flex-wrap:wrap;padding:14px 28px;border-top:1px solid rgba(255,255,255,.08)}
+.term-chips button{background:none;border:1px solid rgba(255,255,255,.16);color:#e9e9ee;border-radius:999px;padding:9px 18px;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.term-chips button:hover{border-color:#b6f36a;color:#b6f36a}
+.term-in{display:flex;gap:10px;padding:14px 28px 22px;color:#b6f36a}
+.term-in input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;caret-color:#b6f36a}
+.term-in input::placeholder{color:#6c6c75}
+html:not([data-theme=dark]) .term-win{background:#fbfbfc;color:#3a3a3d;border-color:rgba(0,0,0,.1)}
+html:not([data-theme=dark]) .term-top,html:not([data-theme=dark]) .term-chips{border-color:rgba(0,0,0,.08)}
+html:not([data-theme=dark]) .term-out .cmd,html:not([data-theme=dark]) .term-out b,html:not([data-theme=dark]) .term-in input{color:#0b0b0c}
+html:not([data-theme=dark]) .term-out a,html:not([data-theme=dark]) .term-out .k{color:#3d8a00}
+html:not([data-theme=dark]) .term-chips button{color:#0b0b0c;border-color:rgba(0,0,0,.15)}
+html:not([data-theme=dark]) .term-in,html:not([data-theme=dark]) .term-out .cmd::before{color:#3d8a00}
+@media(max-width:600px){.term-pill{left:12px;bottom:12px;padding:9px 10px 9px 14px}.term-pill kbd{display:none}.term-win{height:88vh;font-size:13.5px}.term-out{padding:16px}.term-out .row{grid-template-columns:3ch 1fr}.term-out .row span:last-child{grid-column:2;margin-top:-6px;color:#8d8d96}.term-chips{padding:10px 16px;gap:6px}.term-chips button{padding:8px 12px}.term-in{padding:12px 16px 16px}}
+@media(prefers-reduced-motion:reduce){.term-win{animation:none}}
+</style>
+<script>
+(()=>{
+/* ---- theme ---- */
+const root=document.documentElement;
+let theme=(()=>{try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')return t}catch(e){}return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();
+const setTheme=t=>{theme=t;root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}const b=document.getElementById('themeBtn');if(b)b.setAttribute('aria-label',t==='dark'?'Light theme':'Dark theme')};
+setTheme(theme);
+document.getElementById('themeBtn').onclick=()=>setTheme(theme==='dark'?'light':'dark');
+
+/* ---- terminal ---- */
+const T=document.getElementById('term'),out=document.getElementById('termOut'),inp=document.getElementById('termInput'),chips=document.getElementById('termChips');
+const fr=()=>root.lang==='fr';
+if(!/Mac|iPhone|iPad/.test(navigator.platform))document.getElementById("termKbd").textContent="Ctrl K";
+const t=(e,f)=>fr()?f:e;
+const WA='https://wa.me/237654500855';
+const go=id=>{close();setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),150)};
+const projects=[
+ ['NFM Avocats',()=>t('Website · WordPress','Site web · WordPress'),'https://nfmavocats.com/'],
+ ['BytesDesk',()=>t('Web app · React + Laravel','App web · React + Laravel'),'https://bytesdesk.com/'],
+ ['Eureka',()=>t('Graphic design · 17 visuals','Design graphique · 17 visuels'),'#gal:eureka'],
+ ['Ecard',()=>t('Graphic design · 14 visuals','Design graphique · 14 visuels'),'#gal:ecard'],
+ ['Bytes-Corp',()=>t('Graphic design · 6 visuals','Design graphique · 6 visuels'),'#gal:bytes'],
+ ['Speed High-Tech',()=>t('Graphic design · 1 visual','Design graphique · 1 visuel'),'#gal:speed']];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const line=(h,c='l')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight;return d};
+const link=(label,run)=>`<span class="k" data-run="${esc(run)}">${label}</span>`;
+const C={
+ help:()=>[['work',t('projects','projets')],['about',t('who I am','qui je suis')],['services',t('what I do','ce que je fais')],['stack',t('my tools','mes outils')],['socials',t('where to find me','où me trouver')],['hire',t('start a project on WhatsApp','lancer un projet sur WhatsApp')],['open &lt;n&gt;',t('open project n','ouvrir le projet n')],['theme',t('light / dark','clair / sombre')],['lang',t('français / english','english / français')],['ask &lt;question&gt;',t('ask me anything','posez une question')],['clear',t('clear the screen','effacer l’écran')]].forEach(([c,d])=>line(`<div class="row"><span></span><span>${link(c,c.split(' ')[0])}</span><span class="dim">${d}</span></div>`)),
+ work:()=>{projects.forEach((p,i)=>line(`<div class="row"><span>${String(i+1).padStart(2,'0')}</span><span>${link(p[0],'open '+(i+1))}</span><span class="dim">${p[1]()}</span></div>`));line(t('<span class="dim">Type</span> open 2 <span class="dim">or click a name.</span>','<span class="dim">Tapez</span> open 2 <span class="dim">ou cliquez sur un nom.</span>'))},
+ open:a=>{const n=parseInt(a,10);const p=projects[n-1]||projects.find(x=>x[0].toLowerCase().startsWith((a||'').toLowerCase()));if(!a||!p)return line(t('Usage: open 1 … open 6','Utilisation : open 1 … open 6'),'dim');
+   line(t('Opening ','Ouverture de ')+'<b>'+p[0]+'</b>…','dim');
+   if(p[2].startsWith('#gal:')){close();const b=document.querySelector(`[data-gal-open="${p[2].slice(5)}"]`);setTimeout(()=>b&&b.click(),120)}else window.open(p[2],'_blank','noopener')},
+ about:()=>line(t('<b>Harissone Fares</b>, software engineer &amp; designer in Douala, Cameroon.\nI design and build mobile and web apps for businesses, and the visuals that go with them.','<b>Harissone Fares</b>, ingénieur logiciel et designer à Douala, au Cameroun.\nJe conçois et développe des apps mobiles et web pour les entreprises, et les visuels qui vont avec.')),
+ services:()=>{line(t('Mobile apps · Web apps · Websites · UI/UX design · Graphic design · Maintenance','Apps mobiles · Apps web · Sites web · Design UI/UX · Design graphique · Maintenance'));line(link(t('→ see the services section','→ voir la section services'),'goto services'))},
+ stack:()=>line('Flutter · Kotlin · React · Laravel · WordPress · Figma · Photoshop · Illustrator'),
+ socials:()=>[['Instagram','https://www.instagram.com/winterflye/','@winterflye'],['LinkedIn','https://www.linkedin.com/in/harissone','in/harissone'],['GitHub','https://github.com/harissonefares','harissonefares'],['WhatsApp',WA,'+237 654 50 08 55']].forEach(([n,u,h])=>line(`<div class="row"><span></span><span>${n}</span><span><a href="${u}" target="_blank" rel="noopener">${h}</a></span></div>`)),
+ hire:()=>{line(t('Great! Opening WhatsApp with a message ready…','Super ! J’ouvre WhatsApp avec un message prêt…'));window.open(WA+'?text='+encodeURIComponent(t('Hello Harissone, I saw your portfolio and I have a project: ','Bonjour Harissone, j’ai vu votre portfolio et j’ai un projet : ')),'_blank','noopener')},
+ theme:()=>{setTheme(theme==='dark'?'light':'dark');line(t('Theme: ','Thème : ')+'<b>'+(theme==='dark'?t('dark','sombre'):t('light','clair'))+'</b>','dim')},
+ lang:()=>{document.getElementById('langBtn').click();line(t('Language: English','Langue : français'),'dim')},
+ goto:a=>{const m={work:'work',services:'services',contact:'contact',about:'prologue',story:'ch-2019',top:'hero'};go(m[a]||'hero')},
+ clear:()=>{out.innerHTML=''},
+ whoami:()=>line(t('a visitor with good taste 👀','un visiteur qui a du goût 👀')),
+ sudo:()=>line(t('Nice try. Permission granted only after a coffee ☕ → type hire','Bien tenté. Accès accordé seulement après un café ☕ → tapez hire'),'dim'),
+ ask:q=>answer(q||'')
+};
+/* small offline assistant: keyword answers, no data leaves the page */
+const A=[
+ [/prix|tarif|co[uû]t|combien|price|cost|budget|devis|quote/i,()=>t('Every project is different. Tell me what you need and I’ll send a free quote. → type hire','Chaque projet est différent. Dites-moi ce qu’il vous faut et je vous envoie un devis gratuit. → tapez hire')],
+ [/d[ée]lai|temps|combien de temps|how long|time|deadline/i,()=>t('A showcase site usually takes a few weeks, an app longer. We set the dates together at the start.','Un site vitrine prend en général quelques semaines, une app un peu plus. On fixe les dates ensemble au départ.')],
+ [/flutter|mobile|android|ios|app/i,()=>t('Yes: I build mobile apps with Flutter and Kotlin, and web apps with React and Laravel. → type work','Oui : je fais des apps mobiles avec Flutter et Kotlin, et des apps web avec React et Laravel. → tapez work')],
+ [/site|web|wordpress/i,()=>t('Yes: websites in WordPress or custom code, bilingual if needed. Example: NFM Avocats → type open 1','Oui : des sites WordPress ou sur mesure, bilingues si besoin. Exemple : NFM Avocats → tapez open 1')],
+ [/logo|affiche|flyer|visuel|design|graph|poster/i,()=>t('Yes: posters, social media visuals and branding. 38 examples here → type work','Oui : affiches, visuels pour les réseaux sociaux et identité visuelle. 38 exemples ici → tapez work')],
+ [/o[uù]|where|douala|cameroun|cameroon|remote|distance/i,()=>t('I’m based in Douala, Cameroon, and I work remotely with clients anywhere.','Je suis à Douala, au Cameroun, et je travaille à distance avec des clients partout.')],
+ [/dispo|available|libre|freelance|embauche|hire|travailler/i,()=>t('Yes, I’m open to new projects. → type hire','Oui, je suis disponible pour de nouveaux projets. → tapez hire')],
+ [/contact|whatsapp|t[ée]l[ée]phone|phone|joindre|mail/i,()=>t('The fastest way is WhatsApp: +237 654 50 08 55 → type hire','Le plus rapide, c’est WhatsApp : +237 654 50 08 55 → tapez hire')],
+ [/bonjour|salut|hello|hi\b|hey/i,()=>t('Hello! 👋 Ask me about prices, delays, apps, websites or design.','Bonjour ! 👋 Demandez-moi les prix, les délais, les apps, les sites ou le design.')]];
+function answer(q){if(!q.trim())return line(t('Ask a question, e.g. ask how long does a website take?','Posez une question, par ex. ask combien de temps pour un site ?'),'dim');const r=A.find(([re])=>re.test(q));line(r?r[1]():t('I don’t know that one yet. The best is to ask me directly → type hire','Je n’ai pas encore la réponse. Le mieux est de me demander directement → tapez hire'))}
+function run(raw){const v=raw.trim();if(!v)return;line(esc(v),'cmd');hist.push(v);hi=hist.length;
+ const [c,...r]=v.split(/\s+/);const k=c.toLowerCase();const a=r.join(' ');
+ if(C[k])return C[k](a);
+ const al={aide:'help',projets:'work',projects:'work',apropos:'about',contact:'hire',reseaux:'socials',outils:'stack',theme:'theme',langue:'lang',cls:'clear'};
+ if(al[k])return C[al[k]](a);
+ /* anything else looks like a question */
+ if(v.length>3)return answer(v);
+ line(t(`command not found: ${esc(k)}. Type help.`,`commande inconnue : ${esc(k)}. Tapez help.`),'dim')}
+const hist=[];let hi=0;
+function intro(){out.innerHTML='';line(t('<b>Harissone terminal: the whole portfolio, by keyboard.</b>','<b>Terminal Harissone : tout le portfolio, au clavier.</b>'));line(t('Type <span class="k" data-run="help">help</span>, ask a question, or tap a command below.','Tapez <span class="k" data-run="help">help</span>, posez une question, ou touchez une commande ci-dessous.'),'dim');run('work')}
+function chipsDraw(){chips.innerHTML=['help','work','about','socials','ask','theme','hire'].map(c=>`<button type="button" data-run="${c}">${c}</button>`).join('');inp.placeholder=t('type a command or a question…','tapez une commande ou une question…')}
+function open(){T.hidden=false;document.body.style.overflow='hidden';chipsDraw();if(!out.childElementCount)intro();setTimeout(()=>inp.focus(),50)}
+function close(){T.hidden=true;document.body.style.overflow=''}
+T.addEventListener('click',e=>{const r=e.target.closest('[data-run]');if(r){const c=r.dataset.run;if(c==='ask'){inp.value='ask ';inp.focus();return}run(c);inp.focus();return}if(e.target===T)close()});
+document.getElementById('termPill').onclick=open;T.querySelector('.term-esc').onclick=close;
+document.getElementById('termForm').onsubmit=e=>{e.preventDefault();run(inp.value);inp.value=''};
+inp.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hi>0){inp.value=hist[--hi];e.preventDefault()}if(e.key==='ArrowDown'){inp.value=hi<hist.length-1?hist[++hi]:(hi=hist.length,'');e.preventDefault()}
+ if(e.key==='Tab'){const m=Object.keys(C).filter(k=>k.startsWith(inp.value.toLowerCase()));if(m.length===1)inp.value=m[0]+' ';e.preventDefault()}});
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();T.hidden?open():close()}else if(e.key==='Escape'&&!T.hidden)close()});
+new MutationObserver(()=>{if(!T.hidden)chipsDraw()}).observe(root,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 
 <script>
 (() => {
