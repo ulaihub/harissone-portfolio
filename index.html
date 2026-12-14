@@ -599,7 +599,7 @@ a.pbtn{transition:transform .4s var(--ease)}a.pbtn:hover{transform:translateY(-2
       </div>
       <div class="ctas">
         <a class="btn btn-dark" href="#work"><span data-fr="Voir mes projets">See my work</span> <span class="arr"><svg><use href="#arrow"/></svg></span></a>
-        <a class="btn btn-ghost" href="https://wa.me/237654500855" target="_blank" rel="noopener" data-fr="Écrivez-moi">Message me</a>
+        <a class="btn btn-ghost" href="https://wa.me/237620172768" target="_blank" rel="noopener" data-fr="Écrivez-moi">Message me</a>
       </div>
     </div>
   </div>
@@ -1445,14 +1445,14 @@ window.__pj={open,close,go};
         <a class="srow rv" href="https://www.instagram.com/winterflye/" target="_blank" rel="noopener"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-instagram"/></svg></i></i><b>Instagram</b><span>@winterflye</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
         <a class="srow rv" href="https://www.linkedin.com/in/harissone/" target="_blank" rel="noopener"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-linkedin"/></svg></i></i><b>LinkedIn</b><span>Harissone</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
         <a class="srow rv" href="https://github.com/harissonefares" target="_blank" rel="noopener"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-github"/></svg></i></i><b>GitHub</b><span>harissonefares</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
-        <a class="srow rv" href="https://wa.me/237654500855" target="_blank" rel="noopener"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-whatsapp"/></svg></i></i><b>WhatsApp</b><span>+237 654 50 08 55</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
+        <a class="srow rv" href="https://wa.me/237620172768" target="_blank" rel="noopener"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-whatsapp"/></svg></i></i><b>WhatsApp</b><span>+237 620 17 27 68</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
       </div>
     </section>
 
     <section class="cta rv" id="finale"><canvas class="fin-cv" aria-hidden="true"></canvas>
       <h2 data-fr='Construisons votre<br><span class="grad-text">prochaine app.</span>'>Let’s build your<br><span class="grad-text">next app.</span></h2>
       <p data-fr="Un projet pour votre entreprise ? Envoyez-moi un message sur WhatsApp.">Have a project for your business? Send me a message on WhatsApp.</p>
-      <a class="btn btn-dark" href="https://wa.me/237654500855" target="_blank" rel="noopener"><span data-fr="M’écrire sur WhatsApp">Message me on WhatsApp</span> <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a>
+      <a class="btn btn-dark" href="https://wa.me/237620172768" target="_blank" rel="noopener"><span data-fr="M’écrire sur WhatsApp">Message me on WhatsApp</span> <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a>
     </section>
 
     <footer>
@@ -1563,7 +1563,7 @@ const T=document.getElementById('term'),out=document.getElementById('termOut'),i
 const fr=()=>root.lang==='fr';
 if(!/Mac|iPhone|iPad/.test(navigator.platform))document.getElementById("termKbd").textContent="Ctrl K";
 const t=(e,f)=>fr()?f:e;
-const WA='https://wa.me/237654500855';
+const WA='https://wa.me/237620172768';
 const go=id=>{close();setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),150)};
 const projects=[
  ['NFM Avocats',()=>t('Website · WordPress','Site web · WordPress'),'https://nfmavocats.com/'],
@@ -1584,7 +1584,7 @@ const C={
  about:()=>line(t('<b>Harissone Fares</b>, software engineer &amp; designer in Douala, Cameroon.\nI design and build mobile and web apps for businesses, and the visuals that go with them.','<b>Harissone Fares</b>, ingénieur logiciel et designer à Douala, au Cameroun.\nJe conçois et développe des apps mobiles et web pour les entreprises, et les visuels qui vont avec.')),
  services:()=>{line(t('Mobile apps · Web apps · Websites · UI/UX design · Graphic design · Maintenance','Apps mobiles · Apps web · Sites web · Design UI/UX · Design graphique · Maintenance'));line(link(t('→ see the services section','→ voir la section services'),'goto services'))},
  stack:()=>line('Flutter · Kotlin · React · Laravel · WordPress · Figma · Photoshop · Illustrator'),
- socials:()=>[['Instagram','https://www.instagram.com/winterflye/','@winterflye'],['LinkedIn','https://www.linkedin.com/in/harissone','in/harissone'],['GitHub','https://github.com/harissonefares','harissonefares'],['WhatsApp',WA,'+237 654 50 08 55']].forEach(([n,u,h])=>line(`<div class="row"><span></span><span>${n}</span><span><a href="${u}" target="_blank" rel="noopener">${h}</a></span></div>`)),
+ socials:()=>[['Instagram','https://www.instagram.com/winterflye/','@winterflye'],['LinkedIn','https://www.linkedin.com/in/harissone','in/harissone'],['GitHub','https://github.com/harissonefares','harissonefares'],['WhatsApp',WA,'+237 620 17 27 68']].forEach(([n,u,h])=>line(`<div class="row"><span></span><span>${n}</span><span><a href="${u}" target="_blank" rel="noopener">${h}</a></span></div>`)),
  hire:()=>{line(t('Great! Opening WhatsApp with a message ready…','Super ! J’ouvre WhatsApp avec un message prêt…'));window.open(WA+'?text='+encodeURIComponent(t('Hello Harissone, I saw your portfolio and I have a project: ','Bonjour Harissone, j’ai vu votre portfolio et j’ai un projet : ')),'_blank','noopener')},
  theme:()=>{setTheme(theme==='dark'?'light':'dark');line(t('Theme: ','Thème : ')+'<b>'+(theme==='dark'?t('dark','sombre'):t('light','clair'))+'</b>','dim')},
  lang:()=>{document.getElementById('langBtn').click();line(t('Language: English','Langue : français'),'dim')},
@@ -1603,7 +1603,7 @@ const A=[
  [/logo|affiche|flyer|visuel|design|graph|poster/i,()=>t('Yes: posters, social media visuals and branding. 38 examples here → type work','Oui : affiches, visuels pour les réseaux sociaux et identité visuelle. 38 exemples ici → tapez work')],
  [/o[uù]|where|douala|cameroun|cameroon|remote|distance/i,()=>t('I’m based in Douala, Cameroon, and I work remotely with clients anywhere.','Je suis à Douala, au Cameroun, et je travaille à distance avec des clients partout.')],
  [/dispo|available|libre|freelance|embauche|hire|travailler/i,()=>t('Yes, I’m open to new projects. → type hire','Oui, je suis disponible pour de nouveaux projets. → tapez hire')],
- [/contact|whatsapp|t[ée]l[ée]phone|phone|joindre|mail/i,()=>t('The fastest way is WhatsApp: +237 654 50 08 55 → type hire','Le plus rapide, c’est WhatsApp : +237 654 50 08 55 → tapez hire')],
+ [/contact|whatsapp|t[ée]l[ée]phone|phone|joindre|mail/i,()=>t('The fastest way is WhatsApp: +237 620 17 27 68 → type hire','Le plus rapide, c’est WhatsApp : +237 620 17 27 68 → tapez hire')],
  [/bonjour|salut|hello|hi\b|hey/i,()=>t('Hello! 👋 Ask me about prices, delays, apps, websites or design.','Bonjour ! 👋 Demandez-moi les prix, les délais, les apps, les sites ou le design.')]];
 function answer(q){if(!q.trim())return line(t('Ask a question, e.g. ask how long does a website take?','Posez une question, par ex. ask combien de temps pour un site ?'),'dim');const r=A.find(([re])=>re.test(q));line(r?r[1]():t('I don’t know that one yet. The best is to ask me directly → type hire','Je n’ai pas encore la réponse. Le mieux est de me demander directement → tapez hire'))}
 function run(raw){const v=raw.trim();if(!v)return;line(esc(v),'cmd');hist.push(v);hi=hist.length;
