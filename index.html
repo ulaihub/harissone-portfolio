@@ -805,10 +805,30 @@ a.pbtn{transition:transform .4s var(--ease)}a.pbtn:hover{transform:translateY(-2
         <div class="prompt-stage">
           <div class="tools"><span><svg viewBox="0 0 24 24"><use href="#br-flutter"/></svg>Flutter</span><span><svg viewBox="0 0 24 24"><use href="#br-kotlin"/></svg>Kotlin</span><span><svg viewBox="0 0 24 24"><use href="#br-wordpress"/></svg>WordPress</span></div>
           <div class="prompt"><span><span id="ptext"></span><i class="caret"></i></span><span class="send"><svg><use href="#arrow"/></svg></span></div>
-          <div class="out">
-            <div class="o1 step" style="--at:.62"></div>
-            <div class="o2 step" style="--at:.7"></div>
-            <div class="o3 step" style="--at:.78"></div>
+          <div class="out out2">
+            <div class="o1 step" style="--at:.58">
+              <span class="olab"><b>01</b> <span data-fr="Écrans">Screens</span></span>
+              <ul class="mflow"><li class="step" style="--at:.61"><i></i><span data-fr="Maquettes">Mockups</span></li><li class="step" style="--at:.66"><i></i><span data-fr="Code Flutter">Flutter code</span></li><li class="step" style="--at:.71"><i></i><span>iOS · Android</span></li></ul>
+              <div class="mph">
+                <i class="mnotch"></i>
+                <div class="mhd step" style="--at:.62"><i></i><span data-fr="Bonjour 👋">Hello 👋</span><em></em></div>
+                <div class="mbal step" style="--at:.65"><small data-fr="Ventes du jour">Today’s sales</small><strong>125 000 F</strong><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 26 L15 20 L30 22 L45 12 L60 15 L75 6 L100 9"/></svg></div>
+                <div class="mrow step" style="--at:.68"><i style="--c:#ff5fc8"></i><span></span><em>+ 5 000</em></div>
+                <div class="mrow step" style="--at:.70"><i style="--c:#2de0ff"></i><span></span><em>+ 12 500</em></div>
+                <div class="mbtn step" style="--at:.73" data-fr="Nouvelle commande">New order</div>
+              </div>
+            </div>
+            <div class="o2 step" style="--at:.66">
+              <span class="olab"><b>02</b> <span data-fr="Charte">Brand</span></span>
+              <div class="sw"><i class="step" style="--at:.69;--c:#ff5fc8"></i><i class="step" style="--at:.70;--c:#8a5cff"></i><i class="step" style="--at:.71;--c:#3d7bff"></i><i class="step" style="--at:.72;--c:#2de0ff"></i></div>
+              <b class="aa step" style="--at:.73">Aa</b>
+            </div>
+            <div class="o3 step" style="--at:.74">
+              <span class="olab"><b>03</b> Build</span>
+              <code class="cl">$ flutter build apk</code>
+              <span class="bar"><i></i></span>
+              <span class="ok step" style="--at:.86"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-fr="Prête pour le Play Store">Ready for the Play Store</span></span>
+            </div>
           </div>
         </div>
       </div>
@@ -2089,6 +2109,45 @@ if(!reduce){const C=['#ff5fc8','#8a5cff','#3d7bff','#2de0ff','#ffffff'];
    s.style.cssText=`left:${x}px;top:${y}px;--c:${C[i%C.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-10}px;animation-delay:${Math.random()*.08}s`;cr.append(s);setTimeout(()=>s.remove(),1100)}})}
 })();
 </script>
+
+<style>
+/* ═════ "Now" chapter: the answer to the prompt is a real little app ═════ */
+.out.out2{grid-template-rows:150px 132px}
+.out2>div{padding:14px;isolation:isolate}
+.out2>div::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.18) 80%,transparent 90%);animation:oSpin 6s linear infinite;opacity:.6}
+@keyframes oSpin{to{transform:rotate(1turn)}}
+.out2 .olab{position:absolute;left:14px;top:12px;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);z-index:2}
+.out2 .olab b{color:#fff;font-weight:700}
+.out2 .o1::after{display:none}
+.mph{position:absolute;right:18px;top:14px;bottom:14px;width:46%;max-width:150px;border-radius:22px;background:#0e0e14;border:3px solid rgba(255,255,255,.22);box-shadow:0 30px 50px -20px rgba(0,0,0,.7),0 0 40px -6px rgba(138,92,255,.6);padding:20px 10px 10px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.mnotch{position:absolute;left:50%;top:6px;width:34%;height:7px;margin-left:-17%;border-radius:6px;background:#000}
+.mhd{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:600;color:#fff}
+.mhd i{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#ff5fc8,#8a5cff)}
+.mhd em{margin-left:auto;width:12px;height:12px;border-radius:4px;background:rgba(255,255,255,.15)}
+.mbal{border-radius:12px;padding:8px;background:linear-gradient(135deg,#8a5cff,#3d7bff);color:#fff;position:relative;overflow:hidden}
+.mbal small{display:block;font-size:7.5px;opacity:.8}.mbal strong{font-size:13px;letter-spacing:-.02em}
+.mbal svg{display:block;width:100%;height:16px;margin-top:3px}
+.mbal path{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-dasharray:140;stroke-dashoffset:calc(140 - clamp(0, (var(--p) - .65) * 8, 1) * 140)}
+.mrow{display:flex;align-items:center;gap:6px;padding:6px;border-radius:9px;background:rgba(255,255,255,.06)}
+.mrow i{width:14px;height:14px;border-radius:5px;background:var(--c)}.mrow span{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
+.mrow em{font-style:normal;font-size:7.5px;font-weight:600;color:#7dffb2}
+.mbtn{margin-top:auto;border-radius:10px;padding:7px;text-align:center;font-size:8.5px;font-weight:700;color:#0b0b0d;background:#fff}
+.mflow{position:absolute;left:14px;top:44px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.mflow li{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#fff}
+.mflow i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.14);position:relative}
+.mflow i::after{content:"";position:absolute;left:6px;top:3px;width:4px;height:8px;border:solid #7dffb2;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sw{position:absolute;left:14px;bottom:16px;display:flex}
+.sw i{width:30px;height:30px;border-radius:50%;margin-left:-8px;border:2px solid rgba(20,20,30,.6);background:var(--c);box-shadow:0 6px 14px -4px var(--c)}
+.sw i:first-child{margin-left:0}
+.aa{position:absolute;right:16px;bottom:8px;font:700 46px/1 var(--font);letter-spacing:-.05em;background:linear-gradient(90deg,#ff5fc8,#8a5cff,#2de0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cl{position:absolute;left:14px;top:36px;font:500 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9fe8ff;white-space:nowrap}
+.bar{position:absolute;left:14px;right:14px;top:58px;height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:calc(clamp(0, (var(--p) - .76) * 10, 1) * 100%);border-radius:inherit;background:linear-gradient(90deg,#ff5fc8,#8a5cff,#2de0ff);box-shadow:0 0 12px #2de0ff}
+.ok{position:absolute;left:14px;right:10px;bottom:12px;display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:#fff}
+.ok svg{flex:0 0 22px;height:22px;border-radius:50%;background:#22c55e;padding:4px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 0 16px rgba(34,197,94,.7)}
+@media (max-width:900px){.mflow{display:none}.out.out2{grid-template-rows:118px 100px}.mph{width:52%;right:10px;top:10px;padding:16px 7px 7px;gap:5px}.mrow:nth-of-type(4){display:none}.aa{font-size:34px}.sw i{width:22px;height:22px}.cl{font-size:9.5px;top:32px}.bar{top:50px}.ok{font-size:9.5px}.ok svg{flex-basis:18px;height:18px;padding:3px}}
+@media (prefers-reduced-motion:reduce){.out2>div::before{animation:none}}
+</style>
 
 <script>
 (() => {
