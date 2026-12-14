@@ -1213,13 +1213,13 @@ function size(){const wide=P[cur].wide,mob=innerWidth<700,H=warp.clientHeight;
 const cv=document.createElement('canvas'),g2=cv.getContext('2d');stage.append(cv);let dims=[0,0],intro0=0,hits=[];
 function build(){dims=size();cards=P[cur].imgs.map(src=>{const im=new Image();im.decoding='async';im.onload=kick;im.src=src;im._src=src;return im});
  const dpr=Math.min(devicePixelRatio||1,2);cv.width=stage.clientWidth*dpr;cv.height=stage.clientHeight*dpr;g2.setTransform(dpr,0,0,dpr,0,0);intro0=performance.now();autoplay();
- dots.innerHTML=cards.length>1?cards.map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join(''):'';[...dots.children].forEach((d,i)=>d.onclick=()=>go(i));
+ dots.innerHTML=cards.length>1?cards.map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join(''):'';[...dots.children].forEach((d,i)=>d.onclick=()=>{const r=Math.round(pos);go(r+Math.round(wd(i-r)))});
  pj.querySelectorAll('.warp-nav').forEach(b=>b.style.display=cards.length>1?'':'none');kick()}
 /* each card is drawn as thin vertical strips on one canvas: true curve, no seams */
 function draw(){const W=stage.clientWidth,H=stage.clientHeight;g2.clearRect(0,0,W,H);const [bw,bh]=dims,n=cards.length,now=performance.now(),PP=1300,mx=W/2,my=H/2,S=110,R=18;hits=[];
- const order=cards.map((_,i)=>i).filter(i=>Math.abs(i-pos)<3.4).sort((a,b)=>Math.abs(b-pos)-Math.abs(a-pos));
- for(const i of order){const im=cards[i];if(!im.complete||!im.naturalWidth)continue;const d=i-pos,ad=Math.abs(d);
-  const ie=reduce?1:eo(cl((now-intro0-250-Math.min(Math.abs(i-target),3)*110)/750));if(ie<=0)continue;
+ const order=cards.map((_,i)=>i).filter(i=>Math.abs(wd(i-pos))<3.4).sort((a,b)=>Math.abs(wd(b-pos))-Math.abs(wd(a-pos)));
+ for(const i of order){const im=cards[i];if(!im.complete||!im.naturalWidth)continue;const d=wd(i-pos),ad=Math.abs(d);
+  const ie=reduce?1:eo(cl((now-intro0-250-Math.min(Math.abs(wd(i-target)),3)*110)/750));if(ie<=0)continue;
   const ir=im.naturalWidth/im.naturalHeight;let w=bw,h=bw/ir;if(h>bh){h=bh;w=bh*ir}const hw=w/2;
   const sp=bw*(innerWidth<700?.92:.86),x=Math.sign(d)*(ad<=1?ad*sp:sp+(ad-1)*sp*.62);
   const ry=-cl(d,-1.4,1.4)*34*Math.PI/180,z=-Math.min(ad,2.5)*130-(1-ie)*260,sc=1-Math.min(ad,2)*.07,yo=(1-ie)*70;
@@ -1234,24 +1234,31 @@ function draw(){const W=stage.clientWidth,H=stage.clientHeight;g2.clearRect(0,0,
    minX=Math.min(minX,x1);maxX=Math.max(maxX,x1);a=b}
   hits.push({i,minX,maxX,ad})}
  g2.globalAlpha=1;
- const k=Math.round(cl(pos,0,n-1));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k));pj.querySelector('.pj-cnt').textContent=String(k+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
+ const k=ring()?((Math.round(pos)%n)+n)%n:Math.round(cl(pos,0,n-1));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k));pj.querySelector('.pj-cnt').textContent=String(k+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
 cv.addEventListener('click',e=>{if(moved)return;const r=cv.getBoundingClientRect(),X=e.clientX-r.left;const h=hits.filter(q=>X>=q.minX&&X<=q.maxX).sort((a,b)=>a.ad-b.ad)[0];if(!h)return;
- if(h.i===Math.round(pos)){zoom.querySelector('img').src=cards[h.i]._src;zoom.hidden=false}else go(h.i)});
-function loop(){const pv=pos,busy=performance.now()-intro0<1900;if(!drag){pos+= (target-pos)*(reduce?1:.12)}vel=vel*.85+(pos-pv)*.15;draw();
- if(Math.abs(target-pos)>.0005||Math.abs(vel)>.0005||drag||busy)raf=requestAnimationFrame(loop);else{pos=target;vel=0;draw();raf=0}}
+ touch();if(Math.abs(wd(h.i-pos))<.5){zoom.querySelector('img').src=cards[h.i]._src;zoom.hidden=false}else go(Math.round(pos)+Math.round(wd(h.i-Math.round(pos))))});
+/* the carousel glides on its own like a car at a steady speed, eases to a stop when the visitor takes over */
+const SPEED=.6;let spd=0,lt=0,settled=true;
+const ring=()=>cards.length>2;
+function wd(d){if(!ring())return d;const n=cards.length;d=((d%n)+n)%n;return d>n/2?d-n:d}
+const cruiseOK=()=>!reduce&&ring()&&!pj.hidden&&!document.hidden&&!drag&&zoom.hidden&&!warp.matches(':hover')&&performance.now()-hold>4000;
+function loop(t){const dt=Math.min(.05,lt?(t-lt)/1000:0);lt=t;const pv=pos,busy=performance.now()-intro0<1900;
+ const want=cruiseOK()&&!busy?SPEED:0;spd+=(want-spd)*Math.min(1,dt*2.2);
+ if(!drag){if(spd>.04){pos+=spd*dt;target=pos;settled=false}else{if(!settled&&!want){target=Math.round(pos+.3);settled=true}pos+=(target-pos)*(reduce?1:.12)}}
+ vel=vel*.85+(pos-pv)*.15;draw();
+ if(Math.abs(target-pos)>.0005||Math.abs(vel)>.0005||drag||busy||(ring()&&!pj.hidden&&!reduce))raf=requestAnimationFrame(loop);else{pos=target;vel=0;draw();raf=0;lt=0}}
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-function go(i){target=cl(Math.round(i),0,cards.length-1);kick()}
+function go(i){spd=0;settled=true;target=ring()?Math.round(i):cl(Math.round(i),0,cards.length-1);kick()}
 /* plays on its own: next visual every 3.5 s, pauses while the visitor hovers, drags or uses the controls */
 let hold=0,auto=0;const touch=()=>{hold=performance.now()};
-function autoplay(){clearInterval(auto);if(reduce)return;auto=setInterval(()=>{if(pj.hidden||document.hidden||drag||cards.length<2||!zoom.hidden)return;
- if(warp.matches(':hover')||performance.now()-hold<6000)return;go(target+1>=cards.length?0:target+1)},3500)}
+function autoplay(){hold=0;spd=0;settled=true}
 ['pointerdown','wheel','keydown'].forEach(ev=>warp.addEventListener(ev,touch,{passive:true}));
 pj.querySelectorAll('.warp-nav').forEach(b=>b.addEventListener('click',touch));dots.addEventListener('click',touch);
-pj.querySelector('.warp-nav.p').onclick=()=>go(target-1);pj.querySelector('.warp-nav.n').onclick=()=>go(target+1);
+pj.querySelector('.warp-nav.p').onclick=()=>go(Math.round(pos)-1);pj.querySelector('.warp-nav.n').onclick=()=>go(Math.round(pos)+1);
 let drag=false,moved=false,sx=0,sp0=0;
 warp.addEventListener('pointerdown',e=>{if(e.target.closest('.warp-nav'))return;drag=true;moved=false;sx=e.clientX;sp0=pos;warp.classList.add('drag');kick()});
-addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;pos=cl(sp0-dx/((dims[0]||400)*.86),-.4,cards.length-.6)});
-addEventListener('pointerup',()=>{if(!drag)return;drag=false;warp.classList.remove('drag');target=cl(Math.round(pos+vel*6),0,cards.length-1);kick();setTimeout(()=>moved=false,0)});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;pos=sp0-dx/((dims[0]||400)*.86);if(!ring())pos=cl(pos,-.4,cards.length-.6)});
+addEventListener('pointerup',()=>{if(!drag)return;drag=false;warp.classList.remove('drag');target=Math.round(pos+vel*6);if(!ring())target=cl(target,0,cards.length-1);spd=0;settled=true;kick();setTimeout(()=>moved=false,0)});
 warp.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(target-1);if(e.key==='ArrowRight')go(target+1)});
 zoom.onclick=()=>zoom.hidden=true;
 const keys=Object.keys(P);
