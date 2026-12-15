@@ -1724,21 +1724,20 @@ const t=(e,f)=>fr()?f:e;
 const WA='https://wa.me/237620172768';
 const go=id=>{close();setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),150)};
 const projects=[
- ['NFM Avocats',()=>t('Website · WordPress','Site web · WordPress'),'https://nfmavocats.com/'],
- ['BytesDesk',()=>t('Web app · React + Laravel','App web · React + Laravel'),'https://bytesdesk.com/'],
- ['Eureka',()=>t('Graphic design · 17 visuals','Design graphique · 17 visuels'),'#gal:eureka'],
- ['Ecard',()=>t('Graphic design · 14 visuals','Design graphique · 14 visuels'),'#gal:ecard'],
- ['Bytes-Corp',()=>t('Graphic design · 6 visuals','Design graphique · 6 visuels'),'#gal:bytes'],
- ['Speed High-Tech',()=>t('Graphic design · 1 visual','Design graphique · 1 visuel'),'#gal:speed']];
+ ['NFM Avocats',()=>t('Law firm · Website','Cabinet d’avocats · Site web'),'nfm'],
+ ['Bytes-Corp',()=>t('BytesDesk web app · Posters','App web BytesDesk · Affiches'),'bytes'],
+ ['Eureka',()=>t('Immigration agency · Campaigns','Agence d’immigration · Campagnes'),'eureka'],
+ ['Thrust Techno',()=>t('Ecard launch · Posters','Lancement Ecard · Affiches'),'thrust'],
+ ['Speed High-Tech',()=>t('Pink October · Visual','Octobre rose · Visuel'),'speed']];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const line=(h,c='l')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight;return d};
 const link=(label,run)=>`<span class="k" data-run="${esc(run)}">${label}</span>`;
 const C={
  help:()=>[['work',t('projects','projets')],['about',t('who I am','qui je suis')],['services',t('what I do','ce que je fais')],['stack',t('my tools','mes outils')],['socials',t('where to find me','où me trouver')],['hire',t('start a project on WhatsApp','lancer un projet sur WhatsApp')],['open &lt;n&gt;',t('open project n','ouvrir le projet n')],['theme',t('light / dark','clair / sombre')],['lang',t('français / english','english / français')],['ask &lt;question&gt;',t('ask me anything','posez une question')],['clear',t('clear the screen','effacer l’écran')]].forEach(([c,d])=>line(`<div class="row"><span></span><span>${link(c,c.split(' ')[0])}</span><span class="dim">${d}</span></div>`)),
  work:()=>{projects.forEach((p,i)=>line(`<div class="row"><span>${String(i+1).padStart(2,'0')}</span><span>${link(p[0],'open '+(i+1))}</span><span class="dim">${p[1]()}</span></div>`));line(t('<span class="dim">Type</span> open 2 <span class="dim">or click a name.</span>','<span class="dim">Tapez</span> open 2 <span class="dim">ou cliquez sur un nom.</span>'))},
- open:a=>{const n=parseInt(a,10);const p=projects[n-1]||projects.find(x=>x[0].toLowerCase().startsWith((a||'').toLowerCase()));if(!a||!p)return line(t('Usage: open 1 … open 6','Utilisation : open 1 … open 6'),'dim');
+ open:a=>{const n=parseInt(a,10);const p=projects[n-1]||projects.find(x=>x[0].toLowerCase().startsWith((a||'').toLowerCase()));if(!a||!p)return line(t('Usage: open 1 … open 5','Utilisation : open 1 … open 5'),'dim');
    line(t('Opening ','Ouverture de ')+'<b>'+p[0]+'</b>…','dim');
-   if(p[2].startsWith('#gal:')){close();const b=document.querySelector(`[data-gal-open="${p[2].slice(5)}"]`);setTimeout(()=>b&&b.click(),120)}else window.open(p[2],'_blank','noopener')},
+   close();setTimeout(()=>{if(window.__pj)window.__pj.open(p[2]);else location.hash='#projet/'+p[2]},150)},
  about:()=>line(t('<b>Harissone Fares</b>, software engineer &amp; designer in Douala, Cameroon.\nI design and build mobile and web apps for businesses, and the visuals that go with them.','<b>Harissone Fares</b>, ingénieur logiciel et designer à Douala, au Cameroun.\nJe conçois et développe des apps mobiles et web pour les entreprises, et les visuels qui vont avec.')),
  services:()=>{line(t('Mobile apps · Web apps · Websites · UI/UX design · Graphic design · Maintenance','Apps mobiles · Apps web · Sites web · Design UI/UX · Design graphique · Maintenance'));line(link(t('→ see the services section','→ voir la section services'),'goto services'))},
  stack:()=>line('Flutter · Kotlin · React · Laravel · WordPress · Figma · Photoshop · Illustrator'),
