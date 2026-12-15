@@ -567,6 +567,143 @@ a.pbtn{transition:transform .4s var(--ease)}a.pbtn:hover{transform:translateY(-2
   <linearGradient id="gradLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5fc8"/><stop offset=".45" stop-color="#8a5cff"/><stop offset="1" stop-color="#2de0ff"/></linearGradient>
 </svg>
 
+<!-- ═════════ BOOT: hacker-movie opening (terminal → code rain → logo → face scan → access granted) ═════════ -->
+<div id="boot" aria-hidden="true">
+  <canvas class="bt-cv"></canvas>
+  <div class="bt-term"><div class="bt-lines"></div></div>
+  <div class="bt-scan">
+    <div class="bt-face"><img src="assets/me.png" alt=""><i class="bt-grid"></i><i class="bt-line"></i>
+      <svg class="bt-mesh" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <i class="bt-c tl"></i><i class="bt-c tr"></i><i class="bt-c bl"></i><i class="bt-c br"></i></div>
+    <div class="bt-read"><b class="bt-pct">0%</b><span class="bt-st"></span></div>
+  </div>
+  <div class="bt-ok"><small class="bt-ok1"></small><b class="bt-ok2"></b></div>
+  <div class="bt-hud"><span class="bt-tl">HF://BOOT</span><span class="bt-tr"></span></div>
+  <button type="button" class="bt-skip"></button>
+</div>
+<style>
+html.booting,html.booting body{overflow:hidden!important}
+#boot{position:fixed;inset:0;z-index:100000;background:#05050a;color:#e8e6ff;font:500 14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden;
+  clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.77,0,.18,1),opacity .6s}
+html:not(.booting) #boot{display:none}
+#boot.out{clip-path:inset(50% 0 50% 0)}
+#boot::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+#boot::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.75));z-index:3}
+.bt-cv{position:absolute;inset:0;width:100%;height:100%}
+.bt-term{position:absolute;left:max(24px,6vw);top:max(70px,12vh);right:24px;z-index:2;transition:opacity .5s,filter .5s}
+.bt-lines div{white-space:pre-wrap;word-break:break-all;text-shadow:0 0 8px rgba(138,92,255,.6)}
+.bt-lines .p{color:#2de0ff}.bt-lines .g{color:#7dffb2}.bt-lines .d{color:rgba(232,230,255,.45)}.bt-lines .k{color:#ff5fc8}
+.bt-lines .cur::after{content:"█";animation:btb .7s steps(1) infinite;color:#ff5fc8;margin-left:2px}
+@keyframes btb{50%{opacity:0}}
+.bt-scan{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;transition:opacity .5s}
+.bt-face{position:relative;width:min(56vh,72vw);aspect-ratio:1;overflow:hidden;border-radius:6px}
+.bt-face img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.9);opacity:.85;mix-blend-mode:screen}
+.bt-face::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(255,95,200,.55),rgba(138,92,255,.5),rgba(45,224,255,.5));mix-blend-mode:color}
+.bt-grid{position:absolute;inset:0;z-index:2;background-image:linear-gradient(rgba(45,224,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(45,224,255,.14) 1px,transparent 1px);background-size:6% 6%;
+  -webkit-mask:linear-gradient(transparent,#000 var(--sy,0%),transparent calc(var(--sy,0%) + .1%));mask:linear-gradient(#000 0 var(--sy,0%),transparent calc(var(--sy,0%) + .1%))}
+.bt-line{position:absolute;left:0;right:0;top:var(--sy,0%);height:3px;z-index:3;background:#2de0ff;box-shadow:0 0 18px 6px rgba(45,224,255,.7),0 -40px 60px rgba(45,224,255,.2)}
+.bt-mesh{position:absolute;inset:0;width:100%;height:100%;z-index:4;overflow:visible}
+.bt-mesh line{stroke:rgba(45,224,255,.75);stroke-width:.25;stroke-dasharray:60;stroke-dashoffset:60;animation:btl .6s forwards}
+.bt-mesh circle{fill:#ff5fc8;r:.9;filter:drop-shadow(0 0 2px #ff5fc8);transform-box:fill-box;transform-origin:center;animation:btp .4s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes btl{to{stroke-dashoffset:0}}@keyframes btp{from{transform:scale(0)}}
+.bt-c{position:absolute;width:12%;height:12%;z-index:5;border:2px solid #2de0ff}
+.bt-c.tl{left:3%;top:3%;border-width:2px 0 0 2px}.bt-c.tr{right:3%;top:3%;border-width:2px 2px 0 0}.bt-c.bl{left:3%;bottom:3%;border-width:0 0 2px 2px}.bt-c.br{right:3%;bottom:3%;border-width:0 2px 2px 0}
+.bt-read{display:flex;align-items:baseline;gap:14px;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.bt-pct{font-size:22px;color:#2de0ff}
+.bt-ok{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;transform:scale(1.15);transition:opacity .35s,transform .6s cubic-bezier(.22,1,.36,1);pointer-events:none;text-align:center;padding:0 20px}
+.bt-ok.on{opacity:1;transform:none}
+.bt-ok1{letter-spacing:.3em;text-transform:uppercase;color:#7dffb2;font-size:12px}
+.bt-ok2{font:800 clamp(34px,7vw,92px)/1 var(--font,system-ui);letter-spacing:-.02em;background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff,#2de0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(138,92,255,.6))}
+.bt-hud{position:absolute;left:24px;right:24px;top:18px;z-index:5;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;color:rgba(232,230,255,.5)}
+.bt-skip{position:absolute;right:24px;bottom:22px;z-index:6;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#e8e6ff;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:12px 18px;cursor:pointer}
+.bt-skip:hover{background:rgba(255,255,255,.14)}
+#boot.flash::after{background:#fff;opacity:.0;animation:btf .5s ease-out}
+@keyframes btf{0%{opacity:.9}100%{opacity:0}}
+#boot.glitch .bt-term,#boot.glitch .bt-face{animation:btg .25s steps(2) 2}
+@keyframes btg{0%{transform:translate(0)}25%{transform:translate(-6px,2px);filter:hue-rotate(60deg)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,0);filter:hue-rotate(-40deg)}100%{transform:none}}
+@media(max-width:600px){#boot{font-size:11.5px}.bt-term{top:64px;left:18px}}
+</style>
+<script>
+(()=>{
+const root=document.documentElement,boot=document.getElementById('boot');
+let seen=false;try{seen=sessionStorage.getItem('hfBoot')==='1'}catch(e){}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(seen||reduce||/[?&]noboot/.test(location.search)||location.hash.startsWith('#projet/')){boot.remove();return}
+root.classList.add('booting');
+let L='en';try{const s=localStorage.getItem('lang');L=s||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){}
+const fr=L==='fr',T=(f,e)=>fr?f:e;
+const skip=boot.querySelector('.bt-skip');skip.textContent=T('Passer ›','Skip ›');
+const tr=boot.querySelector('.bt-tr');
+const timers=[];const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+let done=false,raf=0;
+function finish(){if(done)return;done=true;timers.forEach(clearTimeout);cancelAnimationFrame(raf);try{sessionStorage.setItem('hfBoot','1')}catch(e){}
+ boot.classList.add('out');setTimeout(()=>{root.classList.remove('booting');boot.remove();dispatchEvent(new Event('resize'))},1000)}
+skip.onclick=finish;addEventListener('keydown',e=>{if(e.key==='Escape'&&!done)finish()});
+/* clock in the corner */
+const t0=performance.now();(function clk(){if(done)return;tr.textContent='T+'+((performance.now()-t0)/1000).toFixed(2)+'s';requestAnimationFrame(clk)})();
+
+/* ── 1 · terminal ── */
+const box=boot.querySelector('.bt-lines');
+const S=[
+ ['p','$ ssh visitor@harissone.dev'],
+ ['d',T('Négociation du chiffrement… AES-256 ✓','Negotiating cipher… AES-256 ✓')],
+ ['g',T('Connexion sécurisée établie.','Secure connection established.')],
+ ['p','$ portfolio compile --entreprises 5 --visuels 38'],
+ ['bar',''],
+ ['p','$ decrypt --identity'],
+ ['hex',''],
+];
+const add=(c,t)=>{const d=document.createElement('div');d.className=c;d.textContent=t;box.append(d);return d};
+let tt=250;
+S.forEach(([c,t])=>{
+ if(c==='bar'){at(tt,()=>{const d=add('k','');let k=0;const iv=setInterval(()=>{k++;d.textContent='['+'█'.repeat(k)+'·'.repeat(24-k)+'] '+Math.round(k/24*100)+'%';if(k>=24)clearInterval(iv)},22)});tt+=620;return}
+ if(c==='hex'){at(tt,()=>{let n=0;const iv=setInterval(()=>{n++;add('d',Array.from({length:6},()=>Math.random().toString(16).slice(2,10)).join(' '));if(box.children.length>18)box.firstChild.remove();if(n>14)clearInterval(iv)},35)});tt+=620;return}
+ at(tt,()=>{const d=add(c+' cur','');let i=0;const iv=setInterval(()=>{i+=3;d.textContent=t.slice(0,i);if(i>=t.length){clearInterval(iv);d.classList.remove('cur')}},14)});
+ tt+=Math.max(260,t.length*6+120);
+});
+
+/* ── 2 · code rain that gathers into the logo ── */
+const cv=boot.querySelector('.bt-cv'),g=cv.getContext('2d');let W,H,dpr=Math.min(devicePixelRatio||1,2),cols=[],pts=[],fs=14;
+const GL='01{}[]<>/=;:$#&*+-_アイウエオカキクケコABCDEFXYZ';const COL=['#ff5fc8','#8a5cff','#3d7bff','#2de0ff'];
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);fs=W<600?11:14;cols=Array.from({length:Math.ceil(W/fs)},()=>Math.random()*-H/fs)}
+size();
+function logoPts(){const p=document.querySelector('#logo path');if(!p)return[];const lw=Math.min(W*.78,900),lh=lw*413/1561,o=document.createElement('canvas');o.width=lw|0;o.height=lh|0;const c=o.getContext('2d');
+ c.scale(lw/1561,lh/413);c.fill(new Path2D(p.getAttribute('d')),'evenodd');const d=c.getImageData(0,0,o.width,o.height).data,st=W<600?5:7,ox=(W-lw)/2,oy=(H-lh)/2,out=[];
+ for(let y=0;y<o.height;y+=st)for(let x=0;x<o.width;x+=st)if(d[(y*o.width+x)*4+3]>128)out.push({tx:ox+x,ty:oy+y,x:Math.random()*W,y:Math.random()*-H*.6,c:COL[(x/o.width*4)|0],ch:GL[(Math.random()*GL.length)|0]});return out}
+let phase=0,pStart=0,lastDraw=0;
+function draw(ts){raf=requestAnimationFrame(draw);if(ts-lastDraw<33)return;lastDraw=ts;
+ if(phase===1){g.fillStyle='rgba(5,5,10,.18)';g.fillRect(0,0,W,H);g.font=fs+'px ui-monospace,monospace';
+  cols.forEach((y,i)=>{const ch=GL[(Math.random()*GL.length)|0];g.fillStyle=Math.random()<.04?'#fff':COL[i%4];g.globalAlpha=.85;g.fillText(ch,i*fs,y*fs);cols[i]=y*fs>H&&Math.random()>.975?0:y+1});g.globalAlpha=1}
+ if(phase===2){const k=Math.min(1,(ts-pStart)/1300),e=1-Math.pow(1-k,3);g.fillStyle='rgba(5,5,10,.35)';g.fillRect(0,0,W,H);g.font=(fs-3)+'px ui-monospace,monospace';
+  pts.forEach(q=>{const x=q.x+(q.tx-q.x)*e,y=q.y+(q.ty-q.y)*e;if(Math.random()<.08)q.ch=GL[(Math.random()*GL.length)|0];g.fillStyle=q.c;g.fillText(k<1?q.ch:'■',x,y)});
+  if(k>=1){g.shadowColor='#8a5cff';g.shadowBlur=20}}
+ if(phase===3){g.shadowBlur=0;g.fillStyle='rgba(5,5,10,.45)';g.fillRect(0,0,W,H)}}
+const term=boot.querySelector('.bt-term');
+at(tt+150,()=>{boot.classList.add('glitch');setTimeout(()=>boot.classList.remove('glitch'),520)});
+at(tt+450,()=>{term.style.opacity='0';term.style.filter='blur(6px)';phase=1;raf=requestAnimationFrame(draw)});
+at(tt+1700,()=>{pts=logoPts();phase=2;pStart=performance.now()});
+
+/* ── 3 · face scan ── */
+const scan=boot.querySelector('.bt-scan'),face=boot.querySelector('.bt-face'),mesh=boot.querySelector('.bt-mesh'),pct=boot.querySelector('.bt-pct'),stt=boot.querySelector('.bt-st');
+const P=[[42,34],[64,36],[42,41],[63,43],[51,53],[41,63],[50,64],[59,63],[50,79],[34,56],[76,54],[54,24]];
+const E=[[0,2],[1,3],[2,4],[3,4],[4,6],[5,6],[6,7],[5,9],[7,10],[6,8],[9,8],[10,8],[0,11],[1,11],[2,3],[0,1]];
+const tScan=tt+3600;
+at(tScan,()=>{phase=3;scan.style.opacity='1';stt.textContent=T('Analyse biométrique…','Biometric scan…');const s0=performance.now();
+ (function sc(){if(done)return;const k=Math.min(1,(performance.now()-s0)/1900);face.style.setProperty('--sy',(k*100).toFixed(1)+'%');pct.textContent=Math.round(k*100)+'%';if(k<1)requestAnimationFrame(sc)})()});
+P.forEach((p,i)=>at(tScan+300+i*110,()=>{mesh.insertAdjacentHTML('beforeend',`<circle cx="${p[0]}" cy="${p[1]}"/>`)}));
+E.forEach((e,i)=>at(tScan+700+i*70,()=>{const a=P[e[0]],b=P[e[1]];mesh.insertAdjacentHTML('afterbegin',`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`)}));
+at(tScan+2000,()=>{stt.textContent=T('Identité confirmée','Identity confirmed');pct.style.color='#7dffb2'});
+
+/* ── 4 · access granted, then open ── */
+const ok=boot.querySelector('.bt-ok');
+at(tScan+2400,()=>{scan.style.opacity='0'});at(tScan+2750,()=>{boot.querySelector('.bt-ok1').textContent=T('Identité confirmée · Harissone Fares','Identity confirmed · Harissone Fares');
+ boot.querySelector('.bt-ok2').textContent=T('ACCÈS ACCORDÉ','ACCESS GRANTED');ok.classList.add('on');boot.classList.add('flash')});
+at(tScan+3800,finish);
+addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
+})();
+</script>
+
 <!-- ═════════ HERO ═════════ -->
 <header class="hero loading" id="hero">
   <div class="stage">
