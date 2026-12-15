@@ -731,7 +731,13 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
       <span class="eyebrow"><i class="dot"></i><span data-fr="Ingénieur logiciel et designer · Douala">Software engineer &amp; designer · Douala</span></span>
       <h1 data-fr="Je conçois et développe des applications mobiles et web pour les entreprises.">I design and build mobile and web apps for businesses.</h1>
       <div class="rating">
-        <span class="avatars"><i style="--c:#ff5fc8"></i><i style="--c:#8a5cff"></i><i style="--c:#3d7bff"></i><i style="--c:#2de0ff"></i></span>
+        <nav class="pipe" aria-label="Pipeline">
+          <a href="#ch-2019" style="--c:#ff5fc8" data-tip-fr="Croquis" data-tip="Sketch"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></a>
+          <a href="#ch-2021" style="--c:#8a5cff" data-tip-fr="Design" data-tip="Design"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/><path d="M7 14l4 7H3z"/><rect x="13" y="13" width="8" height="8" rx="4"/></svg></a>
+          <a href="#codeband" style="--c:#3d7bff" data-tip-fr="Code" data-tip="Code"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></a>
+          <a href="#work" style="--c:#2de0ff" data-tip-fr="En ligne" data-tip="Live"><svg viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 5-9 13-9 0 8-5 12-9 13zM15 9.5a1 1 0 1 0 0-.01"/></svg></a>
+          <i class="pipe-run" aria-hidden="true"></i>
+        </nav>
         <span data-fr="Du premier croquis à l’app en ligne">From the first sketch to the app in use</span>
       </div>
       <div class="ctas">
@@ -2293,6 +2299,24 @@ if(!reduce){const C=['#ff5fc8','#8a5cff','#3d7bff','#2de0ff','#ffffff'];
 ::-webkit-scrollbar-thumb:hover{border-width:1px;box-shadow:0 0 10px rgba(138,92,255,.7)}
 ::-webkit-scrollbar-button{display:none;width:0;height:0}
 ::-webkit-scrollbar-corner{background:transparent}
+</style>
+
+<style>
+/* Hero pipeline: sketch → design → code → live, each step jumps to its chapter */
+.pipe{position:relative;display:inline-flex;align-items:center;gap:14px;margin-right:4px}
+.pipe::before{content:"";position:absolute;left:14px;right:14px;top:50%;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff,#2de0ff);opacity:.35;border-radius:2px}
+.pipe a{position:relative;z-index:1;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:var(--c);background:var(--bg,#fff);
+  border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 2px 8px color-mix(in srgb,var(--c) 25%,transparent);transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
+html[data-theme=dark] .pipe a{background:#0d0d14}
+.pipe svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pipe a:hover,.pipe a:focus-visible{transform:translateY(-3px) scale(1.12);background:var(--c);color:#fff;outline:none}
+.pipe a::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);white-space:nowrap;
+  font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:6px 8px;border-radius:6px;background:#0d0d14;color:#fff;opacity:0;pointer-events:none;transition:.2s}
+html[lang=fr] .pipe a::after{content:attr(data-tip-fr)}
+.pipe a:hover::after,.pipe a:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.pipe-run{position:absolute;top:50%;left:14px;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #8a5cff;z-index:0;animation:piperun 3.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes piperun{0%{left:14px;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pipe-run{display:none}}
 </style>
 
 <script>
