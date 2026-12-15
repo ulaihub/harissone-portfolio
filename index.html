@@ -2318,6 +2318,11 @@ html[lang=fr] .pipe a::after{content:attr(data-tip-fr)}
 @keyframes piperun{0%{left:14px;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pipe-run{display:none}}
 </style>
+<style>
+/* breathing room between the nav links and the right-hand pills */
+.hero-ui .nav{column-gap:clamp(20px,2.6vw,44px)}
+.hero-ui .nav .links{margin-right:clamp(12px,2vw,32px)}
+</style>
 
 <script>
 (() => {
