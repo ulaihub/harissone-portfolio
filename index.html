@@ -2781,6 +2781,69 @@ const upd=()=>{const past=hero.getBoundingClientRect().bottom<80;const busy=docu
 addEventListener('scroll',upd,{passive:true});['pj','term','rc'].forEach(i=>{const n=document.getElementById(i);n&&new MutationObserver(upd).observe(n,{attributes:true,attributeFilter:['hidden']})});upd();
 })();
 </script>
+<!-- ═════════ CALL SHEET: tel links always work (phone: call, computer: number to copy or scan) ═════════ -->
+<div class="cl" id="cl" hidden role="dialog" aria-modal="true" aria-labelledby="clH">
+  <div class="cl-back" data-cl-x></div>
+  <div class="cl-win">
+    <div class="rc-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>call.sh</b><span style="flex:1"></span><button type="button" class="rc-x" data-cl-x aria-label="Fermer">ESC</button></div>
+    <div class="cl-in">
+      <p class="cl-k"><i>&gt;</i> <span data-fr="Appel direct · ligne de Harissone">Direct line · Harissone</span></p>
+      <h3 id="clH" class="cl-n">+237 640 11 40 64</h3>
+      <div class="cl-row">
+        <a class="rc-a rc-a1 cl-call" href="tel:+237640114064" target="_top"><span data-fr="📞 Appeler maintenant">📞 Call now</span></a>
+        <button type="button" class="rc-a cl-copy"><span data-fr="Copier le numéro">Copy number</span></button>
+      </div>
+      <div class="cl-qr"><img alt="" width="132" height="132"><p data-fr="Sur ordinateur ? Scannez ce code avec votre téléphone pour appeler.">On a computer? Scan this code with your phone to call.</p></div>
+    </div>
+  </div>
+</div>
+<style>
+.cl{position:fixed;inset:0;z-index:320;display:grid;place-items:center;padding:16px}.cl[hidden]{display:none}
+.cl-back{position:absolute;inset:0;background:rgba(5,5,10,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:rcF .3s}
+.cl-win{position:relative;width:min(440px,100%);border-radius:22px;overflow:hidden;background:#0d0d14;color:#e8e6ff;border:1px solid rgba(138,92,255,.3);box-shadow:0 40px 100px rgba(0,0,0,.5);animation:rcIn .45s cubic-bezier(.22,1,.36,1)}
+.cl-in{padding:24px}
+.cl-k{margin:0;font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.6)}.cl-k i{color:#8a5cff;font-style:normal}
+.cl-n{margin:10px 0 18px;font:700 clamp(26px,7vw,34px)/1.1 var(--font,Inter,system-ui);letter-spacing:-.01em;color:#fff}
+.cl-row{display:flex;flex-wrap:wrap;gap:10px}.cl-row .rc-a{cursor:pointer;background-color:transparent;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cl-row .rc-a1{background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff)}
+.cl-copy.ok{border-color:#7dffb2;color:#7dffb2}
+.cl-qr{display:flex;align-items:center;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.cl-qr img{border-radius:10px;background:#fff;padding:6px;flex:none}.cl-qr p{margin:0;font-size:13px;line-height:1.5;color:rgba(232,230,255,.65)}
+@media (hover:none) and (pointer:coarse){.cl-qr{display:none}}
+</style>
+<script>
+(()=>{const cl=document.getElementById('cl');if(!cl)return;const num='+237640114064';
+/* tiny QR encoder (byte mode, ECC L, version 2, mask chosen 0) for "tel:+237640114064" */
+function qr(text){const V=2,N=25,ecc=10,dc=34;const data=[...new TextEncoder().encode(text)];
+ const bits=[];const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>i)&1)};put(4,4);put(data.length,8);data.forEach(b=>put(b,8));put(0,Math.min(4,dc*8-bits.length));while(bits.length%8)bits.push(0);
+ const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(''),2));for(let p=0;cw.length<dc;p++)cw.push(p%2?17:236);
+ const ex=[],lg=[];let x=1;for(let i=0;i<255;i++){ex[i]=x;lg[x]=i;x<<=1;if(x&256)x^=285}const mul=(a,b)=>a&&b?ex[(lg[a]+lg[b])%255]:0;
+ let g=[1];for(let i=0;i<ecc;i++){const n=new Array(g.length+1).fill(0);g.forEach((c,j)=>{n[j]^=c;n[j+1]^=mul(c,ex[i])});g=n}
+ const r=cw.concat(new Array(ecc).fill(0));for(let i=0;i<dc;i++){const c=r[i];if(c)g.forEach((gc,j)=>{r[i+j]^=mul(gc,c)})}const all=cw.concat(r.slice(dc));
+ const M=[...Array(N)].map(()=>Array(N).fill(null));const F=(r,c,v)=>{if(r>=0&&c>=0&&r<N&&c<N)M[r][c]=v};
+ const finder=(R,C)=>{for(let i=-1;i<=7;i++)for(let j=-1;j<=7;j++){const v=i>=0&&i<=6&&j>=0&&j<=6&&(i==0||i==6||j==0||j==6||(i>=2&&i<=4&&j>=2&&j<=4));F(R+i,C+j,v)}};
+ finder(0,0);finder(0,N-7);finder(N-7,0);for(let i=8;i<N-8;i++){F(6,i,i%2==0);F(i,6,i%2==0)}
+ for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)F(18+i,18+j,Math.max(Math.abs(i),Math.abs(j))!=1);F(N-8,8,true);
+ const res=[];for(let i=0;i<9;i++){if(M[8][i]===null){M[8][i]=false;res.push([8,i])}if(M[i][8]===null){M[i][8]=false;res.push([i,8])}}for(let i=0;i<8;i++){if(M[8][N-1-i]===null){M[8][N-1-i]=false}if(M[N-1-i][8]===null){M[N-1-i][8]=false}}
+ const ab=[];all.forEach(b=>{for(let i=7;i>=0;i--)ab.push((b>>i)&1)});let k=0,up=true;
+ const fixed=M.map(r=>r.map(v=>v!==null));
+ for(let c=N-1;c>0;c-=2){if(c==6)c--;for(let t=0;t<N;t++){const rr=up?N-1-t:t;for(let d=0;d<2;d++){const cc=c-d;if(!fixed[rr][cc]){let v=k<ab.length?ab[k]:0;k++;if((rr+cc)%2==0)v^=1;M[rr][cc]=!!v}}}up=!up}
+ let f=(1<<3|0)<<10;let rem=f;for(let i=14;i>=10;i--)if(rem>>i&1)rem^=0x537<<(i-10);f=(f|rem)^0x5412;
+ for(let i=0;i<15;i++){const b=(f>>i)&1;const a=i<6?[i,8]:i<8?[i+1,8]:[N-15+i,8];M[a[0]][a[1]]=!!b;const c2=i<8?[8,N-1-i]:i<9?[8,7]:[8,14-i];M[c2[0]][c2[1]]=!!b}
+ M[N-8][8]=true;
+ const s=6,cv=document.createElement('canvas');cv.width=cv.height=(N+8)*s;const g2=cv.getContext('2d');g2.fillStyle='#fff';g2.fillRect(0,0,cv.width,cv.height);g2.fillStyle='#0d0d14';
+ M.forEach((row,i)=>row.forEach((v,j)=>{if(v)g2.fillRect((j+4)*s,(i+4)*s,s,s)}));return cv.toDataURL()}
+try{cl.querySelector('.cl-qr img').src=qr('tel:'+num)}catch(e){cl.querySelector('.cl-qr').style.display='none'}
+let last=null;const open=()=>{last=document.activeElement;cl.hidden=false;cl.querySelector('.cl-call').focus()};
+const close=()=>{cl.hidden=true;last&&last.focus&&last.focus()};
+cl.querySelectorAll('[data-cl-x]').forEach(x=>x.onclick=close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!cl.hidden){e.stopImmediatePropagation();close()}},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]');if(!a||a.classList.contains('cl-call'))return;e.preventDefault();open()},true);
+const cp=cl.querySelector('.cl-copy'),fr=()=>document.documentElement.lang==='fr';
+cp.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText('+237 640 11 40 64');ok=true}catch(e){try{const t=document.createElement('textarea');t.value='+237 640 11 40 64';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
+ const s=cp.querySelector('span');const o=s.textContent;s.textContent=ok?(fr()?'Copié ✓':'Copied ✓'):(fr()?'Sélectionnez le numéro':'Select the number');cp.classList.toggle('ok',ok);setTimeout(()=>{s.textContent=o;cp.classList.remove('ok')},1800)};
+window.__callOpen=open;})();
+</script>
 
 <script>
 (() => {
