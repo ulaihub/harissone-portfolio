@@ -748,7 +748,7 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
         <button class="pill-glass ins-btn" id="insBtn" aria-pressed="false" aria-label="Inspect mode" title="Inspect">&lt;/&gt;</button>
         <button class="pill-glass theme-btn" id="themeBtn" aria-label="Theme"><svg viewBox="0 0 24 24" class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" class="i-sun"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
         <button class="pill-glass lang-btn" id="langBtn" aria-label="FR · Passer en français">FR</button>
-        <button class="pill-glass menu-btn" id="openMenu"><svg viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>MENU</button>
+        <button class="pill-glass menu-btn" id="openMenu" aria-label="Menu"><svg viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>MENU</button>
       </div>
     </div>
 
@@ -2966,6 +2966,25 @@ cp.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText('+237 
  const s=cp.querySelector('span');const o=s.textContent;s.textContent=ok?(fr()?'Copié ✓':'Copied ✓'):(fr()?'Sélectionnez le numéro':'Select the number');cp.classList.toggle('cl-done',ok);setTimeout(()=>{s.textContent=o;cp.classList.remove('cl-done')},1800)};
 window.__callOpen=open;})();
 </script>
+<style>
+/* macOS window buttons on every window of the site */
+.br-dots i,.term-top>i{background:#ff5f57!important;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25)}
+.br-dots i:nth-child(2),.term-top>i:nth-child(2){background:#febc2e!important}
+.br-dots i:nth-child(3),.term-top>i:nth-child(3){background:#28c840!important}
+.br-dots,.term-top{--mac:1}.br-dots{gap:8px}.br-dots i{width:12px;height:12px}
+</style>
+<style>
+/* small phones: the top bar must always fit, Menu included */
+@media (max-width:440px){.nav{column-gap:10px}.nav-right{gap:6px}
+ #openMenu{font-size:0;letter-spacing:0;width:44px;padding-left:0;padding-right:0;justify-content:center}#openMenu svg{width:18px;height:18px;margin:0}}
+@media (max-width:359px){#insBtn{display:none}.nav .brand svg{max-width:96px}}
+/* long project titles shrink to fit small screens */
+@media (max-width:480px){.pj-h{font-size:clamp(26px,10.5vw,40px)!important;overflow-wrap:anywhere}}
+/* window title bars: one line, no squeezed side text */
+.cs-bar b,.term-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cs-bar>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:480px){.cs-bar>span:last-child{display:none}.term-top span{flex:1}}
+</style>
 
 <script>
 (() => {
