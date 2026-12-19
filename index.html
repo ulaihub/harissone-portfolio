@@ -2591,60 +2591,42 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);['p
 .cs-go:hover{transform:translateY(-2px)}
 @media(max-width:800px){.cs-go{width:100%;font-size:12px;letter-spacing:0}.cs-meta{grid-template-columns:1fr 1fr}.cs-blocks{grid-template-columns:1fr}.cs-kpi{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.cs-b{opacity:1;transform:none;transition:none}}
+.cs2{max-width:760px}
+.cs-intro{margin:0;font:400 clamp(18px,1.7vw,22px)/1.6 var(--font,Inter,system-ui);color:#f2f2f6}
+.cs-role{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:rgba(232,230,255,.6)}.cs-role i{color:#8a5cff;font-style:normal}
+.cs-sec{margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08)}
+.cs-sec h4{margin:0 0 16px;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,230,255,.5)}
+.cs-sec ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.cs-sec li{position:relative;padding-left:22px;font:400 16px/1.55 var(--font,Inter,system-ui);color:rgba(242,242,246,.9)}
+.cs-sec li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#ff5fc8,#2de0ff)}
+.cs-stack{display:flex;flex-wrap:wrap;gap:10px}.cs-stack span{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#fff}
+.cs-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cs-live{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;padding:16px 22px;border-radius:999px;background:#f2f0ea;color:#111;text-decoration:none}
+.cs-live svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.cs2 .cs-go{border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.3);box-shadow:none;letter-spacing:.14em;text-transform:uppercase;padding:16px 22px}
+.cs2 .cs-go:hover{background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff);border-color:transparent}
+@media(max-width:600px){.cs-act>*{flex:1 1 100%;justify-content:center}.cs2 .cs-go,.cs-live{letter-spacing:.06em;font-size:12px}.cs-sec li{font-size:15px}}
 </style>
 <script>
 (()=>{
 window.__CASE={'bytes/bytesdesk':(L,T)=>`
-<div class="cs-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>case-study/bytesdesk.md</b><span>${T('rapport · en cours','report · in progress')}</span></div>
-<div class="cs-in">
- <div class="cs-meta">
-  <div><small>Client</small><span>Bytes-Corp<br>${T('mon employeur · produit interne','my employer · in-house product')}</span></div>
-  <div><small>${T('Année · statut','Year · status')}</small><span>2026<br>${T('en cours, de nouvelles fonctions arrivent','ongoing, new features keep coming')}</span></div>
-  <div><small>${T('Mon rôle','My role')}</small><span>${T('En équipe : j’ai dessiné la première maquette de l’interface, reprise par le développeur','Team project: I drew the first interface mockup, then taken over by the developer')}</span></div>
-  <div><small>${T('Modules','Modules')}</small><span>${T('Tickets · Tâches · Présences','Tickets · Tasks · Attendance')}</span></div>
- </div>
- <div class="cs-blocks">
-  <div class="cs-b"><h4><i>//</i> ${T('le problème','the problem')}</h4><p>${T('Le suivi des tâches se faisait dans des fichiers Excel que personne n’aimait remplir, moi compris : trop de travail, et encore un tableau à tenir. Les présences étaient notées à la main dans un cahier. Et les clients n’avaient pas de moyen simple de signaler un problème technique.','Tasks were tracked in Excel files nobody liked filling in, me included: too much work, and yet another sheet to keep up. Attendance was written by hand in a notebook. And clients had no simple way to report a technical issue.')}</p></div>
-  <div class="cs-b"><h4><i>//</i> ${T('la solution','the solution')}</h4><ul>
-   <li>${T('<b>Tickets</b> : chaque employé de chaque client a son propre lien, remplit un formulaire, et le ticket arrive chez les techniciens, qui le suivent jusqu’à « résolu »','<b>Tickets</b>: every employee of every client has a personal link, fills in a form, and the ticket reaches the technicians, who track it until “resolved”')}</li>
-   <li>${T('<b>Tâches</b> : le suivi passe d’Excel à la plateforme, plus simple à tenir au quotidien','<b>Tasks</b>: tracking moves from Excel to the platform, easier to keep up day to day')}</li>
-   <li>${T('<b>Présences</b> : arrivées et départs suivis en direct, à la place du cahier','<b>Attendance</b>: arrivals and departures tracked live, replacing the notebook')}</li></ul></div>
-  <div class="cs-b"><h4><i>//</i> ${T('mon rôle','my part')}</h4><p>${T('J’ai conçu l’ébauche de maquette de l’interface : les écrans et leur organisation. Je l’ai remise au développeur, qui a construit l’application à partir de là. Le directeur est satisfait du rendu visuel.','I designed the draft mockup of the interface: the screens and how they fit together. I handed it to the developer, who built the app from there. The director is pleased with the visual result.')}</p></div>
-  <div class="cs-b"><h4><i>//</i> ${T('la suite','what’s next')}</h4><p>${T('Bytes-Corp veut en faire un logiciel en ligne vendu par abonnement (SaaS), avec paiement intégré. De nouvelles fonctions sont ajoutées au fil des idées.','Bytes-Corp plans to turn it into subscription software (SaaS) with built-in payment. New features are added as ideas come.')}</p></div>
- </div>
- <div class="cs-kpi">
-  <div class="cs-k"><b data-n="200" data-s="+">0</b><span>${T('tickets traités','tickets handled')}</span></div>
-  <div class="cs-k"><b data-n="7" data-s="+">0</b><span>${T('entreprises clientes l’utilisent','client companies use it')}</span></div>
-  <div class="cs-k"><b data-n="3" data-s="">0</b><span>${T('modules : tickets, tâches, présences','modules: tickets, tasks, attendance')}</span></div>
-  <div class="cs-k"><b>1</b><span>${T('lien personnel par employé client pour ouvrir un ticket','personal link per client employee to open a ticket')}</span></div>
- </div>
- <div class="cs-end"><p><em>●</em> ${T('En service chez Bytes-Corp et ses clients.','In use at Bytes-Corp and its clients.')}</p><button type="button" class="cs-go">&gt; ${T('Lancer un projet comme celui-ci','Start a project like this one')}</button></div>
+<div class="cs-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>case-study/bytesdesk.md</b><span>${T('étude de cas / support IT','case study / IT support')}</span></div>
+<div class="cs-in cs2">
+ <p class="cs-intro">${T('La plateforme interne de Bytes-Corp pour gérer le support informatique de ses clients, le suivi des tâches et les présences du personnel.','Bytes-Corp’s in-house platform to run its clients’ IT support, task tracking and staff attendance.')}</p>
+ <p class="cs-role"><i>&gt;</i> ${T('2026 · en équipe : j’ai dessiné la première maquette de l’interface, reprise par le développeur','2026 · team project: I drew the first interface mockup, then taken over by the developer')}</p>
+ <div class="cs-sec"><h4>${T('Points forts','Highlights')}</h4><ul><li>${T('Tickets : chaque employé client a son lien, le ticket est suivi jusqu’à « résolu »','Tickets: each client employee has a personal link, tickets tracked until “resolved”')}</li><li>${T('Gestion des tâches dans la plateforme, à la place des fichiers Excel','Task management in the platform instead of Excel files')}</li><li>${T('Arrivées et départs du personnel suivis en direct, à la place du cahier','Staff arrivals and departures tracked live, replacing the notebook')}</li><li>${T('Pensée pour devenir un logiciel vendu par abonnement (SaaS)','Built to become subscription software (SaaS)')}</li></ul></div>
+ <div class="cs-sec"><h4>${T('Résultats','Outcomes')}</h4><ul><li>${T('Un seul outil pour les tickets, les tâches et les présences','One tool for tickets, tasks and attendance')}</li><li>${T('Les demandes des clients reçues et suivies au même endroit','Client requests received and tracked in one place')}</li></ul></div>
+ <div class="cs-sec"><h4>Stack</h4><div class="cs-stack"><span>React</span><span>Laravel</span></div></div>
+ <div class="cs-act"><a class="cs-live" href="https://bytesdesk.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>${T('Voir en ligne','View live')}</a><button type="button" class="cs-go">${T('Lancer un projet comme celui-ci','Start a project like this')} ↗</button></div>
 </div>`,'nfm/site':(L,T)=>`
-<div class="cs-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>case-study/nfm-avocats.md</b><span>${T('rapport de déploiement','deployment report')}</span></div>
-<div class="cs-in">
- <div class="cs-meta">
-  <div><small>Client</small><span>NFM Avocats<br>${T('Cabinet d’avocats · Douala','Law firm · Douala')}</span></div>
-  <div><small>${T('Année · durée','Year · length')}</small><span>2025<br>${T('environ 3 mois et demi','about three and a half months')}</span></div>
-  <div><small>${T('Mon rôle','My role')}</small><span>${T('Seul, de A à Z : design, développement, mise en ligne, formation','Solo, end to end: design, build, launch, training')}</span></div>
-  <div><small>Stack</small><span>WordPress · ${T('CSS sur mesure','custom CSS')} · ${T('scripts maison','custom scripts')}</span></div>
- </div>
- <div class="cs-blocks">
-  <div class="cs-b"><h4><i>//</i> ${T('le problème','the problem')}</h4><p>${T('Le cabinet avait déjà un site, mais il ne lui ressemblait pas. Il voulait un vrai site institutionnel, à la hauteur d’un cabinet d’avocats : simple, accueillant, qui attire du monde et permette aux futurs clients de le contacter facilement.','The firm already had a website, but it didn’t look like them. They wanted a true institutional site worthy of a law firm: simple, welcoming, able to draw people in and let future clients reach them easily.')}</p></div>
-  <div class="cs-b"><h4><i>//</i> ${T('la solution','the solution')}</h4><ul>
-   <li>${T('Un design sobre et sérieux, pensé pour inspirer confiance','A sober, serious design built to inspire trust')}</li>
-   <li>${T('Des formulaires de contact qui marchent vraiment','Contact forms that actually work')}</li>
-   <li>${T('Un espace recrutement pour recevoir les candidatures','A careers area to receive applications')}</li>
-   <li>${T('Une navigation simple pour trouver l’information vite','Simple navigation to find information fast')}</li></ul></div>
-  <div class="cs-b"><h4><i>//</i> ${T('la technique','the build')}</h4><p>${T('WordPress, pour que le cabinet puisse modifier son site lui-même. Là où WordPress ne suffisait pas, j’ai écrit mon propre CSS et injecté mes propres scripts. Puis mise en ligne et formation de l’équipe.','WordPress, so the firm can update its own site. Where WordPress fell short, I wrote my own CSS and injected my own scripts. Then launch and team training.')}</p></div>
-  <div class="cs-b"><h4><i>//</i> ${T('la méthode','the process')}</h4><p>${T('Un client très exigeant, attentif à chaque détail. Beaucoup d’allers-retours, chaque retouche reprise jusqu’à ce qu’elle lui convienne, jusqu’à sa validation finale.','A very demanding client, attentive to every detail. Many rounds of feedback, each change reworked until it was right, up to final sign-off.')}</p></div>
- </div>
- <div class="cs-kpi">
-  <div class="cs-k"><b data-n="2000" data-s="+">0</b><span>${T('visiteurs sur le site','visitors to the site')}</span></div>
-  <div class="cs-k"><b>24–72 h</b><span>${T('pour répondre aux demandes reçues par le site','to answer requests sent through the site')}</span></div>
-  <div class="cs-k"><b>${T('3,5 mois','3.5 months')}</b><span>${T('de la maquette à la mise en ligne','from mockup to launch')}</span></div>
-  <div class="cs-k"><b data-n="1" data-s="">0</b><span>${T('seule personne : design, code, mise en ligne, formation','person: design, code, launch, training')}</span></div>
- </div>
- <div class="cs-end"><p><em>✓</em> ${T('Livré, en ligne, validé par le client.','Shipped, live, signed off by the client.')}</p><button type="button" class="cs-go">&gt; ${T('Lancer un projet comme celui-ci','Start a project like this one')}</button></div>
+<div class="cs-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>case-study/nfm-avocats.md</b><span>${T('étude de cas / juridique','case study / legal')}</span></div>
+<div class="cs-in cs2">
+ <p class="cs-intro">${T('Le site institutionnel du cabinet NFM Avocats à Douala : une vitrine sérieuse et simple, qui permet aux futurs clients de prendre contact et aux candidats de postuler.','The institutional website of NFM Avocats, a law firm in Douala: a serious, simple showcase that lets future clients get in touch and candidates apply.')}</p>
+ <p class="cs-role"><i>&gt;</i> ${T('2025 · seul, de A à Z : design, développement, mise en ligne, formation','2025 · solo, end to end: design, build, launch, training')}</p>
+ <div class="cs-sec"><h4>${T('Points forts','Highlights')}</h4><ul><li>${T('Design institutionnel sobre, à l’image d’un cabinet d’avocats','Sober institutional design that fits a law firm')}</li><li>${T('Formulaires de contact qui fonctionnent vraiment','Contact forms that actually work')}</li><li>${T('Espace recrutement pour recevoir les candidatures','Careers area to receive applications')}</li><li>${T('Site modifiable par le cabinet lui-même, équipe formée','Site the firm can update itself, team trained')}</li></ul></div>
+ <div class="cs-sec"><h4>${T('Résultats','Outcomes')}</h4><ul><li>${T('Un site qui ressemble enfin au cabinet','A site that finally looks like the firm')}</li><li>${T('Un lien direct entre le cabinet, ses futurs clients et ses candidats','A direct line between the firm, its future clients and candidates')}</li></ul></div>
+ <div class="cs-sec"><h4>Stack</h4><div class="cs-stack"><span>WordPress</span><span>CSS</span><span>JavaScript</span></div></div>
+ <div class="cs-act"><a class="cs-live" href="https://nfmavocats.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>${T('Voir en ligne','View live')}</a><button type="button" class="cs-go">${T('Lancer un projet comme celui-ci','Start a project like this')} ↗</button></div>
 </div>`};
 window.__caseInit=box=>{
  const bs=box.querySelectorAll('.cs-b'),ks=box.querySelectorAll('.cs-k b[data-n]');const sc=box.closest('.pj')||null;
@@ -2652,7 +2634,7 @@ window.__caseInit=box=>{
   if(t.classList.contains('cs-b'))t.classList.add('on');else{const n=+t.dataset.n,s=t.dataset.s,t0=performance.now();
    (function f(){const k=Math.min(1,(performance.now()-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));t.textContent=v.toLocaleString(document.documentElement.lang==='fr'?'fr-FR':'en-US').replace(/\u202f|\u00a0/g,' ')+s;if(k<1)requestAnimationFrame(f)})()}}),{root:sc,threshold:.3});
  bs.forEach((b,i)=>{b.style.transitionDelay=(i%2)*.1+'s';io.observe(b)});ks.forEach(k=>io.observe(k));
- box.querySelector('.cs-go').onclick=()=>{window.__pj&&window.__pj.close();setTimeout(()=>document.getElementById('brief')?.scrollIntoView({behavior:'smooth'}),900)};
+ const g=box.querySelector('.cs-go');if(g)g.onclick=()=>{window.__pj&&window.__pj.close();setTimeout(()=>document.getElementById('brief')?.scrollIntoView({behavior:'smooth'}),900)};
 };})();
 </script>
 
