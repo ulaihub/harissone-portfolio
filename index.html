@@ -1753,7 +1753,7 @@ ms.forEach((m,i)=>{m.onmouseenter=()=>hl(i,1);m.onmouseleave=()=>hl(i,0)});})();
         </fieldset>
         <fieldset data-k="budget">
           <legend><code>03</code> <span data-fr="Budget envisagé">Planned budget</span>
-            <span class="br-cur" role="group" aria-label="Currency"><button type="button" data-c="XAF">FCFA</button><button type="button" data-c="EUR">€</button><button type="button" data-c="USD">$</button><button type="button" data-c="CAD">$CA</button></span></legend>
+            <span class="br-reg" id="brReg"></span></legend>
           <div class="br-ch" id="brBud"></div>
           <p class="br-bh" id="brBudHint" aria-live="polite"></p>
         </fieldset>
@@ -1813,6 +1813,7 @@ ms.forEach((m,i)=>{m.onmouseenter=()=>hl(i,1);m.onmouseleave=()=>hl(i,0)});})();
 .br-go:disabled{opacity:.35;cursor:not-allowed}.br-pr{color:#8a5cff}.br-go:not(:disabled):hover .br-pr{color:#fff}
 .br-bnone{margin:0;padding:12px 0;color:rgba(232,230,255,.5);font-style:italic;font:13px ui-monospace,SFMono-Regular,Menlo,monospace}.br-bh{margin:10px 0 0;min-height:1.2em;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.5)}#brBud button{animation:bdIn .35s cubic-bezier(.22,1,.36,1) both}@keyframes bdIn{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){#brBud button{animation:none}}
 .br-hint{margin:10px 0 0;font-size:12px;color:rgba(232,230,255,.45);text-align:center}
+.br-reg{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#7dffb2;background:rgba(125,255,178,.08);border:1px solid rgba(125,255,178,.25);white-space:nowrap}.br-reg i{width:6px;height:6px;border-radius:50%;background:#7dffb2;box-shadow:0 0 8px #7dffb2}
 .br-cur{margin-left:auto;display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .br-cur button{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.55);background:none;border:0;padding:6px 8px;border-radius:6px;cursor:pointer}
 .br-cur button[aria-pressed=true]{background:#8a5cff;color:#fff}
@@ -1828,18 +1829,18 @@ const S={type:[],time:null,budget:null};let prev='';
 const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return''}})();
 const CAN=/^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Whitehorse|Yellowknife|Iqaluit)/;
 let cur=tz.startsWith('Africa/')?'XAF':CAN.test(tz)?'CAD':tz.startsWith('Europe/')?'EUR':'USD';
-try{const c=localStorage.getItem('brCur');if(c)cur=c}catch(e){}
+const REG=tz==='Africa/Douala'?['Cameroun','Cameroon']:tz.startsWith('Africa/')?['Afrique','Africa']:cur==='CAD'?['Canada','Canada']:cur==='EUR'?['Europe','Europe']:['International','International'];
 const nf=n=>n.toLocaleString(fr()?'fr-FR':'en-US').replace(/\u202f|\u00a0/g,' ');
 const fmt=n=>{if(cur==='XAF')return n>=1e6?(nf(n/1e6)+(fr()?' M':'M')):nf(n);return nf(n)};
 const sym=()=>({XAF:' FCFA',EUR:' €',USD:' US$',CAD:' $CA'})[cur];
 /* Budget tiers depend on the project type (senior rates: strategy + design + code by one person).
    XAF in FCFA, INT in US$ (EUR same figures, CAD x1.35). Several types = their ranges added up. */
 const PRICE={
- design:{XAF:[15e4,5e5,15e5,4e6],INT:[500,1500,4000,10000]},
- site:{XAF:[8e5,2e6,5e6,12e6],INT:[2000,5000,12000,30000]},
- web:{XAF:[3e6,8e6,2e7,5e7],INT:[8000,20000,50000,120000]},
- mobile:{XAF:[4e6,1e7,25e6,6e7],INT:[10000,25000,60000,150000]},
- other:{XAF:[5e5,2e6,6e6,15e6],INT:[1500,5000,15000,40000]}};
+ design:{XAF:[1e5,3e5,8e5,2e6],INT:[500,1500,4000,10000]},
+ site:{XAF:[5e5,12e5,3e6,6e6],INT:[2000,5000,12000,30000]},
+ web:{XAF:[2e6,5e6,12e6,25e6],INT:[8000,20000,50000,120000]},
+ mobile:{XAF:[25e5,6e6,15e6,3e7],INT:[10000,25000,60000,150000]},
+ other:{XAF:[3e5,1e6,3e6,8e6],INT:[1500,5000,15000,40000]}};
 const HINT={design:['Logo, identité visuelle, affiches, campagnes réseaux.','Logo, brand identity, posters, social campaigns.'],
  site:['Site vitrine sur mesure, pensé pour être trouvé et pour convertir.','Custom website, built to be found and to convert.'],
  web:['Plateforme, tableau de bord ou SaaS : conception, design et code.','Platform, dashboard or SaaS: architecture, design and code.'],
@@ -1848,14 +1849,13 @@ const HINT={design:['Logo, identité visuelle, affiches, campagnes réseaux.','L
 const nice=n=>{if(n<=0)return 0;const e=Math.pow(10,Math.floor(Math.log10(n))),m=n/e,st=[1,1.2,1.5,1.8,2,2.5,3,3.5,4,4.5,5,6,7,8,9,10];return st.reduce((b,x)=>Math.abs(x-m)<Math.abs(b-m)?x:b)*e};
 const bud=document.getElementById('brBud'),bh=document.getElementById('brBudHint');
 function tiers(){const y=sym(),k=cur==='XAF'?'XAF':'INT',mul=cur==='CAD'?1.35:1,ty=S.type.length?S.type:[];
- form.querySelectorAll('.br-cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
+ const rg=document.getElementById('brReg');if(rg)rg.innerHTML='<i></i>'+T('Tarifs · ','Rates · ')+T(REG[0],REG[1])+' · '+sym().trim();
  if(!ty.length){bud.innerHTML=`<p class="br-bnone"><span class="cm">// ${T('choisissez d’abord le type de projet (01) : le budget s’adapte.','pick a project type first (01): the budget adapts.')}</span></p>`;if(bh)bh.textContent='';S.budget=null;return}
  const t=[0,1,2,3].map(i=>nice(ty.reduce((a,v)=>a+PRICE[v][k][i],0)*mul));
  const L=[['t4',T('Plus de ','Over ')+fmt(t[3])+y],['t3',fmt(t[2])+' – '+fmt(t[3])+y],['t2',fmt(t[1])+' – '+fmt(t[2])+y],['t1',fmt(t[0])+' – '+fmt(t[1])+y],['tbd',T('À discuter','Let’s discuss')]];
  bud.innerHTML=L.map(([v,l],i)=>`<button type="button" data-v="${v}" aria-pressed="${S.budget===v}" style="animation-delay:${i*40}ms">${l}</button>`).join('');
  bud.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.budget=S.budget===b.dataset.v?null:b.dataset.v;bud.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.budget));render()});
  if(bh)bh.textContent=ty.length>1?T('// '+ty.length+' projets combinés : les fourchettes s’additionnent.','// '+ty.length+' projects combined: ranges add up.'):'// '+T(HINT[ty[0]][0],HINT[ty[0]][1])}
-form.querySelectorAll('.br-cur button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;try{localStorage.setItem('brCur',cur)}catch(e){}tiers();render()});
 tiers();
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const lab=(k,v)=>{const b=form.querySelector(`[data-k="${k}"] [data-v="${v}"]`);return b?b.textContent.replace(/^[^\p{L}\d]+/u,'').trim():v};
@@ -1893,7 +1893,7 @@ go.onclick=()=>{if(go.disabled)return;
  if(co.value.trim())lines.push(T('• Entreprise : ','• Company: ')+co.value.trim());
  lines.push(T('• Projet : ','• Project: ')+S.type.map(v=>lab('type',v)).join(', '));
  if(S.time)lines.push(T('• Délai : ','• Deadline: ')+lab('time',S.time));
- if(S.budget)lines.push('• Budget : '.replace(' :',fr()?' :':':')+lab('budget',S.budget));
+ if(S.budget)lines.push('• Budget : '.replace(' :',fr()?' :':':')+lab('budget',S.budget));lines.push((fr()?'• Région : ':'• Region: ')+T(REG[0],REG[1]));
  if(idea.value.trim())lines.push(T('• Idée : ','• Idea: ')+idea.value.trim());
  const url='https://wa.me/237620172768?text='+encodeURIComponent(lines.join('\n'));
  goT.textContent=T('déploiement…','deploying…');bar.style.width='100%';
