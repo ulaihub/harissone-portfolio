@@ -1914,7 +1914,7 @@ const C={
  services:()=>{line(t('Mobile apps · Web apps · Websites · UI/UX design · Graphic design · Maintenance','Apps mobiles · Apps web · Sites web · Design UI/UX · Design graphique · Maintenance'));line(link(t('→ see the services section','→ voir la section services'),'goto services'))},
  stack:()=>line('Flutter · Kotlin · React · Laravel · WordPress · Figma · Photoshop · Illustrator'),
  socials:()=>[['Instagram','https://www.instagram.com/winterflye/','@winterflye'],['LinkedIn','https://www.linkedin.com/in/harissone','in/harissone'],['GitHub','https://github.com/harissonefares','harissonefares'],['WhatsApp',WA,'+237 620 17 27 68'],[t('Phone','Téléphone'),'tel:+237640114064','+237 640 11 40 64']].forEach(([n,u,h])=>line(`<div class="row"><span></span><span>${n}</span><span><a href="${u}" target="_blank" rel="noopener">${h}</a></span></div>`)),
- cv:()=>{line(t('Downloading the CV…','Téléchargement du CV…'),'dim');const a=document.createElement('a');a.href='assets/cv-harissone-fares-'+(document.documentElement.lang==='fr'?'fr':'en')+'.pdf';a.download='';document.body.appendChild(a);a.click();a.remove()},
+ cv:()=>{line(t('Downloading the CV…','Téléchargement du CV…'),'dim');const a=document.querySelector('.cv-dl[data-cv]');a&&a.click()},
  hire:()=>{line(t('Great! Opening WhatsApp with a message ready…','Super ! J’ouvre WhatsApp avec un message prêt…'));window.open(WA+'?text='+encodeURIComponent(t('Hello Harissone, I saw your portfolio and I have a project: ','Bonjour Harissone, j’ai vu votre portfolio et j’ai un projet : ')),'_blank','noopener')},
  theme:()=>{setTheme(theme==='dark'?'light':'dark');line(t('Theme: ','Thème : ')+'<b>'+(theme==='dark'?t('dark','sombre'):t('light','clair'))+'</b>','dim')},
  lang:()=>{document.getElementById('langBtn').click();line(t('Language: English','Langue : français'),'dim')},
@@ -2673,6 +2673,13 @@ html[data-theme=dark] .fm-cv{border-color:rgba(255,255,255,.2)}
 <script>
 (()=>{const set=()=>{const L=document.documentElement.lang==='fr'?'fr':'en';document.querySelectorAll('[data-cv]').forEach(a=>{a.href='assets/cv-harissone-fares-'+L+'.pdf';a.setAttribute('download','CV-Harissone-Fares-'+L.toUpperCase()+'.pdf')})};
 set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();
+</script>
+<script>
+/* Inside the Claude artifact viewer plain downloads are blocked: use the downloads capability there; elsewhere the normal link works. */
+(()=>{let dl=null;if(window.claude&&claude.use)claude.use('downloads').then(n=>{dl=n}).catch(()=>{});
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-cv]');if(!a||!dl)return;e.preventDefault();
+ try{const r=await fetch(a.getAttribute('href'));const b=await r.blob();await dl.save({filename:a.getAttribute('download')||'CV-Harissone-Fares.pdf',data:b})}
+ catch(err){if(err&&err.code&&err.code!=='declined')window.open(a.href,'_blank','noopener')}},true);})();
 </script>
 
 <script>
