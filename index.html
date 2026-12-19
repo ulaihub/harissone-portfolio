@@ -1627,7 +1627,7 @@ window.__pj={open,close,go};
     <div class="av2-l rv">
       <span class="eyebrow"><i class="dot"></i><span data-fr="Avis clients">Client reviews</span></span>
       <h2 class="h2" data-fr="Revue de code : approuvée.">Code review: approved.</h2>
-      <p class="br-lead" data-fr="Ce que des dirigeants avec qui j’ai travaillé m’ont écrit sur WhatsApp.">What business leaders I’ve worked with wrote to me on WhatsApp.</p>
+      <p class="br-lead" data-fr="Des dirigeants m’ont confié leur image. Voici leur verdict.">Business leaders trusted me with their image. Here’s their verdict.</p>
       <ul class="av2-rev" aria-label="Reviewers">
         <li data-i="0"><span class="av-i">J</span><span><b>Joël</b><em data-fr="DG · Eureka Immigration Agency">CEO · Eureka Immigration Agency</em></span><s data-fr="✓ approuvé">✓ approved</s></li>
         <li data-i="1"><span class="av-i">BN</span><span><b>Bérenger Noumbo</b><em data-fr="DG · Thrust Techno Corporation">CEO · Thrust Techno Corporation</em></span><s data-fr="✓ approuvé">✓ approved</s></li>
@@ -1637,9 +1637,9 @@ window.__pj={open,close,go};
       <div class="av2-score"><b><span id="avN">0</span>/4</b><span data-fr="relectures approuvées">reviews approved</span><i><u id="avBar"></u></i></div>
     </div>
     <div class="av2-chat rv" aria-live="polite">
-      <div class="av-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>reviews.chat</b><span style="flex:1"></span><em class="av2-on"><i></i>online</em></div>
+      <div class="av-bar"><span class="mac"><i></i><i></i><i></i></span><b class="av2-t">reviews.chat</b><em class="av2-on"><i></i>online</em></div>
       <div class="av2-body" id="avBody">
-        <div class="av2-day" data-fr="WhatsApp · messages reçus">WhatsApp · messages received</div>
+        <div class="av2-day" data-fr="4 nouveaux messages">4 new messages</div>
         <div class="av2-m" data-i="0"><span class="av-i">J</span><div class="av2-b"><b>Joël <em data-fr="· DG, Eureka">· CEO, Eureka</em></b><p data-fr="Tu as vraiment du génie dans ce que tu fais. Tes travaux apportent de vrais résultats à l’entreprise, en chiffres et en rentabilité.">You truly have a gift for what you do. Your work brings real results to the business, in figures and in profitability.</p><small>✓✓</small></div></div>
         <div class="av2-m" data-i="1"><span class="av-i">BN</span><div class="av2-b"><b>Bérenger Noumbo <em data-fr="· DG, Thrust Techno">· CEO, Thrust Techno</em></b><p data-fr="Tes travaux sont vraiment d’excellente qualité, c’est très beau. Beaucoup de personnes autour de moi apprécient ce que tu produis.">Your work is truly excellent quality, it’s really beautiful. Many people around me love what you produce.</p><small>✓✓</small></div></div>
         <div class="av2-m" data-i="2"><span class="av-i">CD</span><div class="av2-b"><b>Cédric Djiogap <em data-fr="· Eureka">· Eureka</em></b><p data-fr="Tes visuels sont vraiment très beaux, agréables et faciles à comprendre.">Your visuals are really beautiful, pleasant and easy to understand.</p><small>✓✓</small></div></div>
@@ -1685,17 +1685,31 @@ html[data-theme=dark] .av2-rev li{background:rgba(255,255,255,.04);border-color:
 .av2-typ div{display:flex;gap:4px;padding:14px 16px;border-radius:18px 18px 18px 4px;background:#1a1a26}
 .av2-typ div i{width:7px;height:7px;border-radius:50%;background:rgba(232,230,255,.6);animation:avDot 1s infinite}.av2-typ div i:nth-child(2){animation-delay:.15s}.av2-typ div i:nth-child(3){animation-delay:.3s}
 @keyframes avDot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+
+.mac{display:flex;gap:8px}.mac i{width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25)}.mac i:nth-child(2){background:#febc2e}.mac i:nth-child(3){background:#28c840}
+.av2-chat .av-bar{position:relative;padding:14px 16px;background:linear-gradient(#1c1c27,#15151f)}.av2-t{position:absolute;left:50%;transform:translateX(-50%);color:rgba(232,230,255,.7)}.av2-on{margin-left:auto}
+.av-i{background:#fff!important;border:1px solid rgba(138,92,255,.25);overflow:hidden;padding:5px;box-sizing:border-box}.av-i svg{width:100%;height:100%;display:block}
+.av2-chat .av-i{background:#1d1d2b!important;border-color:rgba(255,255,255,.1)}
 @media(max-width:960px){.av2{grid-template-columns:1fr;gap:28px}.av2-l{position:static}.av2-body{min-height:0}}
 @media(max-width:620px){.avis{padding:110px 16px 0}.av2-rev em{font-size:11px}.av2-b p{font-size:15px}.av2-m[data-i="0"] .av2-b p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.av2-m{display:flex;opacity:1;transform:none;animation:none}}
 </style>
 <script>
 (()=>{const sec=document.getElementById('avis');if(!sec)return;const ms=[...sec.querySelectorAll('.av2-m')],rv=[...sec.querySelectorAll('.av2-rev li')],typ=document.getElementById('avTyp'),ti=document.getElementById('avTi'),N=document.getElementById('avN'),bar=document.getElementById('avBar');
+
+/* identicons: a unique 5x5 symmetric pixel pattern per person, in brand colours */
+const pal=['#ff5fc8','#8a5cff','#3d7bff','#2de0ff'];
+const idc=name=>{let h=2166136261;for(const c of name){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+ let k=0;const cnt=v=>{let c=0;for(let i=0;i<15;i++)c+=(v>>>(i+4))&1;return c};while(cnt(h)<7||cnt(h)>11){h=Math.imul(h^(++k),2654435761)>>>0}
+ const col=pal[h%4],col2=pal[((h>>>2)+1)%4];let r='';for(let y=0;y<5;y++)for(let x=0;x<3;x++){const bit=(h>>>(y*3+x+4))&1;if(bit){const f=(x+y)%2?col2:col;r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${f}"/>`;if(x<2)r+=`<rect x="${4-x}" y="${y}" width="1" height="1" fill="${f}"/>`}}
+ return `<svg viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
+sec.querySelectorAll('.av2-rev li').forEach((li,i)=>{const nm=li.querySelector('b').textContent;const svg=idc(nm);li.querySelector('.av-i').innerHTML=svg;const m=ms[i];if(m)m.querySelector('.av-i').innerHTML=svg});
+const nameOf=i=>rv[i]?rv[i].querySelector('b').textContent:'';
 let n=0;const mark=i=>{if(rv[i]){rv[i].classList.add('on');n++;N.textContent=n;bar.style.width=n*25+'%'}};
 const showAll=()=>{ms.forEach((m,i)=>{m.classList.add('in');mark(i)})};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){showAll();return}
 let started=false;const run=async()=>{const w=t=>new Promise(r=>setTimeout(r,t));
- for(let i=0;i<ms.length;i++){const m=ms[i],me=m.classList.contains('av2-me');if(!me){ti.textContent=m.querySelector('.av-i').textContent;typ.classList.add('on');ms[ms.length-1].after(typ)}
+ for(let i=0;i<ms.length;i++){const m=ms[i],me=m.classList.contains('av2-me');if(!me){ti.innerHTML=m.querySelector('.av-i').innerHTML;typ.classList.add('on');ms[ms.length-1].after(typ)}
   await w(me?500:1100);typ.classList.remove('on');m.classList.add('in');if(!me)mark(i);await w(450)}};
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;o.disconnect();run()}},{threshold:.25}).observe(sec.querySelector('.av2-chat'));
 const hl=(i,on)=>{ms[i]&&ms[i].classList.toggle('hi',on);rv[i]&&rv[i].classList.toggle('hi',on)};
