@@ -1623,40 +1623,85 @@ window.__pj={open,close,go};
   </section>
 <!-- ═════════ PROJECT BRIEF: a form that writes its own code, then "deploys" to WhatsApp ═════════ -->
 <section class="avis" id="avis">
-  <div class="rv">
-    <span class="eyebrow"><i class="dot"></i><span data-fr="Avis clients">Client reviews</span></span>
-    <h2 class="h2" data-fr="Ils en parlent mieux que moi.">They say it better than I do.</h2>
-    <p class="br-lead" data-fr="Des messages reçus sur WhatsApp, de la part de dirigeants avec qui j’ai travaillé.">Messages received on WhatsApp from business leaders I’ve worked with.</p>
-  </div>
-  <div class="av-grid">
-    <figure class="av-c av-big rv"><div class="av-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>eureka.log</b></div>
-      <blockquote data-fr="« Tu as vraiment du génie dans ce que tu fais. Tes travaux apportent de vrais résultats à l’entreprise, en chiffres et en rentabilité. »">“You truly have a gift for what you do. Your work brings real results to the business, in figures and in profitability.”</blockquote>
-      <figcaption><span class="av-i">J</span><span><b>Joël</b><em data-fr="Directeur général, Eureka Immigration Agency">CEO, Eureka Immigration Agency</em></span></figcaption></figure>
-    <figure class="av-c rv"><div class="av-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>thrust.log</b></div>
-      <blockquote data-fr="« Tes travaux sont vraiment d’excellente qualité, c’est très beau. Beaucoup de personnes autour de moi apprécient ce que tu produis. »">“Your work is truly excellent quality, it’s really beautiful. Many people around me love what you produce.”</blockquote>
-      <figcaption><span class="av-i">BN</span><span><b>Bérenger Noumbo</b><em data-fr="Directeur général, Thrust Techno Corporation">CEO, Thrust Techno Corporation</em></span></figcaption></figure>
-    <figure class="av-c rv"><div class="av-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>eureka.log</b></div>
-      <blockquote data-fr="« Tes visuels sont vraiment très beaux, agréables et faciles à comprendre. »">“Your visuals are really beautiful, pleasant and easy to understand.”</blockquote>
-      <figcaption><span class="av-i">CD</span><span><b>Cédric Djiogap</b><em data-fr="Collaborateur, Eureka Immigration Agency">Associate, Eureka Immigration Agency</em></span></figcaption></figure>
-    <figure class="av-c av-wide rv"><div class="av-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>speed.log</b></div>
-      <blockquote data-fr="« Tes visuels sont beaux. »">“Your visuals are beautiful.”</blockquote>
-      <figcaption><span class="av-i">Z</span><span><b>M. Zeukeng</b><em data-fr="Directeur, Speed High-Tech">Director, Speed High-Tech</em></span></figcaption></figure>
+  <div class="av2">
+    <div class="av2-l rv">
+      <span class="eyebrow"><i class="dot"></i><span data-fr="Avis clients">Client reviews</span></span>
+      <h2 class="h2" data-fr="Revue de code : approuvée.">Code review: approved.</h2>
+      <p class="br-lead" data-fr="Ce que des dirigeants avec qui j’ai travaillé m’ont écrit sur WhatsApp.">What business leaders I’ve worked with wrote to me on WhatsApp.</p>
+      <ul class="av2-rev" aria-label="Reviewers">
+        <li data-i="0"><span class="av-i">J</span><span><b>Joël</b><em data-fr="DG · Eureka Immigration Agency">CEO · Eureka Immigration Agency</em></span><s data-fr="✓ approuvé">✓ approved</s></li>
+        <li data-i="1"><span class="av-i">BN</span><span><b>Bérenger Noumbo</b><em data-fr="DG · Thrust Techno Corporation">CEO · Thrust Techno Corporation</em></span><s data-fr="✓ approuvé">✓ approved</s></li>
+        <li data-i="2"><span class="av-i">CD</span><span><b>Cédric Djiogap</b><em data-fr="Collaborateur · Eureka Immigration">Associate · Eureka Immigration</em></span><s data-fr="✓ approuvé">✓ approved</s></li>
+        <li data-i="3"><span class="av-i">Z</span><span><b>M. Zeukeng</b><em data-fr="Directeur · Speed High-Tech">Director · Speed High-Tech</em></span><s data-fr="✓ approuvé">✓ approved</s></li>
+      </ul>
+      <div class="av2-score"><b><span id="avN">0</span>/4</b><span data-fr="relectures approuvées">reviews approved</span><i><u id="avBar"></u></i></div>
+    </div>
+    <div class="av2-chat rv" aria-live="polite">
+      <div class="av-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>reviews.chat</b><span style="flex:1"></span><em class="av2-on"><i></i>online</em></div>
+      <div class="av2-body" id="avBody">
+        <div class="av2-day" data-fr="WhatsApp · messages reçus">WhatsApp · messages received</div>
+        <div class="av2-m" data-i="0"><span class="av-i">J</span><div class="av2-b"><b>Joël <em data-fr="· DG, Eureka">· CEO, Eureka</em></b><p data-fr="Tu as vraiment du génie dans ce que tu fais. Tes travaux apportent de vrais résultats à l’entreprise, en chiffres et en rentabilité.">You truly have a gift for what you do. Your work brings real results to the business, in figures and in profitability.</p><small>✓✓</small></div></div>
+        <div class="av2-m" data-i="1"><span class="av-i">BN</span><div class="av2-b"><b>Bérenger Noumbo <em data-fr="· DG, Thrust Techno">· CEO, Thrust Techno</em></b><p data-fr="Tes travaux sont vraiment d’excellente qualité, c’est très beau. Beaucoup de personnes autour de moi apprécient ce que tu produis.">Your work is truly excellent quality, it’s really beautiful. Many people around me love what you produce.</p><small>✓✓</small></div></div>
+        <div class="av2-m" data-i="2"><span class="av-i">CD</span><div class="av2-b"><b>Cédric Djiogap <em data-fr="· Eureka">· Eureka</em></b><p data-fr="Tes visuels sont vraiment très beaux, agréables et faciles à comprendre.">Your visuals are really beautiful, pleasant and easy to understand.</p><small>✓✓</small></div></div>
+        <div class="av2-m" data-i="3"><span class="av-i">Z</span><div class="av2-b"><b>M. Zeukeng <em data-fr="· Speed High-Tech">· Speed High-Tech</em></b><p data-fr="Tes visuels sont beaux.">Your visuals are beautiful.</p><small>✓✓</small></div></div>
+        <div class="av2-m av2-me" data-i="4"><div class="av2-b"><p data-fr="Votre avis pourrait être le prochain.">Your review could be next.</p><a href="#brief" class="av2-go" data-fr="$ lancer un projet →">$ start a project →</a></div></div>
+        <div class="av2-typ" id="avTyp"><span class="av-i" id="avTi">J</span><div><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
   </div>
 </section>
 <style>
 .avis{padding:150px 24px 0;max-width:1180px;margin:0 auto}
-.av-grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.av-c{margin:0;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#0d0d14;color:#e8e6ff;border:1px solid rgba(138,92,255,.25);box-shadow:0 30px 70px -30px rgba(61,40,140,.45)}
-.av-big{grid-row:span 2}.av-wide{grid-column:span 2}
-.av-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07);font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.55)}.av-bar b{font-weight:500}
-.av-c blockquote{margin:0;padding:26px 24px 8px;flex:1;font:500 17px/1.55 var(--font,Inter,system-ui);color:#f3f1ff;position:relative}
-.av-big blockquote{font-size:clamp(20px,2.2vw,26px);line-height:1.45;padding-top:34px}
-.av-c figcaption{display:flex;align-items:center;gap:12px;padding:18px 24px 22px}
+.av2{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.av2-l{position:sticky;top:110px}
+.av2-rev{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:8px}
+.av2-rev li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.6);cursor:pointer;transition:border-color .3s,transform .3s,box-shadow .3s,opacity .3s;opacity:.55}
+html[data-theme=dark] .av2-rev li{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.av2-rev li.on{opacity:1}.av2-rev li:hover,.av2-rev li.hi{border-color:#8a5cff;transform:translateX(4px);box-shadow:0 10px 30px -12px rgba(138,92,255,.5)}
+.av2-rev li>span:nth-child(2){flex:1;min-width:0}.av2-rev b{display:block;font-size:15px}.av2-rev em{display:block;font-style:normal;font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted,#777);margin-top:2px}
+.av2-rev s{text-decoration:none;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;padding:5px 9px;border-radius:999px;color:#999;border:1px dashed rgba(0,0,0,.2);white-space:nowrap;transition:all .4s}
+.av2-rev li.on s{color:#0f9d58;border:1px solid rgba(15,157,88,.35);background:rgba(15,157,88,.08)}
+.av2-score{margin-top:22px;display:flex;align-items:center;gap:12px;font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted,#777)}
+.av2-score b{font:700 28px var(--font,Inter,system-ui);color:var(--fg,#111)}.av2-score i{flex:1;height:6px;border-radius:9px;background:rgba(0,0,0,.08);overflow:hidden}
+.av2-score u{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff);transition:width .6s cubic-bezier(.22,1,.36,1)}
 .av-i{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 13px var(--font,Inter,system-ui);color:#fff;background:linear-gradient(135deg,#ff5fc8,#8a5cff,#3d7bff)}
-.av-c figcaption b{display:block;font-size:15px;color:#fff}.av-c figcaption em{display:block;font-style:normal;font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.55);margin-top:3px}
-@media(max-width:960px){.av-grid{grid-template-columns:1fr 1fr}.av-big{grid-column:span 2;grid-row:auto}.av-wide{grid-column:span 2}}
-@media(max-width:620px){.avis{padding:110px 16px 0}.av-grid{grid-template-columns:1fr}.av-big,.av-wide{grid-column:auto}}
+.av2-chat{border-radius:24px;overflow:hidden;background:#0d0d14;color:#e8e6ff;border:1px solid rgba(138,92,255,.3);box-shadow:0 40px 90px -30px rgba(61,40,140,.55)}
+.av-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07);font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.55)}.av-bar b{font-weight:500}
+.av2-on{font-style:normal;display:flex;align-items:center;gap:6px;color:#7dffb2}.av2-on i{width:7px;height:7px;border-radius:50%;background:#7dffb2;box-shadow:0 0 8px #7dffb2}
+.av2-body{padding:20px 18px 24px;min-height:560px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(120% 60% at 100% 0,rgba(138,92,255,.12),transparent 60%),radial-gradient(80% 50% at 0 100%,rgba(255,95,200,.08),transparent 60%)}
+.av2-day{align-self:center;font:500 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.5);padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.05);margin-bottom:4px}
+.av2-m{display:flex;align-items:flex-end;gap:10px;max-width:92%;opacity:0;transform:translateY(14px) scale(.97);transform-origin:left bottom;display:none}
+.av2-m.in{display:flex;animation:avIn .5s cubic-bezier(.22,1,.36,1) forwards}@keyframes avIn{to{opacity:1;transform:none}}
+.av2-m .av-i{width:32px;height:32px;font-size:11px}
+.av2-b{position:relative;padding:12px 15px 10px;border-radius:18px 18px 18px 4px;background:#1a1a26;border:1px solid rgba(255,255,255,.06);transition:box-shadow .3s,border-color .3s}
+.av2-m.hi .av2-b{border-color:#8a5cff;box-shadow:0 0 0 3px rgba(138,92,255,.25)}
+.av2-b>b{display:block;font:600 12.5px var(--font,Inter,system-ui);color:#ff8fd8;margin-bottom:4px}.av2-b>b em{font-style:normal;font-weight:500;color:rgba(232,230,255,.45)}
+.av2-b p{margin:0;font:400 15.5px/1.5 var(--font,Inter,system-ui);color:#f3f1ff}
+.av2-m[data-i="0"] .av2-b p{font-size:18px;font-weight:500}
+.av2-b small{display:block;text-align:right;font-size:11px;color:#2de0ff;margin-top:2px;letter-spacing:-2px}
+.av2-me{align-self:flex-end;transform-origin:right bottom}.av2-me .av2-b{border-radius:18px 18px 4px 18px;background:linear-gradient(120deg,#ff5fc8,#8a5cff 55%,#3d7bff);border:0}
+.av2-me p{font-weight:600}.av2-go{display:inline-block;margin-top:8px;font:600 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.25)}.av2-go:hover{background:rgba(0,0,0,.4)}
+.av2-typ{display:none;align-items:flex-end;gap:10px}.av2-typ.on{display:flex}.av2-typ .av-i{width:32px;height:32px;font-size:11px}
+.av2-typ div{display:flex;gap:4px;padding:14px 16px;border-radius:18px 18px 18px 4px;background:#1a1a26}
+.av2-typ div i{width:7px;height:7px;border-radius:50%;background:rgba(232,230,255,.6);animation:avDot 1s infinite}.av2-typ div i:nth-child(2){animation-delay:.15s}.av2-typ div i:nth-child(3){animation-delay:.3s}
+@keyframes avDot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+@media(max-width:960px){.av2{grid-template-columns:1fr;gap:28px}.av2-l{position:static}.av2-body{min-height:0}}
+@media(max-width:620px){.avis{padding:110px 16px 0}.av2-rev em{font-size:11px}.av2-b p{font-size:15px}.av2-m[data-i="0"] .av2-b p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.av2-m{display:flex;opacity:1;transform:none;animation:none}}
 </style>
+<script>
+(()=>{const sec=document.getElementById('avis');if(!sec)return;const ms=[...sec.querySelectorAll('.av2-m')],rv=[...sec.querySelectorAll('.av2-rev li')],typ=document.getElementById('avTyp'),ti=document.getElementById('avTi'),N=document.getElementById('avN'),bar=document.getElementById('avBar');
+let n=0;const mark=i=>{if(rv[i]){rv[i].classList.add('on');n++;N.textContent=n;bar.style.width=n*25+'%'}};
+const showAll=()=>{ms.forEach((m,i)=>{m.classList.add('in');mark(i)})};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){showAll();return}
+let started=false;const run=async()=>{const w=t=>new Promise(r=>setTimeout(r,t));
+ for(let i=0;i<ms.length;i++){const m=ms[i],me=m.classList.contains('av2-me');if(!me){ti.textContent=m.querySelector('.av-i').textContent;typ.classList.add('on');ms[ms.length-1].after(typ)}
+  await w(me?500:1100);typ.classList.remove('on');m.classList.add('in');if(!me)mark(i);await w(450)}};
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;o.disconnect();run()}},{threshold:.25}).observe(sec.querySelector('.av2-chat'));
+const hl=(i,on)=>{ms[i]&&ms[i].classList.toggle('hi',on);rv[i]&&rv[i].classList.toggle('hi',on)};
+rv.forEach((li,i)=>{li.onmouseenter=()=>hl(i,1);li.onmouseleave=()=>hl(i,0);li.onclick=()=>{if(!ms[i].classList.contains('in'))showAll();ms.forEach((_,j)=>hl(j,0));hl(i,1);ms[i].scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>hl(i,0),1600)}});
+ms.forEach((m,i)=>{m.onmouseenter=()=>hl(i,1);m.onmouseleave=()=>hl(i,0)});})();
+</script>
 
 <section class="brief" id="brief">
   <div class="rv">
