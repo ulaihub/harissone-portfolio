@@ -1559,25 +1559,42 @@ window.__pj={open,close,go};
             <button type="button" data-k="laravel">api.php</button>
           </div>
           <pre class="cb-code"><code id="cbCode"></code><i class="cb-caret"></i></pre>
-          <div class="cb-status"><span id="cbLang">Dart · Flutter</span><span id="cbPos">Ln 1, Col 1</span><span class="ok">● <span data-fr="Compilé">Compiled</span></span></div>
+          <div class="cb-status"><span id="cbLang">Dart · Flutter</span><span id="cbPos">Ln 1, Col 1</span><span class="cb-ok" id="cbOk"><i></i><span data-fr="Compilé">Compiled</span></span></div>
         </div>
         <div class="cb-preview" id="cbPrev">
           <div class="pv pv-flutter on">
-            <div class="phone"><div class="notch"></div>
-              <div class="ph-bar">Douala Delivery</div>
-              <div class="ph-card"><b>TR-2041</b><span data-fr="En route · 12 min">On the way · 12 min</span><i class="prog"><em></em></i></div>
-              <div class="ph-card dim"><b>TR-2040</b><span data-fr="Livrée ✓">Delivered ✓</span></div>
-              <button type="button" class="ph-btn" data-fr="Nouvelle course">New delivery</button>
+            <div class="phone" data-ln="5"><div class="notch"></div>
+              <div class="ph-sb"><span>9:41</span><span>●●● 4G</span></div>
+              <div class="ph-bar" data-ln="6"><span>Douala Delivery</span><i class="ph-av">H</i></div>
+              <div class="ph-map" data-ln="8"><svg viewBox="0 0 180 84" aria-hidden="true">
+                <path d="M0 22H180M0 58H180M40 0V84M110 0V84M150 0V84M0 84L70 0" stroke="#e3e3ea" stroke-width="5" fill="none"/>
+                <path id="rt" d="M22 70C40 70 40 58 70 58S110 46 110 30 140 14 158 14" stroke="url(#rg)" stroke-width="3.5" fill="none" stroke-linecap="round" class="rt"/>
+                <defs><linearGradient id="rg"><stop offset="0" stop-color="#ff5fc8"/><stop offset="1" stop-color="#2de0ff"/></linearGradient></defs>
+                <circle cx="22" cy="70" r="4.5" fill="#ff5fc8"/><circle cx="158" cy="14" r="5" fill="#2de0ff" stroke="#fff" stroke-width="2"/>
+                <circle r="5" fill="#6b4dff" stroke="#fff" stroke-width="2"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;.62;.62" keyTimes="0;.8;1" calcMode="linear"><mpath href="#rt"/></animateMotion></circle>
+              </svg><span class="mp a">Akwa</span><span class="mp b">Bonapriso</span></div>
+              <div class="ph-card" data-ln="9"><div class="ph-row"><b>TR-2041</b><em class="eta"><span class="cnt" data-to="12">12</span> min</em></div><span data-fr="Paul M. · moto · en route">Paul M. · moto · on the way</span><i class="prog"><em></em></i></div>
+              <div class="ph-card dim" data-ln="10"><div class="ph-row"><b>TR-2040</b><em class="ok2">✓</em></div><span data-fr="Livrée à 14:32">Delivered at 14:32</span></div>
+              <button type="button" class="ph-btn" data-ln="14" data-fr="Nouvelle course">New delivery</button>
             </div>
           </div>
           <div class="pv pv-react">
-            <div class="browser"><div class="bb"><i></i><i></i><i></i><span>app.local:5173</span></div>
-              <div class="dash"><div class="kpi"><small data-fr="Tickets ouverts">Open tickets</small><b>12</b></div><div class="kpi"><small data-fr="Dans les délais">On time</small><b>96%</b></div>
-              <div class="bars2"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:70%"></i><i style="--h:92%"></i></div></div></div>
+            <div class="browser" data-ln="7"><div class="bb"><i></i><i></i><i></i><span>app.local:5173/dashboard</span></div>
+              <div class="app"><nav class="side"><i class="on"></i><i></i><i></i><i></i></nav>
+              <div class="dash"><div class="dh"><b>Helpdesk</b><span class="live"><i></i>live</span></div>
+                <div class="kpi" data-ln="8"><small data-fr="Tickets ouverts">Open tickets</small><b class="cnt" data-to="12">12</b></div>
+                <div class="kpi" data-ln="9"><small data-fr="Dans les délais">On time</small><b><span class="cnt" data-to="96">96</span>%<em class="up">+4</em></b></div>
+                <div class="kpi" data-ln="10"><small data-fr="Réponse moy.">Avg. reply</small><b><span class="cnt" data-to="18">18</span><small class="u">min</small></b></div>
+                <div class="bars2" data-ln="11"><i style="--h:40%" data-d="Mon" data-df="Lun"></i><i style="--h:65%" data-d="Tue" data-df="Mar"></i><i style="--h:52%" data-d="Wed" data-df="Mer"></i><i style="--h:80%" data-d="Thu" data-df="Jeu"></i><i style="--h:70%" data-d="Fri" data-df="Ven"></i><i style="--h:92%" data-d="Sat" data-df="Sam"></i></div>
+                <ul class="tl" data-ln="12">
+                  <li><span>#1284</span><b data-fr="Imprimante bloquée">Printer jammed</b><em class="p h" data-fr="Haute">High</em></li>
+                  <li><span>#1283</span><b data-fr="Accès VPN">VPN access</b><em class="p m" data-fr="Moyenne">Medium</em></li>
+                  <li><span>#1281</span><b data-fr="Nouveau poste">New laptop</b><em class="p l" data-fr="Basse">Low</em></li>
+                </ul></div></div></div>
           </div>
           <div class="pv pv-laravel">
-            <div class="term2"><div class="bb"><i></i><i></i><i></i><span>GET /api/projects</span></div>
-<pre>HTTP/1.1 <b class="g">200 OK</b>
+            <div class="term2" data-ln="1"><div class="bb"><i></i><i></i><i></i><span>GET /api/projects</span></div>
+<pre data-ln="999">HTTP/1.1 <b class="g">200 OK</b>
 {
   <span class="k">"data"</span>: [
     { <span class="k">"name"</span>: <span class="s">"NFM Avocats"</span>, <span class="k">"stack"</span>: <span class="s">"WordPress"</span> },
@@ -2215,7 +2232,40 @@ document.querySelectorAll('.pc-media').forEach(m=>{
 @keyframes cbk{50%{opacity:0}}
 .cb-code .kw{color:#c792ff}.cb-code .ty{color:#2de0ff}.cb-code .st{color:#ffb86b}.cb-code .cm{color:#5f6070;font-style:italic}.cb-code .fn{color:#7aa2ff}.cb-code .nb{color:#ff7ab8}.cb-code .tg{color:#ff5fc8}
 .cb-status{display:flex;gap:22px;padding:10px 20px;font:12px ui-monospace,Menlo,monospace;color:#7d7e8a;background:#08080b;border-top:1px solid rgba(255,255,255,.06)}
-.cb-status .ok{margin-left:auto;color:#2de0ff}
+.cb-ok{margin-left:auto;color:#2de0ff;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cb-ok i{width:7px;height:7px;border-radius:50%;background:#28c840;box-shadow:0 0 8px #28c840}
+.cb-ok.busy{color:#febc2e}.cb-ok.busy i{background:#febc2e;box-shadow:0 0 8px #febc2e;animation:cbk .8s steps(1) infinite}
+.cb-ok.busy span{font-size:0}.cb-ok.busy span::after{content:'Building…';font-size:12px}html[lang=fr] .cb-ok.busy span::after{content:'Compilation…'}
+.pv [data-ln]{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .55s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+.pv [data-ln].in{opacity:1;transform:none}
+.pv [data-ln].flash{box-shadow:0 0 0 2px #8a5cff,0 0 24px rgba(138,92,255,.5)}
+.ph-sb{position:absolute;top:9px;left:18px;right:18px;display:flex;justify-content:space-between;font:600 9px var(--font);color:#111}
+.ph-bar{display:flex;align-items:center;justify-content:space-between}
+.ph-av{width:24px;height:24px;border-radius:50%;background:var(--grad);color:#fff;font:700 11px/24px var(--font);text-align:center;font-style:normal}
+.ph-map{position:relative;height:84px;border-radius:14px;overflow:hidden;background:#f0f0f5;flex:none}
+.ph-map svg{display:block;width:100%;height:100%}
+.ph-map .rt{stroke-dasharray:240;stroke-dashoffset:240}.ph-map.in .rt{animation:rtd 1.4s .2s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes rtd{to{stroke-dashoffset:0}}
+.mp{position:absolute;font:600 9px var(--font);background:#fff;border-radius:6px;padding:2px 5px;color:#333;box-shadow:0 2px 6px rgba(0,0,0,.1)}.mp.a{left:6px;bottom:4px}.mp.b{right:6px;top:22px}
+.ph-row{display:flex;justify-content:space-between;align-items:center}
+.eta{font:700 12px var(--font);font-style:normal;color:#6b4dff;background:#efeaff;border-radius:8px;padding:2px 7px}
+.ok2{font-style:normal;color:#18a957;font-weight:700}
+.app{display:grid;grid-template-columns:34px 1fr;color:#111}
+.side{background:#14141c;display:flex;flex-direction:column;gap:10px;padding:12px 9px}.side i{height:16px;border-radius:5px;background:rgba(255,255,255,.15)}.side i.on{background:var(--grad)}
+.dh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.live{font:600 10px ui-monospace,Menlo,monospace;color:#18a957;display:flex;align-items:center;gap:5px}.live i{width:6px;height:6px;border-radius:50%;background:#18a957;animation:cbk 1.2s steps(1) infinite}
+.dash .kpi{position:relative;padding:9px 10px}.dash .kpi b{font-size:20px;display:block}.kpi small.u{display:inline;font-size:11px;margin-left:2px;color:#777}
+.up{margin-left:4px;vertical-align:super;font:700 9px var(--font);font-style:normal;color:#18a957}
+.bars2 i{position:relative}.bars2 i::after{content:attr(data-d);position:absolute;bottom:-15px;left:0;right:0;text-align:center;font:600 9px var(--font);color:#999;font-style:normal}
+html[lang=fr] .bars2 i::after{content:attr(data-df)}
+.cb-status{white-space:nowrap;gap:14px}@media(max-width:860px){.cb-preview{min-height:520px!important}}@media(max-width:400px){.dash{gap:6px;padding:10px}.dash .kpi{padding:8px}.dash .kpi b{font-size:17px}.kpi small{font-size:10px}.tl li{font-size:10px;grid-template-columns:34px 1fr auto}}.app{grid-template-columns:34px minmax(0,1fr)}#cbLang{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bars2{padding-bottom:20px!important;height:96px!important}
+.bars2 i{animation:none}.bars2.in i{animation:bg2 1.1s cubic-bezier(.22,1,.36,1) both}.bars2.in i:nth-child(2){animation-delay:.06s}.bars2.in i:nth-child(3){animation-delay:.12s}.bars2.in i:nth-child(4){animation-delay:.18s}.bars2.in i:nth-child(5){animation-delay:.24s}.bars2.in i:nth-child(6){animation-delay:.3s}
+.tl{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tl li{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:6px;font-size:11px;background:#f4f4f8;border-radius:8px;padding:6px 8px}
+.tl span{font-family:ui-monospace,Menlo,monospace;color:#888;font-size:10px}.tl b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p{font-style:normal;font-size:9px;font-weight:700;border-radius:6px;padding:2px 6px}.p.h{background:#ffe3ee;color:#d6246e}.p.m{background:#fff3d6;color:#b07800}.p.l{background:#e2f7ea;color:#18a957}
+@media (prefers-reduced-motion:reduce){.pv [data-ln]{opacity:1;transform:none}.ph-map .rt{stroke-dashoffset:0}}
 .cb-preview{position:relative;border-radius:22px;background:radial-gradient(120% 100% at 70% 0%,#8a5cff 0%,#3d7bff 45%,#0b1640 100%);overflow:hidden;min-height:440px}
 .pv{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.96);transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .pv.on{opacity:1;transform:none;pointer-events:auto}
@@ -2227,10 +2277,10 @@ document.querySelectorAll('.pc-media').forEach(m=>{
 .prog{display:block;height:5px;border-radius:5px;background:#eee;overflow:hidden;margin-top:4px}.prog em{display:block;height:100%;width:62%;background:var(--grad);border-radius:5px;animation:pg 3s ease-in-out infinite alternate}
 @keyframes pg{from{width:30%}to{width:78%}}
 .ph-btn{margin-top:auto;border:0;border-radius:14px;padding:13px;background:#6b4dff;color:#fff;font:600 14px var(--font)}
-.browser,.term2{width:min(86%,380px);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.browser,.term2{width:min(92%,400px);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .bb{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#ececf2;font:11px ui-monospace,Menlo,monospace;color:#666}
 .bb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.bb i+i{background:#febc2e}.bb i+i+i{background:#28c840}.bb span{margin-left:8px}
-.dash{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;color:#111;font-family:var(--font)}
+.dash{min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;color:#111;font-family:var(--font)}
 .kpi{background:#f4f4f8;border-radius:12px;padding:12px}.kpi small{display:block;color:#777;font-size:11px}.kpi b{font-size:26px}
 .bars2{grid-column:1/-1;display:flex;align-items:flex-end;gap:8px;height:110px;background:#f4f4f8;border-radius:12px;padding:12px}
 .bars2 i{flex:1;height:var(--h);border-radius:6px 6px 2px 2px;background:var(--grad);transform-origin:bottom;animation:bg2 1.2s cubic-bezier(.22,1,.36,1) both}
@@ -2272,14 +2322,15 @@ const root=document.documentElement;
 /* ===== live code band ===== */
 const S={
 flutter:{lang:'Dart · Flutter',code:
-`<cm>// Delivery list, built with Flutter</cm>
+`<cm>// Delivery tracking, built with Flutter</cm>
 <kw>class</kw> <ty>Deliveries</ty> <kw>extends</kw> <ty>StatelessWidget</ty> {
   <kw>@override</kw>
   <ty>Widget</ty> <fn>build</fn>(<ty>BuildContext</ty> context) {
     <kw>return</kw> <ty>Scaffold</ty>(
       appBar: <ty>AppBar</ty>(title: <ty>Text</ty>(<st>'Douala Delivery'</st>)),
       body: <ty>ListView</ty>(children: [
-        <ty>TrackCard</ty>(id: <st>'TR-2041'</st>, eta: <nb>12</nb>),
+        <ty>RouteMap</ty>(from: <st>'Akwa'</st>, to: <st>'Bonapriso'</st>),
+        <ty>TrackCard</ty>(id: <st>'TR-2041'</st>, rider: <st>'Paul M.'</st>, eta: <nb>12</nb>),
         <ty>TrackCard</ty>(id: <st>'TR-2040'</st>, done: <kw>true</kw>),
       ]),
       floatingActionButton: <ty>FilledButton</ty>(
@@ -2296,11 +2347,13 @@ react:{lang:'JavaScript · React',code:
   <kw>const</kw> onTime = <fn>slaRate</fn>(tickets);
 
   <kw>return</kw> (
-    <tg>&lt;Grid&gt;</tg>
+    <tg>&lt;Layout</tg> title=<st>"Helpdesk"</st><tg>&gt;</tg>
       <tg>&lt;Kpi</tg> label=<st>"Open tickets"</st> value={open.length} <tg>/&gt;</tg>
       <tg>&lt;Kpi</tg> label=<st>"On time"</st> value={onTime + <st>'%'</st>} <tg>/&gt;</tg>
+      <tg>&lt;Kpi</tg> label=<st>"Avg. reply"</st> value=<st>"18 min"</st> <tg>/&gt;</tg>
       <tg>&lt;BarChart</tg> data={<fn>weekly</fn>(tickets)} <tg>/&gt;</tg>
-    <tg>&lt;/Grid&gt;</tg>
+      <tg>&lt;TicketList</tg> items={open.<fn>slice</fn>(<nb>0</nb>, <nb>3</nb>)} <tg>/&gt;</tg>
+    <tg>&lt;/Layout&gt;</tg>
   );
 }`},
 laravel:{lang:'PHP · Laravel',code:
@@ -2322,12 +2375,18 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const codeEl=document.getElementById('cbCode'),pos=document.getElementById('cbPos'),langEl=document.getElementById('cbLang');
 const tabs=[...document.querySelectorAll('.cb-tabs button')],pvs={flutter:'.pv-flutter',react:'.pv-react',laravel:'.pv-laravel'};
 let cur='flutter',timer=null,auto=true,started=false;
+const okEl=document.getElementById('cbOk');
+function countUp(el){if(el.dataset.c)return;el.dataset.c=1;const to=+el.dataset.to;let t0=null;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function sync(key,done){const pv=document.querySelector(pvs[key]);if(!pv)return;
+  pv.querySelectorAll('[data-ln]').forEach(e=>{const on=done>=+e.dataset.ln;if(on&&!e.classList.contains('in')){e.classList.add('in','flash');setTimeout(()=>e.classList.remove('flash'),700);e.querySelectorAll('.cnt').forEach(countUp)}else if(!on)e.classList.remove('in')});
+  if(okEl)okEl.classList.toggle('busy',done<1e4)}
 function render(key,n){const R=runs(S[key].code).map(([c,t])=>[c,decode(t)]);let left=n,html='',typed='';
   for(const [c,t] of R){if(left<=0)break;const part=t.slice(0,left);left-=part.length;typed+=part;html+=c?`<span class="${c}">${esc(part)}</span>`:esc(part)}
-  codeEl.innerHTML=html;const lines=typed.split('\n');pos.textContent=`Ln ${lines.length}, Col ${lines[lines.length-1].length+1}`;
+  codeEl.innerHTML=html;const lines=typed.split('\n');sync(key,n>=R.reduce((a,[,t])=>a+t.length,0)?1e4:lines.length-1);pos.textContent=`Ln ${lines.length}, Col ${lines[lines.length-1].length+1}`;
   return R.reduce((a,[,t])=>a+t.length,0)}
 function show(key){cur=key;tabs.forEach(b=>b.classList.toggle('on',b.dataset.k===key));langEl.textContent=S[key].lang;
-  document.querySelectorAll('.pv').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.pv').forEach(p=>{p.classList.remove('on');p.querySelectorAll('[data-ln]').forEach(e=>{e.classList.remove('in');e.querySelectorAll('.cnt').forEach(c=>delete c.dataset.c)})});
+  document.querySelector(pvs[key]).classList.add('on');
   clearInterval(timer);let n=0;const total=render(key,0);
   if(reduce){render(key,total);document.querySelector(pvs[key]).classList.add('on');return}
   timer=setInterval(()=>{n+=5+Math.round(Math.random()*4);render(key,n);
