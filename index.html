@@ -1114,6 +1114,7 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
         <p class="pj-desc"></p>
         <div class="pj-btns"></div>
         <div class="pj-story"></div>
+        <div class="pj-case"></div>
       </div>
       </div>
       <button type="button" class="pj-next"><span class="pj-next-l"></span><b class="pj-next-n"></b></button>
@@ -1483,6 +1484,7 @@ function fill(){if(level==='co')return fillCo();const p=P[cur],c=CM[p.co];pj.sty
  pj.querySelector('.pj-btns').innerHTML=(p.link?`<a href="${p.link[0]}" target="_blank" rel="noopener">${fr()?p.link[1]:p.link[2]} ↗</a>`:'')+(p.chips||[]).map(x=>`<span>${L(x)}</span>`).join('');
  const lb=[['Le besoin','The need'],['La solution','The solution'],['Le résultat','The result']];
  pj.querySelector('.pj-story').innerHTML=p.story?p.story.map((x,i)=>`<div class="pj-st"><b>0${i+1}</b><h4>${L(lb[i])}</h4><p>${L(x)}</p></div>`).join(''):'';
+ const cs=window.__CASE&&window.__CASE[cur],cb=pj.querySelector('.pj-case');cb.innerHTML=cs?cs(L,T):'';if(cs){pj.querySelector('.pj-story').innerHTML='';window.__caseInit&&window.__caseInit(cb)}
  const lv=c.leaves;if(lv.length>1){const nx=lv[(lv.indexOf(cur)+1)%lv.length];pj.querySelector('.pj-next-l').textContent=T('Projet suivant chez ','Next project at ')+c.n;pj.querySelector('.pj-next-n').textContent=L(P[nx].name)+' →';pj.querySelector('.pj-next')._k=nx}
  else{const ks=CO.map(x=>x.k),n2=ks[(ks.indexOf(p.co)+1)%ks.length];pj.querySelector('.pj-next-l').textContent=T('Entreprise suivante','Next company');pj.querySelector('.pj-next-n').textContent=CM[n2].n+' →';pj.querySelector('.pj-next')._k=n2}}
 const rectClip=el=>{const r=el.getBoundingClientRect();return `inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 24px)`};
@@ -2560,6 +2562,71 @@ const upd=()=>{const past=hero.getBoundingClientRect().bottom<80;const pj=docume
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);['pj','term'].forEach(i=>{const n=document.getElementById(i);n&&new MutationObserver(upd).observe(n,{attributes:true,attributeFilter:['hidden']})});upd();})();
 </script>
 <style>@media(max-width:900px){body:has(#fm.show) .acts-bar span{opacity:0!important}}</style>
+
+<!-- ═════════ CASE STUDIES (deployment report) ═════════ -->
+<style>
+.pj-case:empty{display:none}
+.pj-case{margin-top:56px;border-radius:22px;overflow:hidden;background:#0d0d14;color:#e8e6ff;border:1px solid rgba(138,92,255,.25);box-shadow:0 30px 80px rgba(0,0,0,.25);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:left}
+.cs-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#14141e;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px;color:rgba(232,230,255,.55)}
+.cs-bar .br-dots{display:flex;gap:7px}.cs-bar b{color:#fff;font-weight:500;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.07)}
+.cs-in{padding:30px clamp(18px,3vw,40px) 36px}
+.cs-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden}
+.cs-meta div{background:#0d0d14;padding:14px 16px}.cs-meta small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a5cff;margin-bottom:6px}.cs-meta span{font-size:13px;line-height:1.45;color:#fff}
+.cs-blocks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.cs-b{padding:20px 20px 22px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s cubic-bezier(.22,1,.36,1)}
+.cs-b.on{opacity:1;transform:none}
+.cs-b h4{margin:0 0 10px;font-size:13px;font-weight:500;color:#2de0ff}.cs-b h4 i{font-style:normal;color:rgba(232,230,255,.35)}
+.cs-b p,.cs-b li{font:400 15px/1.65 var(--font,Inter,system-ui);color:rgba(232,230,255,.85);margin:0}
+.cs-b ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}.cs-b li{padding-left:22px;position:relative}.cs-b li::before{content:"›";position:absolute;left:4px;color:#ff5fc8;font-family:ui-monospace,monospace}
+.cs-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.cs-k{padding:20px;border-radius:14px;background:linear-gradient(160deg,rgba(255,95,200,.12),rgba(61,123,255,.08));border:1px solid rgba(138,92,255,.25)}
+.cs-k b{display:block;font:700 clamp(28px,3.2vw,40px)/1 var(--font,Inter,system-ui);letter-spacing:-.02em;background:linear-gradient(90deg,#ff5fc8,#8a5cff,#2de0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs-k span{display:block;margin-top:10px;font-size:12px;line-height:1.45;color:rgba(232,230,255,.65)}
+.cs-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding-top:22px;border-top:1px dashed rgba(255,255,255,.12)}
+.cs-end p{margin:0;font-size:13px;color:rgba(232,230,255,.6)}.cs-end p em{font-style:normal;color:#7dffb2}
+.cs-go{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;padding:15px 20px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff);box-shadow:0 10px 26px rgba(138,92,255,.35);transition:transform .2s}
+.cs-go:hover{transform:translateY(-2px)}
+@media(max-width:800px){.cs-go{width:100%;font-size:12px;letter-spacing:0}.cs-meta{grid-template-columns:1fr 1fr}.cs-blocks{grid-template-columns:1fr}.cs-kpi{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.cs-b{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+(()=>{
+window.__CASE={'nfm/site':(L,T)=>`
+<div class="cs-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>case-study/nfm-avocats.md</b><span>${T('rapport de déploiement','deployment report')}</span></div>
+<div class="cs-in">
+ <div class="cs-meta">
+  <div><small>Client</small><span>NFM Avocats<br>${T('Cabinet d’avocats · Douala','Law firm · Douala')}</span></div>
+  <div><small>${T('Année · durée','Year · length')}</small><span>2025<br>${T('environ 3 mois et demi','about three and a half months')}</span></div>
+  <div><small>${T('Mon rôle','My role')}</small><span>${T('Seul, de A à Z : design, développement, mise en ligne, formation','Solo, end to end: design, build, launch, training')}</span></div>
+  <div><small>Stack</small><span>WordPress · ${T('CSS sur mesure','custom CSS')} · ${T('scripts maison','custom scripts')}</span></div>
+ </div>
+ <div class="cs-blocks">
+  <div class="cs-b"><h4><i>//</i> ${T('le problème','the problem')}</h4><p>${T('Le cabinet avait déjà un site, mais il ne lui ressemblait pas. Il voulait un vrai site institutionnel, à la hauteur d’un cabinet d’avocats : simple, accueillant, qui attire du monde et permette aux futurs clients de le contacter facilement.','The firm already had a website, but it didn’t look like them. They wanted a true institutional site worthy of a law firm: simple, welcoming, able to draw people in and let future clients reach them easily.')}</p></div>
+  <div class="cs-b"><h4><i>//</i> ${T('la solution','the solution')}</h4><ul>
+   <li>${T('Un design sobre et sérieux, pensé pour inspirer confiance','A sober, serious design built to inspire trust')}</li>
+   <li>${T('Des formulaires de contact qui marchent vraiment','Contact forms that actually work')}</li>
+   <li>${T('Un espace recrutement pour recevoir les candidatures','A careers area to receive applications')}</li>
+   <li>${T('Une navigation simple pour trouver l’information vite','Simple navigation to find information fast')}</li></ul></div>
+  <div class="cs-b"><h4><i>//</i> ${T('la technique','the build')}</h4><p>${T('WordPress, pour que le cabinet puisse modifier son site lui-même. Là où WordPress ne suffisait pas, j’ai écrit mon propre CSS et injecté mes propres scripts. Puis mise en ligne et formation de l’équipe.','WordPress, so the firm can update its own site. Where WordPress fell short, I wrote my own CSS and injected my own scripts. Then launch and team training.')}</p></div>
+  <div class="cs-b"><h4><i>//</i> ${T('la méthode','the process')}</h4><p>${T('Un client très exigeant, attentif à chaque détail. Beaucoup d’allers-retours, chaque retouche reprise jusqu’à ce qu’elle lui convienne, jusqu’à sa validation finale.','A very demanding client, attentive to every detail. Many rounds of feedback, each change reworked until it was right, up to final sign-off.')}</p></div>
+ </div>
+ <div class="cs-kpi">
+  <div class="cs-k"><b data-n="2000" data-s="+">0</b><span>${T('visiteurs sur le site','visitors to the site')}</span></div>
+  <div class="cs-k"><b>24–72 h</b><span>${T('pour répondre aux demandes reçues par le site','to answer requests sent through the site')}</span></div>
+  <div class="cs-k"><b>${T('3,5 mois','3.5 months')}</b><span>${T('de la maquette à la mise en ligne','from mockup to launch')}</span></div>
+  <div class="cs-k"><b data-n="1" data-s="">0</b><span>${T('seule personne : design, code, mise en ligne, formation','person: design, code, launch, training')}</span></div>
+ </div>
+ <div class="cs-end"><p><em>✓</em> ${T('Livré, en ligne, validé par le client.','Shipped, live, signed off by the client.')}</p><button type="button" class="cs-go">&gt; ${T('Lancer un projet comme celui-ci','Start a project like this one')}</button></div>
+</div>`};
+window.__caseInit=box=>{
+ const bs=box.querySelectorAll('.cs-b'),ks=box.querySelectorAll('.cs-k b[data-n]');const sc=box.closest('.pj')||null;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+  if(t.classList.contains('cs-b'))t.classList.add('on');else{const n=+t.dataset.n,s=t.dataset.s,t0=performance.now();
+   (function f(){const k=Math.min(1,(performance.now()-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));t.textContent=v.toLocaleString(document.documentElement.lang==='fr'?'fr-FR':'en-US').replace(/\u202f|\u00a0/g,' ')+s;if(k<1)requestAnimationFrame(f)})()}}),{root:sc,threshold:.3});
+ bs.forEach((b,i)=>{b.style.transitionDelay=(i%2)*.1+'s';io.observe(b)});ks.forEach(k=>io.observe(k));
+ box.querySelector('.cs-go').onclick=()=>{window.__pj&&window.__pj.close();setTimeout(()=>document.getElementById('brief')?.scrollIntoView({behavior:'smooth'}),900)};
+};})();
+</script>
 
 <script>
 (() => {
