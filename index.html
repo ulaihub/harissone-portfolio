@@ -2543,6 +2543,7 @@ const upd=()=>{const past=hero.getBoundingClientRect().bottom<80;const pj=docume
  const show=past&&!pj;fm.classList.toggle('show',show);fm.setAttribute('aria-hidden',!show);if(!show)set(false)};
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);['pj','term'].forEach(i=>{const n=document.getElementById(i);n&&new MutationObserver(upd).observe(n,{attributes:true,attributeFilter:['hidden']})});upd();})();
 </script>
+<style>@media(max-width:900px){body:has(#fm.show) .acts-bar span{opacity:0!important}}</style>
 
 <script>
 (() => {
