@@ -1921,7 +1921,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 const line=(h,c='l')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight;return d};
 const link=(label,run)=>`<span class="k" data-run="${esc(run)}">${label}</span>`;
 const C={
- help:()=>[['work',t('projects','projets')],['about',t('who I am','qui je suis')],['services',t('what I do','ce que je fais')],['stack',t('my tools','mes outils')],['socials',t('where to find me','où me trouver')],['hire',t('start a project on WhatsApp','lancer un projet sur WhatsApp')],['cv',t('download my CV','télécharger mon CV')],['open &lt;n&gt;',t('open project n','ouvrir le projet n')],['theme',t('light / dark','clair / sombre')],['lang',t('français / english','english / français')],['ask &lt;question&gt;',t('ask me anything','posez une question')],['clear',t('clear the screen','effacer l’écran')]].forEach(([c,d])=>line(`<div class="row"><span></span><span>${link(c,c.split(' ')[0])}</span><span class="dim">${d}</span></div>`)),
+ help:()=>[['work',t('projects','projets')],['about',t('who I am','qui je suis')],['services',t('what I do','ce que je fais')],['stack',t('my tools','mes outils')],['socials',t('where to find me','où me trouver')],['hire',t('start a project on WhatsApp','lancer un projet sur WhatsApp')],['cv',t('download my CV','télécharger mon CV')],['recruiter',t('my profile in 30 s','mon profil en 30 s')],['open &lt;n&gt;',t('open project n','ouvrir le projet n')],['theme',t('light / dark','clair / sombre')],['lang',t('français / english','english / français')],['ask &lt;question&gt;',t('ask me anything','posez une question')],['clear',t('clear the screen','effacer l’écran')]].forEach(([c,d])=>line(`<div class="row"><span></span><span>${link(c,c.split(' ')[0])}</span><span class="dim">${d}</span></div>`)),
  work:()=>{projects.forEach((p,i)=>line(`<div class="row"><span>${String(i+1).padStart(2,'0')}</span><span>${link(p[0],'open '+(i+1))}</span><span class="dim">${p[1]()}</span></div>`));line(t('<span class="dim">Type</span> open 2 <span class="dim">or click a name.</span>','<span class="dim">Tapez</span> open 2 <span class="dim">ou cliquez sur un nom.</span>'))},
  open:a=>{const n=parseInt(a,10);const p=projects[n-1]||projects.find(x=>x[0].toLowerCase().startsWith((a||'').toLowerCase()));if(!a||!p)return line(t('Usage: open 1 … open 5','Utilisation : open 1 … open 5'),'dim');
    line(t('Opening ','Ouverture de ')+'<b>'+p[0]+'</b>…','dim');
@@ -1930,6 +1930,7 @@ const C={
  services:()=>{line(t('Mobile apps · Web apps · Websites · UI/UX design · Graphic design · Maintenance','Apps mobiles · Apps web · Sites web · Design UI/UX · Design graphique · Maintenance'));line(link(t('→ see the services section','→ voir la section services'),'goto services'))},
  stack:()=>line('Flutter · Kotlin · React · Laravel · WordPress · Figma · Photoshop · Illustrator'),
  socials:()=>[['Instagram','https://www.instagram.com/winterflye/','@winterflye'],['LinkedIn','https://www.linkedin.com/in/harissone','in/harissone'],['GitHub','https://github.com/harissonefares','harissonefares'],['WhatsApp',WA,'+237 620 17 27 68'],[t('Phone','Téléphone'),'tel:+237640114064','+237 640 11 40 64']].forEach(([n,u,h])=>line(`<div class="row"><span></span><span>${n}</span><span><a href="${u}" target="_blank" rel="noopener">${h}</a></span></div>`)),
+ recruiter:()=>{close();setTimeout(()=>window.__rcOpen&&window.__rcOpen(),200)},
  cv:()=>{line(t('Downloading the CV…','Téléchargement du CV…'),'dim');const a=document.querySelector('.cv-dl[data-cv]');a&&a.click()},
  hire:()=>{line(t('Great! Opening WhatsApp with a message ready…','Super ! J’ouvre WhatsApp avec un message prêt…'));window.open(WA+'?text='+encodeURIComponent(t('Hello Harissone, I saw your portfolio and I have a project: ','Bonjour Harissone, j’ai vu votre portfolio et j’ai un projet : ')),'_blank','noopener')},
  theme:()=>{setTheme(theme==='dark'?'light':'dark');line(t('Theme: ','Thème : ')+'<b>'+(theme==='dark'?t('dark','sombre'):t('light','clair'))+'</b>','dim')},
@@ -2522,6 +2523,7 @@ html[lang=fr] .pipe a::after{content:attr(data-tip-fr)}
         <a href="#services"><span>Services</span><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
         <a href="#contact"><span>Contact</span><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
       </nav>
+      <button type="button" class="fm-cv fm-rc" onclick="window.__rcOpen&&window.__rcOpen()"><span data-fr="⚡ Mode recruteur · 30 s">⚡ Recruiter mode · 30 s</span></button>
       <a class="fm-cv" href="assets/cv-harissone-fares-en.pdf" data-cv download><span data-fr="↓ Télécharger mon CV">↓ Download my CV</span></a>
       <a class="fm-cta" href="https://wa.me/237620172768" target="_blank" rel="noopener"><span data-fr="Écrivez-moi sur WhatsApp">Message me on WhatsApp</span></a>
     </div>
@@ -2571,7 +2573,7 @@ html.booting .fm{display:none}
 </style>
 <script>
 (()=>{const fm=document.getElementById('fm'),tg=document.getElementById('fmTg'),hero=document.getElementById('hero');if(!fm)return;
-const set=o=>{fm.classList.toggle('open',o);tg.setAttribute('aria-expanded',o)};
+window.__fmClose=()=>set(false);const set=o=>{fm.classList.toggle('open',o);tg.setAttribute('aria-expanded',o)};
 tg.onclick=e=>{e.stopPropagation();set(!fm.classList.contains('open'))};
 fm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
 document.addEventListener('click',e=>{if(!fm.contains(e.target))set(false)});
@@ -2666,7 +2668,7 @@ window.__caseInit=box=>{
 .fm-cv{display:block;margin-top:14px;padding:13px;border-radius:16px;text-align:center;color:inherit;text-decoration:none;border:1px solid rgba(0,0,0,.15);font:500 15px/1 var(--font,Inter,system-ui);opacity:0;transition:opacity .35s .26s,border-color .2s}
 html[data-theme=dark] .fm-cv{border-color:rgba(255,255,255,.2)}
 .fm.open .fm-cv{opacity:1}.fm-cv:hover{border-color:#8a5cff;color:#8a5cff}
-.fm-cv+.fm-cta{margin-top:10px}
+.fm-cv+.fm-cta,.fm-rc+.fm-cv{margin-top:10px}.fm-rc{width:100%;background:none;cursor:pointer}
 </style>
 <script>
 (()=>{const set=()=>{const L=document.documentElement.lang==='fr'?'fr':'en';document.querySelectorAll('[data-cv]').forEach(a=>{a.href='assets/cv-harissone-fares-'+L+'.pdf';a.setAttribute('download','CV-Harissone-Fares-'+L.toUpperCase()+'.pdf')})};
@@ -2678,6 +2680,104 @@ set();new MutationObserver(set).observe(document.documentElement,{attributes:tru
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-cv]');if(!a||!dl)return;e.preventDefault();
  try{const r=await fetch(a.getAttribute('href'));const b=await r.blob();await dl.save({filename:a.getAttribute('download')||'CV-Harissone-Fares.pdf',data:b})}
  catch(err){if(err&&err.code&&err.code!=='declined')window.open(a.href,'_blank','noopener')}},true);})();
+</script>
+<!-- ═════════ RECRUITER MODE: the whole profile in 30 seconds ═════════ -->
+<button type="button" class="rc-pill" id="rcPill" aria-haspopup="dialog"><i class="rc-bolt">⚡</i><span data-fr="Recruteur pressé ? 30 s">In a hurry? 30 s</span></button>
+<div class="rc" id="rc" hidden role="dialog" aria-modal="true" aria-labelledby="rcH">
+  <div class="rc-back" data-rc-x></div>
+  <div class="rc-win">
+    <div class="rc-bar"><span class="br-dots"><i></i><i></i><i></i></span><b>recruiter.mode</b><span class="rc-time"><i id="rcBar"></i></span><em id="rcSec">30 s</em><button type="button" class="rc-x" data-rc-x aria-label="Fermer">ESC</button></div>
+    <div class="rc-in">
+      <header class="rc-hd">
+        <span class="rc-av" aria-hidden="true"></span>
+        <div><h2 id="rcH">Harissone Fares</h2><p class="rc-role"><i>&gt;</i> <span data-fr="Ingénieur logiciel &amp; designer · Douala, Cameroun">Software engineer &amp; designer · Douala, Cameroon</span></p></div>
+      </header>
+      <p class="rc-tldr"><code>TL;DR</code> <span data-fr="Je conçois et développe des apps mobiles et web pour les entreprises, et je crée les visuels qui vont avec. Développeur et graphiste depuis 2019 : une seule personne pour le code et le design.">I design and build mobile and web apps for businesses, and create the visuals that go with them. Developer and graphic designer since 2019: one person for both code and design.</span></p>
+      <div class="rc-grid">
+        <section class="rc-s"><h3 data-fr="Compétences">Skills</h3>
+          <dl class="rc-sk"><dt>Mobile</dt><dd><span>Flutter</span><span>Kotlin</span></dd><dt>Web</dt><dd><span>React</span><span>Laravel</span><span>WordPress</span></dd><dt>Design</dt><dd><span>Figma</span><span>Photoshop</span><span>Illustrator</span></dd></dl>
+        </section>
+        <section class="rc-s"><h3 data-fr="Parcours">Experience</h3>
+          <ol class="rc-xp">
+            <li><small data-fr="2025 – auj.">2025 – now</small><b>Bytes-Corp SARL</b><span data-fr="Logiciels, visuels, helpdesk">Software, visuals, helpdesk</span></li>
+            <li><small>2024 – 2025</small><b>Eureka Immigration</b><span data-fr="Sites web et visuels">Websites and visuals</span></li>
+            <li><small>2019 – 2024</small><b>Thrust Techno Corporation</b><span data-fr="Stage, puis développeur, analyste et infographiste">Internship, then developer, analyst and designer</span></li>
+          </ol>
+        </section>
+      </div>
+      <section class="rc-s"><h3 data-fr="Projets clés">Key projects</h3>
+        <div class="rc-pr">
+          <a href="#projet/nfm/site" data-rc-go><b>NFM Avocats</b><span data-fr="Site institutionnel WordPress · seul, de A à Z">Institutional WordPress site · solo, end to end</span><i>↗</i></a>
+          <a href="#projet/bytes/bytesdesk" data-rc-go><b>BytesDesk</b><span data-fr="Plateforme de support IT · maquette Figma, en équipe">IT support platform · Figma mockup, team</span><i>↗</i></a>
+          <a href="#work" data-rc-go><b data-fr="Design graphique">Graphic design</b><span data-fr="Campagnes pour 4 entreprises">Campaigns for 4 companies</span><i>↗</i></a>
+        </div>
+      </section>
+      <div class="rc-act">
+        <a class="rc-a rc-a1" href="assets/cv-harissone-fares-en.pdf" data-cv download><span data-fr="↓ Télécharger le CV">↓ Download CV</span></a>
+        <a class="rc-a" href="https://wa.me/237620172768?text=Bonjour%20Harissone%2C%20je%20viens%20de%20votre%20portfolio." target="_blank" rel="noopener" data-rc-wa>WhatsApp</a>
+        <a class="rc-a" href="tel:+237640114064" data-fr="Appeler">Call</a>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.rc-pill{position:fixed;right:20px;bottom:20px;z-index:150;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;border:1px solid rgba(138,92,255,.45);background:rgba(18,18,22,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#e9e9ee;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.rc-pill.show{opacity:1;transform:none;pointer-events:auto}.rc-pill:hover{box-shadow:0 10px 30px rgba(138,92,255,.4)}
+.rc-bolt{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ff5fc8,#8a5cff,#3d7bff);font-size:12px}
+html.booting .rc-pill{display:none}
+.rc{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px}
+.rc[hidden]{display:none}
+.rc-back{position:absolute;inset:0;background:rgba(5,5,10,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:rcF .3s}
+.rc-win{position:relative;width:min(860px,100%);max-height:calc(100svh - 32px);display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#0d0d14;color:#e8e6ff;border:1px solid rgba(138,92,255,.3);box-shadow:0 40px 100px rgba(0,0,0,.5);animation:rcIn .5s cubic-bezier(.22,1,.36,1)}
+@keyframes rcF{from{opacity:0}}@keyframes rcIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.rc-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#14141e;border-bottom:1px solid rgba(255,255,255,.07);font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.55)}
+.rc-bar b{color:#fff;font-weight:500;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.07)}
+.rc-time{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.rc-time i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff,#2de0ff);transition:width 1s linear}
+.rc-bar em{font-style:normal;min-width:34px;text-align:right;color:#7dffb2}
+.rc-x{font:600 11px ui-monospace,monospace;letter-spacing:.12em;color:#fff;background:none;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 10px;cursor:pointer}
+.rc-in{overflow:auto;padding:26px clamp(18px,3vw,34px) 28px}
+.rc-hd{display:flex;align-items:center;gap:16px}
+.rc-av{width:64px;height:64px;border-radius:50%;flex:none;background:#111 url(assets/me.png) 52% 30%/165% no-repeat;box-shadow:0 0 0 2px #8a5cff}
+.rc-hd h2{margin:0;font:700 clamp(24px,3vw,32px)/1.1 var(--font,Inter,system-ui);letter-spacing:-.02em;color:#fff}
+.rc-role{margin:6px 0 0;font:500 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.6)}.rc-role i{color:#8a5cff;font-style:normal}
+.rc-tldr{margin:20px 0 0;font:400 17px/1.6 var(--font,Inter,system-ui);color:#f2f2f6}
+.rc-tldr code{font:600 11px ui-monospace,monospace;letter-spacing:.1em;color:#0d0d14;background:#7dffb2;border-radius:6px;padding:3px 7px;margin-right:6px;vertical-align:2px}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.rc-s{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.rc-s h3{margin:0 0 14px;font:500 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,230,255,.5)}
+.rc-s h3::before{content:"// ";color:#ff5fc8}
+.rc-sk{display:grid;grid-template-columns:62px 1fr;gap:10px 12px;margin:0}.rc-sk dt{font:500 12px ui-monospace,monospace;color:#2de0ff;padding-top:7px}.rc-sk dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.rc-sk span{font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#fff}
+.rc-xp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.rc-xp li{display:grid;grid-template-columns:92px 1fr;column-gap:10px}.rc-xp small{grid-row:span 2;font:500 11.5px ui-monospace,monospace;color:#8a5cff;padding-top:2px}
+.rc-xp b{font:600 14.5px var(--font,Inter,system-ui);color:#fff}.rc-xp span{font-size:13px;color:rgba(232,230,255,.65)}
+.rc-pr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rc-pr a{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 32px 14px 14px;border-radius:14px;text-decoration:none;color:inherit;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);transition:border-color .2s,transform .2s}
+.rc-pr a:hover{border-color:#8a5cff;transform:translateY(-2px)}.rc-pr b{font:600 15px var(--font,Inter,system-ui);color:#fff}.rc-pr span{font-size:12.5px;line-height:1.45;color:rgba(232,230,255,.65)}.rc-pr i{position:absolute;right:12px;top:12px;font-style:normal;color:#8a5cff}
+.rc-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.rc-a{flex:1 1 140px;text-align:center;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;padding:16px;border-radius:14px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.22);transition:background .2s,border-color .2s}
+.rc-a:hover{border-color:#8a5cff}.rc-a1{background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff);border-color:transparent;flex-basis:220px}
+@media(max-width:700px){.rc-grid,.rc-pr{grid-template-columns:1fr}.rc-pill{right:12px;bottom:12px;padding:10px 14px 10px 10px;font-size:11px}.rc-bar b{display:none}.rc{padding:8px}.rc-win{max-height:calc(100svh - 16px)}}
+@media(prefers-reduced-motion:reduce){.rc-win,.rc-back{animation:none}}
+</style>
+<script>
+(()=>{const rc=document.getElementById('rc'),pill=document.getElementById('rcPill'),hero=document.getElementById('hero');if(!rc)return;
+const bar=document.getElementById('rcBar'),sec=document.getElementById('rcSec');let iv=0,last=null;
+const fr=()=>document.documentElement.lang==='fr';
+function open(){last=document.activeElement;rc.hidden=false;document.documentElement.style.overflow='hidden';let t=30;bar.style.transition='none';bar.style.width='0';sec.textContent='30 s';
+ requestAnimationFrame(()=>{bar.style.transition='';});clearInterval(iv);iv=setInterval(()=>{t--;bar.style.width=((30-t)/30*100)+'%';sec.textContent=t>0?t+' s':'✓';if(t<=0)clearInterval(iv)},1000);
+ rc.querySelector('.rc-x').focus();window.__fmClose&&window.__fmClose()}
+function close(){rc.hidden=true;document.documentElement.style.overflow='';clearInterval(iv);last&&last.focus&&last.focus()}
+window.__rcOpen=open;
+pill.onclick=open;rc.querySelectorAll('[data-rc-x]').forEach(x=>x.onclick=close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!rc.hidden){e.stopPropagation();close()}},true);
+rc.querySelectorAll('[data-rc-go]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');close();
+ if(h.startsWith('#projet/')){e.preventDefault();setTimeout(()=>{location.hash=h},50)}}));
+const wa=rc.querySelector('[data-rc-wa]');const setWa=()=>{wa.href='https://wa.me/237620172768?text='+encodeURIComponent(fr()?'Bonjour Harissone, je viens de votre portfolio et j’aimerais échanger avec vous.':'Hi Harissone, I found your portfolio and would like to talk.')};setWa();
+new MutationObserver(setWa).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const upd=()=>{const past=hero.getBoundingClientRect().bottom<80;const busy=document.querySelector('#pj:not([hidden]),#term:not([hidden])');pill.classList.toggle('show',past&&!busy&&rc.hidden)};
+addEventListener('scroll',upd,{passive:true});['pj','term','rc'].forEach(i=>{const n=document.getElementById(i);n&&new MutationObserver(upd).observe(n,{attributes:true,attributeFilter:['hidden']})});upd();
+})();
 </script>
 
 <script>
