@@ -1599,6 +1599,153 @@ window.__pj={open,close,go};
       <section class="narr" data-narr="3">
     <div class="narr-pin"><p class="narr-txt" data-fr="La suite de l’histoire ? Elle s’écrit avec vous.">The rest of the story? We write it together.</p></div>
   </section>
+<!-- ═════════ PROJECT BRIEF: a form that writes its own code, then "deploys" to WhatsApp ═════════ -->
+<section class="brief" id="brief">
+  <div class="rv">
+    <span class="eyebrow"><i class="dot"></i><span data-fr="Lancer un projet">Start a project</span></span>
+    <h2 class="h2" data-fr="Compilons votre idée.">Let’s compile your idea.</h2>
+    <p class="br-lead" data-fr="Choisissez en quelques clics. Le code de votre projet s’écrit à droite, puis part sur WhatsApp.">Pick in a few clicks. Your project’s code writes itself on the right, then ships to WhatsApp.</p>
+  </div>
+  <div class="br-ide rv">
+    <div class="br-bar"><span class="br-dots"><i></i><i></i><i></i></span><span class="br-tabs"><b>brief.config</b><span>project.ts</span></span><span class="br-st"><i></i><em data-fr="prêt">ready</em></span></div>
+    <div class="br-grid">
+      <form class="br-form" id="brForm" autocomplete="on" onsubmit="return false">
+        <fieldset data-k="type" data-multi>
+          <legend><code>01</code> <span data-fr="Que construisons-nous ?">What are we building?</span></legend>
+          <div class="br-ch">
+            <button type="button" data-v="mobile" data-fr="📱 App mobile">📱 Mobile app</button>
+            <button type="button" data-v="web" data-fr="🖥️ App web">🖥️ Web app</button>
+            <button type="button" data-v="site" data-fr="🌐 Site internet">🌐 Website</button>
+            <button type="button" data-v="design" data-fr="🎨 Design graphique">🎨 Graphic design</button>
+            <button type="button" data-v="other" data-fr="✨ Autre chose">✨ Something else</button>
+          </div>
+        </fieldset>
+        <fieldset data-k="time">
+          <legend><code>02</code> <span data-fr="Pour quand ?">When?</span></legend>
+          <div class="br-ch">
+            <button type="button" data-v="asap" data-fr="⚡ Urgent">⚡ Urgent</button>
+            <button type="button" data-v="1m" data-fr="Dans le mois">Within a month</button>
+            <button type="button" data-v="3m" data-fr="2 à 3 mois">2–3 months</button>
+            <button type="button" data-v="flex" data-fr="Flexible">Flexible</button>
+          </div>
+        </fieldset>
+        <fieldset data-k="budget">
+          <legend><code>03</code> <span data-fr="Budget envisagé">Planned budget</span></legend>
+          <div class="br-ch">
+            <button type="button" data-v="s" data-fr="Moins de 300 000 F">Under 300,000 F</button>
+            <button type="button" data-v="m" data-fr="300 000 – 1 000 000 F">300,000 – 1,000,000 F</button>
+            <button type="button" data-v="l" data-fr="Plus de 1 000 000 F">Over 1,000,000 F</button>
+            <button type="button" data-v="tbd" data-fr="À discuter">Let’s discuss</button>
+          </div>
+        </fieldset>
+        <fieldset class="br-txt">
+          <legend><code>04</code> <span data-fr="Vous et votre idée">You and your idea</span></legend>
+          <label><span data-fr="Votre nom">Your name</span><input id="brName" name="name" maxlength="60" autocomplete="name"></label>
+          <label><span data-fr="Entreprise (facultatif)">Company (optional)</span><input id="brCo" name="organization" maxlength="60" autocomplete="organization"></label>
+          <label class="w"><span data-fr="L’idée en une phrase">The idea in one sentence</span><textarea id="brIdea" rows="2" maxlength="280"></textarea></label>
+        </fieldset>
+      </form>
+      <div class="br-code" aria-live="polite">
+        <pre id="brPre"></pre>
+        <div class="br-run">
+          <div class="br-prog"><i id="brBar"></i></div>
+          <button type="button" class="br-go" id="brGo" disabled><span class="br-pr">&gt;</span> <span id="brGoT"></span></button>
+          <p class="br-hint" id="brHint"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.brief{padding:150px 0 0;max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+.br-lead{max-width:560px;margin:14px 0 0;color:var(--muted,#666);font-size:17px;line-height:1.55}
+.br-ide{margin-top:40px;border-radius:22px;overflow:hidden;background:#0d0d14;color:#e8e6ff;border:1px solid rgba(138,92,255,.25);
+  box-shadow:0 30px 80px rgba(40,20,90,.25),inset 0 1px 0 rgba(255,255,255,.06);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.br-bar{display:flex;align-items:center;gap:18px;padding:12px 16px;background:#14141e;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px}
+.br-dots{display:flex;gap:7px}.br-dots i{width:11px;height:11px;border-radius:50%;background:#ff5fc8}.br-dots i:nth-child(2){background:#8a5cff}.br-dots i:nth-child(3){background:#2de0ff}
+.br-tabs{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden}.br-tabs>*{padding:6px 12px;border-radius:8px;color:rgba(232,230,255,.45);white-space:nowrap}.br-tabs b{background:rgba(255,255,255,.07);color:#fff;font-weight:500}
+.br-st{display:flex;align-items:center;gap:7px;color:rgba(232,230,255,.6)}.br-st i{width:7px;height:7px;border-radius:50%;background:#febc2e;box-shadow:0 0 8px #febc2e}
+.br-st.ok i{background:#7dffb2;box-shadow:0 0 8px #7dffb2}.br-st em{font-style:normal}
+.br-grid{display:grid;grid-template-columns:1.05fr .95fr}
+.br-form{padding:26px 26px 30px;display:flex;flex-direction:column;gap:24px;border-right:1px solid rgba(255,255,255,.07)}
+.br-form fieldset{border:0;margin:0;padding:0}
+.br-form legend{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;letter-spacing:.06em;color:#fff}
+.br-form legend code{font-size:11px;color:#8a5cff;padding:3px 6px;border:1px solid rgba(138,92,255,.4);border-radius:6px}
+.br-ch{display:flex;flex-wrap:wrap;gap:8px}
+.br-ch button{font:500 13px/1 inherit;font-family:inherit;padding:11px 14px;border-radius:10px;cursor:pointer;color:#d8d6f0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s,color .2s}
+.br-ch button:hover{border-color:rgba(138,92,255,.6);transform:translateY(-2px)}
+.br-ch button[aria-pressed=true]{color:#fff;border-color:transparent;background:linear-gradient(135deg,rgba(255,95,200,.9),rgba(138,92,255,.9) 55%,rgba(61,123,255,.9));box-shadow:0 6px 18px rgba(138,92,255,.35)}
+.br-txt{display:grid;grid-template-columns:1fr 1fr;gap:12px}.br-txt legend{grid-column:1/-1}
+.br-txt label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(232,230,255,.5)}.br-txt .w{grid-column:1/-1}
+.br-txt input,.br-txt textarea{font:400 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 12px;resize:vertical;caret-color:#ff5fc8;text-transform:none;letter-spacing:0}
+.br-txt input:focus,.br-txt textarea:focus{outline:none;border-color:#8a5cff;box-shadow:0 0 0 3px rgba(138,92,255,.25)}
+.br-code{display:flex;flex-direction:column;background:radial-gradient(120% 80% at 100% 0,rgba(138,92,255,.12),transparent 60%)}
+.br-code pre{flex:1;margin:0;padding:26px 24px;font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;counter-reset:ln}
+.br-code pre .ln{display:block;padding-left:34px;position:relative}.br-code pre .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:22px;text-align:right;color:rgba(232,230,255,.22)}
+.br-code .kw{color:#ff5fc8}.br-code .fn{color:#2de0ff}.br-code .pk{color:#c9b8ff}.br-code .st{color:#7dffb2}.br-code .cm{color:rgba(232,230,255,.35);font-style:italic}.br-code .nu{color:#febc2e}
+.br-code .new{animation:brNew .9s ease-out}@keyframes brNew{from{background:rgba(138,92,255,.28)}to{background:transparent}}
+.br-code .cur::after{content:"▍";color:#ff5fc8;animation:btb .8s steps(1) infinite}
+.br-run{padding:0 24px 26px}
+.br-prog{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
+.br-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff,#2de0ff);transition:width .5s cubic-bezier(.22,1,.36,1)}
+.br-go{width:100%;font:600 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;padding:17px;border-radius:14px;border:0;cursor:pointer;color:#0d0d14;background:#fff;transition:transform .2s,box-shadow .2s,opacity .2s}
+.br-go:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(45,224,255,.35);background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff,#2de0ff);color:#fff}
+.br-go:disabled{opacity:.35;cursor:not-allowed}.br-pr{color:#8a5cff}.br-go:not(:disabled):hover .br-pr{color:#fff}
+.br-hint{margin:10px 0 0;font-size:12px;color:rgba(232,230,255,.45);text-align:center}
+@media(max-width:860px){.br-go{font-size:12px;letter-spacing:.02em;white-space:nowrap;padding:16px 10px}.br-grid{grid-template-columns:1fr}.br-form{border-right:0;border-bottom:1px solid rgba(255,255,255,.07);padding:22px 18px}.br-code pre{padding:20px 16px;font-size:12.5px}.br-run{padding:0 16px 20px}.br-txt{grid-template-columns:1fr}.br-tabs span{display:none}.brief{padding-left:16px;padding-right:16px}}
+</style>
+<script>
+(()=>{const form=document.getElementById('brForm');if(!form)return;
+const pre=document.getElementById('brPre'),go=document.getElementById('brGo'),goT=document.getElementById('brGoT'),bar=document.getElementById('brBar'),hint=document.getElementById('brHint'),st=document.querySelector('.br-st');
+const nm=document.getElementById('brName'),co=document.getElementById('brCo'),idea=document.getElementById('brIdea');
+const fr=()=>document.documentElement.lang==='fr',T=(f,e)=>fr()?f:e;
+const S={type:[],time:null,budget:null};let prev='';
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const lab=(k,v)=>{const b=form.querySelector(`[data-k="${k}"] [data-v="${v}"]`);return b?b.textContent.replace(/^[^\p{L}\d]+/u,'').trim():v};
+form.querySelectorAll('fieldset[data-k]').forEach(fs=>{const k=fs.dataset.k,multi=fs.hasAttribute('data-multi');
+ fs.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const v=b.dataset.v;
+  if(multi){const i=S[k].indexOf(v);i<0?S[k].push(v):S[k].splice(i,1);b.setAttribute('aria-pressed',i<0)}
+  else{S[k]=S[k]===v?null:v;fs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S[k]))}render()}})});
+[nm,co,idea].forEach(i=>i.addEventListener('input',render));
+function render(){
+ const s=v=>`<span class="st">"${esc(v)}"</span>`;
+ const L=[];
+ L.push(`<span class="cm">// ${T('votre projet, écrit en direct','your project, written live')}</span>`);
+ L.push(`<span class="kw">const</span> <span class="fn">projet</span> = <span class="kw">new</span> <span class="fn">Project</span>({`);
+ L.push(`  <span class="pk">client</span>: ${nm.value.trim()?s(nm.value.trim()):'<span class="cm">null</span>'},`+(nm.value&&document.activeElement===nm?'':''));
+ if(co.value.trim())L.push(`  <span class="pk">${T('entreprise','company')}</span>: ${s(co.value.trim())},`);
+ L.push(`  <span class="pk">type</span>: [${S.type.map(v=>s(lab('type',v))).join(', ')}],`);
+ L.push(`  <span class="pk">${T('delai','deadline')}</span>: ${S.time?s(lab('time',S.time)):'<span class="cm">undefined</span>'},`);
+ L.push(`  <span class="pk">budget</span>: ${S.budget?s(lab('budget',S.budget)):'<span class="cm">undefined</span>'},`);
+ L.push(`  <span class="pk">${T('idee','idea')}</span>: ${idea.value.trim()?s(idea.value.trim()):'<span class="cm">""</span>'},`);
+ L.push(`});`);L.push('');
+ L.push(`<span class="kw">await</span> <span class="fn">harissone</span>.<span class="fn">build</span>(projet); <span class="cm">// 🚀</span>`);
+ const html=L.map(l=>`<span class="ln">${l||' '}</span>`).join('');
+ const lines=html.split('</span><span class="ln">');pre.innerHTML=html;
+ // flash changed lines
+ const now=L,old=prev?prev.split('\n'):[];[...pre.children].forEach((el,i)=>{if(prev&&now[i]!==old[i])el.classList.add('new')});prev=now.join('\n');
+ const done=[S.type.length>0,!!S.time,!!S.budget,!!nm.value.trim(),!!idea.value.trim()].filter(Boolean).length;
+ bar.style.width=(done/5*100)+'%';
+ const ok=S.type.length>0&&nm.value.trim();go.disabled=!ok;st.classList.toggle('ok',ok);st.querySelector('em').textContent=ok?T('compilé ✓','compiled ✓'):T('en attente','waiting');
+ goT.textContent=T('npm run envoyer --whatsapp','npm run send --whatsapp');
+ hint.textContent=ok?T('Ouvre WhatsApp avec votre message prêt. Rien n’est envoyé sans vous.','Opens WhatsApp with your message ready. Nothing is sent without you.'):T('Il manque au moins le type de projet et votre nom.','At least the project type and your name are needed.');
+}
+go.onclick=()=>{if(go.disabled)return;
+ const lines=[T('Bonjour Harissone 👋, je souhaite lancer un projet.','Hi Harissone 👋, I’d like to start a project.'),'',
+  T('• Nom : ','• Name: ')+nm.value.trim()];
+ if(co.value.trim())lines.push(T('• Entreprise : ','• Company: ')+co.value.trim());
+ lines.push(T('• Projet : ','• Project: ')+S.type.map(v=>lab('type',v)).join(', '));
+ if(S.time)lines.push(T('• Délai : ','• Deadline: ')+lab('time',S.time));
+ if(S.budget)lines.push('• Budget : '.replace(' :',fr()?' :':':')+lab('budget',S.budget));
+ if(idea.value.trim())lines.push(T('• Idée : ','• Idea: ')+idea.value.trim());
+ const url='https://wa.me/237620172768?text='+encodeURIComponent(lines.join('\n'));
+ goT.textContent=T('déploiement…','deploying…');bar.style.width='100%';
+ setTimeout(()=>{window.open(url,'_blank','noopener');render()},650)};
+new MutationObserver(()=>{prev='';render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+render();})();
+</script>
+
 <section style="padding:150px 0 0" id="contact">
       <div class="rv">
         <span class="eyebrow"><i class="dot"></i><span data-fr="Me retrouver">Find me</span></span>
