@@ -2809,7 +2809,7 @@ addEventListener('scroll',upd,{passive:true});['pj','term','rc'].forEach(i=>{con
 .cl-n{margin:10px 0 18px;font:700 clamp(26px,7vw,34px)/1.1 var(--font,Inter,system-ui);letter-spacing:-.01em;color:#fff}
 .cl-row{display:flex;flex-wrap:wrap;gap:10px}.cl-row .rc-a{cursor:pointer;background-color:transparent;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .cl-row .rc-a1{background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff)}
-.cl-copy.ok{border-color:#7dffb2;color:#7dffb2}
+.cl-copy.cl-done{border-color:#7dffb2;color:#7dffb2}
 .cl-qr{display:flex;align-items:center;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
 .cl-qr img{border-radius:10px;background:#fff;padding:6px;flex:none}.cl-qr p{margin:0;font-size:13px;line-height:1.5;color:rgba(232,230,255,.65)}
 @media (hover:none) and (pointer:coarse){.cl-qr{display:none}}
@@ -2844,7 +2844,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!cl.hidden){e.stopImmediateP
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]');if(!a||a.classList.contains('cl-call'))return;e.preventDefault();open()},true);
 const cp=cl.querySelector('.cl-copy'),fr=()=>document.documentElement.lang==='fr';
 cp.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText('+237 640 11 40 64');ok=true}catch(e){try{const t=document.createElement('textarea');t.value='+237 640 11 40 64';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
- const s=cp.querySelector('span');const o=s.textContent;s.textContent=ok?(fr()?'Copié ✓':'Copied ✓'):(fr()?'Sélectionnez le numéro':'Select the number');cp.classList.toggle('ok',ok);setTimeout(()=>{s.textContent=o;cp.classList.remove('ok')},1800)};
+ const s=cp.querySelector('span');const o=s.textContent;s.textContent=ok?(fr()?'Copié ✓':'Copied ✓'):(fr()?'Sélectionnez le numéro':'Select the number');cp.classList.toggle('cl-done',ok);setTimeout(()=>{s.textContent=o;cp.classList.remove('cl-done')},1800)};
 window.__callOpen=open;})();
 </script>
 
