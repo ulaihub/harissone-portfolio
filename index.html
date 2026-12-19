@@ -2985,6 +2985,21 @@ window.__callOpen=open;})();
 .cs-bar>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:480px){.cs-bar>span:last-child{display:none}.term-top span{flex:1}}
 </style>
+<style>
+/* dark theme: hover keeps the gradient so white icon/text stays visible */
+html[data-theme=dark] .fm-tg:hover,html[data-theme=dark] .fm-cta:hover{background:linear-gradient(135deg,#ff5fc8,#8a5cff,#3d7bff);color:#fff}
+</style>
+<script>
+/* Touch screens: a tap leaves elements stuck in :hover. Remove every :hover rule on devices without a real hover. */
+(()=>{if(!matchMedia('(hover: none)').matches)return;
+ const strip=list=>{for(let i=list.length-1;i>=0;i--){const r=list[i];
+  if(r.cssRules&&!r.selectorText){strip(r.cssRules);continue}
+  if(r.selectorText&&r.selectorText.includes(':hover')){const keep=r.selectorText.split(',').filter(s=>!s.includes(':hover'));
+   const par=r.parentRule||r.parentStyleSheet;
+   if(keep.length){try{r.selectorText=keep.join(',')}catch(e){}}else{try{par.deleteRule(i)}catch(e){}}}}};
+ const run=()=>{for(const sh of document.styleSheets){try{strip(sh.cssRules)}catch(e){}}};
+ run();addEventListener('load',run);})();
+</script>
 
 <script>
 (() => {
