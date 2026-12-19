@@ -25,10 +25,15 @@
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Harissone Fares Nkayoum", "alternateName": "Harissone Fares", "jobTitle": "Ingénieur logiciel et designer", "description": "Applications mobiles et web, sites et design pour les entreprises.", "address": {"@type": "PostalAddress", "addressLocality": "Douala", "addressCountry": "CM"}, "knowsAbout": ["Flutter", "Kotlin", "React", "Laravel", "WordPress", "Figma", "UI design"], "knowsLanguage": ["fr", "en"], "sameAs": ["https://www.linkedin.com/in/harissone/", "https://github.com/harissonefares", "https://www.instagram.com/winterflye/"]}</script>
 <link rel="canonical" href="https://harissone.com/">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/me.webp" fetchpriority="high">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Harissone">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&family=Instrument+Serif:ital@1&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&family=Instrument+Serif:ital@1&display=swap"></noscript>
 <style>
 :root{
   --ink:#0b0b0c;
@@ -727,7 +732,7 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
 <!-- ═════════ HERO ═════════ -->
 <header class="hero loading" id="hero">
   <div class="stage">
-    <div class="portrait" id="portrait"><img id="me" src="assets/me.webp" alt="Harissone Fares Nkayoum, black and white portrait"></div>
+    <div class="portrait" id="portrait"><img id="me" fetchpriority="high" decoding="async" src="assets/me.webp" alt="Harissone Fares Nkayoum, black and white portrait"></div>
     <canvas id="reveal" aria-hidden="true"></canvas>
     <div class="wordmark" aria-hidden="true">HARISSONE</div>
   </div>
@@ -742,7 +747,7 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
         <div class="pill-glass time"><span class="k">Douala</span><b id="clock">4:30pm</b><i class="sep"></i><b id="date">10 December, 2026</b></div>
         <button class="pill-glass ins-btn" id="insBtn" aria-pressed="false" aria-label="Inspect mode" title="Inspect">&lt;/&gt;</button>
         <button class="pill-glass theme-btn" id="themeBtn" aria-label="Theme"><svg viewBox="0 0 24 24" class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" class="i-sun"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
-        <button class="pill-glass lang-btn" id="langBtn" aria-label="Passer en français">FR</button>
+        <button class="pill-glass lang-btn" id="langBtn" aria-label="FR · Passer en français">FR</button>
         <button class="pill-glass menu-btn" id="openMenu"><svg viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>MENU</button>
       </div>
     </div>
@@ -1029,7 +1034,7 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
             <div class="f-back"></div>
             <div class="f-sheets"><img class="f-sh s0" src="assets/story/nfm-1.jpg" alt="" loading="lazy" decoding="async"><img class="f-sh s1" src="assets/story/nfm-2.jpg" alt="" loading="lazy" decoding="async"><img class="f-sh s2" src="assets/story/nfm-3.jpg" alt="" loading="lazy" decoding="async"></div>
             <i class="f-scan" aria-hidden="true"></i><i class="f-streak" aria-hidden="true"></i>
-            <a class="f-front" href="#projet/nfm" aria-label="NFM AVOCATS">
+            <a class="f-front" href="#projet/nfm">
               <span class="f-top"><span class="f-num"><b>01</b> / <i class="f-total">05</i></span><span class="f-tag" data-fr="Cabinet d’avocats · Douala">Law firm · Douala</span></span>
               <span class="f-main"><span class="f-h">NFM AVOCATS</span><span class="f-line" data-fr="Votre sécurité juridique en Afrique, mise en page.">Legal certainty in Africa, put on a page.</span></span>
               <span class="f-foot"><span class="f-cnt" data-fr="1 catégorie · 1 projet">1 category · 1 project</span><span class="f-go"><span class="f-go-t" data-fr="Ouvrir le dossier">Open folder</span><i class="f-go-a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span></span>
@@ -1047,7 +1052,7 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
             <div class="f-back"></div>
             <div class="f-sheets"><img class="f-sh s0" src="assets/story/bd-1.jpg" alt="" loading="lazy" decoding="async"><img class="f-sh s1" src="assets/design/d03.jpg" alt="" loading="lazy" decoding="async"><img class="f-sh s2" src="assets/design/d05.jpg" alt="" loading="lazy" decoding="async"></div>
             <i class="f-scan" aria-hidden="true"></i><i class="f-streak" aria-hidden="true"></i>
-            <a class="f-front" href="#projet/bytes" aria-label="BYTES-CORP">
+            <a class="f-front" href="#projet/bytes">
               <span class="f-top"><span class="f-num"><b>02</b> / <i class="f-total">05</i></span><span class="f-tag" data-fr="Entreprise tech">Tech company</span></span>
               <span class="f-main"><span class="f-h">BYTES-CORP</span><span class="f-line" data-fr="Une application de support IT et les temps forts d’une entreprise tech.">An IT support app and the highlights of a tech company.</span></span>
               <span class="f-foot"><span class="f-cnt" data-fr="2 catégories · 3 projets">2 categories · 3 projects</span><span class="f-go"><span class="f-go-t" data-fr="Ouvrir le dossier">Open folder</span><i class="f-go-a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span></span>
@@ -1065,7 +1070,7 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
             <div class="f-back"></div>
             <div class="f-sheets"><img class="f-sh s0" src="assets/design/d02.jpg" alt="" loading="lazy" decoding="async"><img class="f-sh s1" src="assets/design/d13.jpg" alt="" loading="lazy" decoding="async"><img class="f-sh s2" src="assets/design/d17.jpg" alt="" loading="lazy" decoding="async"></div>
             <i class="f-scan" aria-hidden="true"></i><i class="f-streak" aria-hidden="true"></i>
-            <a class="f-front" href="#projet/eureka" aria-label="EUREKA">
+            <a class="f-front" href="#projet/eureka">
               <span class="f-top"><span class="f-num"><b>03</b> / <i class="f-total">05</i></span><span class="f-tag" data-fr="Agence d’immigration · Douala">Immigration agency · Douala</span></span>
               <span class="f-main"><span class="f-h">EUREKA</span><span class="f-line" data-fr="Visas, études et emplois à l’étranger : des visuels qui donnent envie de partir.">Visas, studies and jobs abroad: visuals that make people want to go.</span></span>
               <span class="f-foot"><span class="f-cnt" data-fr="2 catégories · 7 projets">2 categories · 7 projects</span><span class="f-go"><span class="f-go-t" data-fr="Ouvrir le dossier">Open folder</span><i class="f-go-a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span></span>
@@ -1083,7 +1088,7 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
             <div class="f-back"></div>
             <div class="f-sheets"><img class="f-sh s0" src="assets/design/d31.jpg" alt="" loading="lazy" decoding="async"><img class="f-sh s1" src="assets/design/d04.jpg" alt="" loading="lazy" decoding="async"><img class="f-sh s2" src="assets/design/d12.jpg" alt="" loading="lazy" decoding="async"></div>
             <i class="f-scan" aria-hidden="true"></i><i class="f-streak" aria-hidden="true"></i>
-            <a class="f-front" href="#projet/thrust" aria-label="THRUST TECHNO">
+            <a class="f-front" href="#projet/thrust">
               <span class="f-top"><span class="f-num"><b>04</b> / <i class="f-total">05</i></span><span class="f-tag" data-fr="Thrust Techno Corporation">Thrust Techno Corporation</span></span>
               <span class="f-main"><span class="f-h">THRUST TECHNO</span><span class="f-line" data-fr="Des cartes de visite intelligentes, une gamme entière à lancer.">Smart business cards: a whole range to launch.</span></span>
               <span class="f-foot"><span class="f-cnt" data-fr="1 catégorie · 3 projets">1 category · 3 projects</span><span class="f-go"><span class="f-go-t" data-fr="Ouvrir le dossier">Open folder</span><i class="f-go-a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span></span>
@@ -1101,7 +1106,7 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
             <div class="f-back"></div>
             <div class="f-sheets"><img class="f-sh s0" src="assets/design/d08.jpg" alt="" loading="lazy" decoding="async"></div>
             <i class="f-scan" aria-hidden="true"></i><i class="f-streak" aria-hidden="true"></i>
-            <a class="f-front" href="#projet/speed" aria-label="SPEED HIGH-TECH">
+            <a class="f-front" href="#projet/speed">
               <span class="f-top"><span class="f-num"><b>05</b> / <i class="f-total">05</i></span><span class="f-tag" data-fr="Speed High-Tech">Speed High-Tech</span></span>
               <span class="f-main"><span class="f-h">SPEED HIGH-TECH</span><span class="f-line" data-fr="Octobre rose : sensibiliser avec douceur.">Pink October: raising awareness, gently.</span></span>
               <span class="f-foot"><span class="f-cnt" data-fr="1 catégorie · 1 projet">1 category · 1 project</span><span class="f-go"><span class="f-go-t" data-fr="Ouvrir le dossier">Open folder</span><i class="f-go-a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span></span>
@@ -1554,7 +1559,7 @@ window.__pj={open,close,go};
             <button type="button" data-k="react">App.jsx</button>
             <button type="button" data-k="laravel">api.php</button>
           </div>
-          <pre class="cb-code" aria-label="Code"><code id="cbCode"></code><i class="cb-caret"></i></pre>
+          <pre class="cb-code"><code id="cbCode"></code><i class="cb-caret"></i></pre>
           <div class="cb-status"><span id="cbLang">Dart · Flutter</span><span id="cbPos">Ln 1, Col 1</span><span class="ok">● <span data-fr="Compilé">Compiled</span></span></div>
         </div>
         <div class="cb-preview" id="cbPrev">
@@ -2960,7 +2965,7 @@ window.__callOpen=open;})();
     i18n.forEach(el => { el.innerHTML = lang==='fr' ? el.dataset.fr : el.dataset.en; });
     const b = document.getElementById('langBtn');
     b.textContent = lang==='fr' ? 'EN' : 'FR';
-    b.setAttribute('aria-label', lang==='fr' ? 'Switch to English' : 'Passer en français');
+    setTimeout(()=>b.setAttribute('aria-label', b.textContent.trim()+' · '+(lang==='fr' ? 'Switch to English' : 'Passer en français')));
     langHooks.forEach(f => f());
   }
   document.getElementById('langBtn').onclick = () => { lang = lang==='fr' ? 'en' : 'fr'; try{ localStorage.setItem('lang', lang); }catch(e){} applyLang(); };
@@ -3589,6 +3594,13 @@ window.__callOpen=open;})();
   langHooks.push(() => { tick(); lbl.textContent = slides()[si][0]; ttl.textContent = slides()[si][1]; });
   applyLang();
 })();
+</script>
+<script>
+(()=>{const fix=()=>{const fr=document.documentElement.lang==='fr';
+document.querySelectorAll('[role=tablist]>button').forEach(b=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',b.classList.contains('on')||b.classList.contains('active')||b.getAttribute('aria-pressed')==='true'?'true':'false')});
+document.querySelectorAll('a[data-tip]').forEach(a=>{if(!a.textContent.trim())a.setAttribute('aria-label',fr?(a.dataset.tipFr||a.dataset.tip):a.dataset.tip)});
+document.querySelectorAll('h4').forEach(h=>{let p=h.previousElementSibling,ok=false;const sec=h.closest('section,header,footer,div');if(sec&&!sec.querySelector('h3')){h.setAttribute('role','heading');h.setAttribute('aria-level','3')}})};
+fix();new MutationObserver(fix).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
 </script>
 </body>
 </html>
