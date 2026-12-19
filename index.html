@@ -1593,15 +1593,11 @@ window.__pj={open,close,go};
                 </ul></div></div></div>
           </div>
           <div class="pv pv-laravel">
-            <div class="term2" data-ln="1"><div class="bb"><i></i><i></i><i></i><span>GET /api/projects</span></div>
-<pre data-ln="999">HTTP/1.1 <b class="g">200 OK</b>
-{
-  <span class="k">"data"</span>: [
-    { <span class="k">"name"</span>: <span class="s">"NFM Avocats"</span>, <span class="k">"stack"</span>: <span class="s">"WordPress"</span> },
-    { <span class="k">"name"</span>: <span class="s">"BytesDesk"</span>,  <span class="k">"stack"</span>: <span class="s">"React + Laravel"</span> }
-  ],
-  <span class="k">"author"</span>: <span class="s">"Harissone"</span>
-}</pre></div>
+            <div class="term2 api" data-ln="1"><div class="bb"><i></i><i></i><i></i><span>api.local:8000</span></div>
+              <div class="rq" data-ln="2"><em class="m">GET</em><span>/api/projects</span><b class="st-ok" data-ln="10">200 OK · <span class="cnt" data-to="42">42</span> ms</b><b class="st-wait" data-fr="Envoi…">Sending…</b></div>
+              <div class="sql" data-ln="7"><span class="lb">SQL</span><code>select name, stack from projects order by created_at desc</code></div>
+<pre class="js"><span data-ln="3">{</span><span data-ln="4">  <span class="k">"data"</span>: [</span><span data-ln="5">    { <span class="k">"name"</span>: <span class="s">"NFM Avocats"</span>,</span><span data-ln="5">      <span class="k">"stack"</span>: <span class="s">"WordPress"</span> },</span><span data-ln="5">    { <span class="k">"name"</span>: <span class="s">"BytesDesk"</span>,</span><span data-ln="5">      <span class="k">"stack"</span>: <span class="s">"React + Laravel"</span> }</span><span data-ln="7">  ],</span><span data-ln="8">  <span class="k">"author"</span>: <span class="s">"Harissone"</span></span><span data-ln="9">}</span></pre>
+              <div class="hd" data-ln="10"><span>application/json</span><span>2 items</span><span>312 B</span></div></div>
           </div>
         </div>
       </div>
@@ -2258,7 +2254,15 @@ document.querySelectorAll('.pc-media').forEach(m=>{
 .up{margin-left:4px;vertical-align:super;font:700 9px var(--font);font-style:normal;color:#18a957}
 .bars2 i{position:relative}.bars2 i::after{content:attr(data-d);position:absolute;bottom:-15px;left:0;right:0;text-align:center;font:600 9px var(--font);color:#999;font-style:normal}
 html[lang=fr] .bars2 i::after{content:attr(data-df)}
-.cb-status{white-space:nowrap;gap:14px}@media(max-width:860px){.cb-preview{min-height:520px!important}}@media(max-width:400px){.dash{gap:6px;padding:10px}.dash .kpi{padding:8px}.dash .kpi b{font-size:17px}.kpi small{font-size:10px}.tl li{font-size:10px;grid-template-columns:34px 1fr auto}}.app{grid-template-columns:34px minmax(0,1fr)}#cbLang{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cb-status{white-space:nowrap;gap:14px}.phone{overflow:hidden}.ph-card>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph-btn{flex:none}@media(max-width:860px){.phone{height:410px;gap:8px}.ph-map{height:74px}}
+.api .rq{display:flex;align-items:center;gap:8px;margin:12px 12px 0;padding:8px 10px;border-radius:10px;background:#16161d;font:12px ui-monospace,Menlo,monospace;color:#cfd0da}
+.api .m{font-style:normal;font-weight:700;color:#28c840;background:rgba(40,200,64,.12);border-radius:6px;padding:2px 6px}
+.api .rq b{margin-left:auto;font-weight:600;font-size:11px;white-space:nowrap}.api .st-ok{color:#28c840}.api .st-wait{color:#febc2e}
+.api .st-ok.in~.st-wait{display:none}.api .st-ok:not(.in){display:none}
+.api .sql{margin:8px 12px 0;display:flex;gap:8px;align-items:flex-start;font:10.5px/1.5 ui-monospace,Menlo,monospace;color:#9a9aa6}
+.api .sql .lb{color:#c792ff;font-weight:700}.api .sql code{white-space:normal}
+.api pre.js{white-space:pre;overflow:hidden;font-size:11.5px;padding:12px 16px}.api pre.js>span{display:block}
+.api .hd{display:flex;gap:12px;padding:8px 14px 12px;font:10px ui-monospace,Menlo,monospace;color:#7d7e8a;border-top:1px solid rgba(255,255,255,.06)}@media(max-width:860px){.cb-preview{min-height:520px!important}}@media(max-width:400px){.dash{gap:6px;padding:10px}.dash .kpi{padding:8px}.dash .kpi b{font-size:17px}.kpi small{font-size:10px}.tl li{font-size:10px;grid-template-columns:34px 1fr auto}}.app{grid-template-columns:34px minmax(0,1fr)}#cbLang{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bars2{padding-bottom:20px!important;height:96px!important}
 .bars2 i{animation:none}.bars2.in i{animation:bg2 1.1s cubic-bezier(.22,1,.36,1) both}.bars2.in i:nth-child(2){animation-delay:.06s}.bars2.in i:nth-child(3){animation-delay:.12s}.bars2.in i:nth-child(4){animation-delay:.18s}.bars2.in i:nth-child(5){animation-delay:.24s}.bars2.in i:nth-child(6){animation-delay:.3s}
 .tl{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
@@ -3061,7 +3065,7 @@ html[data-theme=dark] .fm-tg:hover,html[data-theme=dark] .fm-cta:hover{backgroun
 <style>
 /* design-tool scene on phones: floating chips stay inside the window, cursor label never cut */
 @media (max-width:720px){
- .craft .fl.cmt{bottom:2%;right:2%;max-width:62%}
+ .craft .fl.cmt{bottom:2%;right:2%;max-width:70%;white-space:normal}.craft .fl.cmt>span{min-width:0}.craft .fl.cmt span span{white-space:normal;overflow-wrap:anywhere}
  .craft .fl.pal{left:-2%;bottom:16%}
  .craft #curMe b{position:absolute;right:2px;left:auto;top:-26px;margin:0;border-radius:6px}
  .craft{width:min(100%,41svh)!important}
