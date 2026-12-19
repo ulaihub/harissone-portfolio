@@ -1630,13 +1630,9 @@ window.__pj={open,close,go};
           </div>
         </fieldset>
         <fieldset data-k="budget">
-          <legend><code>03</code> <span data-fr="Budget envisagé">Planned budget</span></legend>
-          <div class="br-ch">
-            <button type="button" data-v="s" data-fr="Moins de 300 000 F">Under 300,000 F</button>
-            <button type="button" data-v="m" data-fr="300 000 – 1 000 000 F">300,000 – 1,000,000 F</button>
-            <button type="button" data-v="l" data-fr="Plus de 1 000 000 F">Over 1,000,000 F</button>
-            <button type="button" data-v="tbd" data-fr="À discuter">Let’s discuss</button>
-          </div>
+          <legend><code>03</code> <span data-fr="Budget envisagé">Planned budget</span>
+            <span class="br-cur" role="group" aria-label="Currency"><button type="button" data-c="XAF">FCFA</button><button type="button" data-c="EUR">€</button><button type="button" data-c="USD">$</button><button type="button" data-c="CAD">$CA</button></span></legend>
+          <div class="br-ch" id="brBud"></div>
         </fieldset>
         <fieldset class="br-txt">
           <legend><code>04</code> <span data-fr="Vous et votre idée">You and your idea</span></legend>
@@ -1693,6 +1689,10 @@ window.__pj={open,close,go};
 .br-go:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(45,224,255,.35);background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff,#2de0ff);color:#fff}
 .br-go:disabled{opacity:.35;cursor:not-allowed}.br-pr{color:#8a5cff}.br-go:not(:disabled):hover .br-pr{color:#fff}
 .br-hint{margin:10px 0 0;font-size:12px;color:rgba(232,230,255,.45);text-align:center}
+.br-cur{margin-left:auto;display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.br-cur button{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.55);background:none;border:0;padding:6px 8px;border-radius:6px;cursor:pointer}
+.br-cur button[aria-pressed=true]{background:#8a5cff;color:#fff}
+.br-form legend{flex-wrap:wrap}
 @media(max-width:860px){.br-go{font-size:12px;letter-spacing:.02em;white-space:nowrap;padding:16px 10px}.br-grid{grid-template-columns:1fr}.br-form{border-right:0;border-bottom:1px solid rgba(255,255,255,.07);padding:22px 18px}.br-code pre{padding:20px 16px;font-size:12.5px}.br-run{padding:0 16px 20px}.br-txt{grid-template-columns:1fr}.br-tabs span{display:none}.brief{padding-left:16px;padding-right:16px}}
 </style>
 <script>
@@ -1701,9 +1701,25 @@ const pre=document.getElementById('brPre'),go=document.getElementById('brGo'),go
 const nm=document.getElementById('brName'),co=document.getElementById('brCo'),idea=document.getElementById('brIdea');
 const fr=()=>document.documentElement.lang==='fr',T=(f,e)=>fr()?f:e;
 const S={type:[],time:null,budget:null};let prev='';
+const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return''}})();
+const CAN=/^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Whitehorse|Yellowknife|Iqaluit)/;
+let cur=tz.startsWith('Africa/')?'XAF':CAN.test(tz)?'CAD':tz.startsWith('Europe/')?'EUR':'USD';
+try{const c=localStorage.getItem('brCur');if(c)cur=c}catch(e){}
+const nf=n=>n.toLocaleString(fr()?'fr-FR':'en-US').replace(/\u202f|\u00a0/g,' ');
+const fmt=n=>{if(cur==='XAF')return n>=1e6?(nf(n/1e6)+(fr()?' M':'M')):nf(n);return nf(n)};
+const sym=()=>({XAF:' FCFA',EUR:' €',USD:' US$',CAD:' $CA'})[cur];
+const TIERS={XAF:[5e5,15e5,5e6,15e6],INT:[1000,3000,8000,25000]};
+const bud=document.getElementById('brBud');
+function tiers(){const t=TIERS[cur==='XAF'?'XAF':'INT'],y=sym();
+ const L=[['t4',T('Plus de ','Over ')+fmt(t[3])+y],['t3',fmt(t[2])+' – '+fmt(t[3])+y],['t2',fmt(t[1])+' – '+fmt(t[2])+y],['t1',fmt(t[0])+' – '+fmt(t[1])+y],['tbd',T('À discuter','Let’s discuss')]];
+ bud.innerHTML=L.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S.budget===v}">${l}</button>`).join('');
+ bud.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.budget=S.budget===b.dataset.v?null:b.dataset.v;bud.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.budget));render()});
+ form.querySelectorAll('.br-cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur))}
+form.querySelectorAll('.br-cur button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;try{localStorage.setItem('brCur',cur)}catch(e){}tiers();render()});
+tiers();
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const lab=(k,v)=>{const b=form.querySelector(`[data-k="${k}"] [data-v="${v}"]`);return b?b.textContent.replace(/^[^\p{L}\d]+/u,'').trim():v};
-form.querySelectorAll('fieldset[data-k]').forEach(fs=>{const k=fs.dataset.k,multi=fs.hasAttribute('data-multi');
+form.querySelectorAll('fieldset[data-k]:not([data-k=budget])').forEach(fs=>{const k=fs.dataset.k,multi=fs.hasAttribute('data-multi');
  fs.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const v=b.dataset.v;
   if(multi){const i=S[k].indexOf(v);i<0?S[k].push(v):S[k].splice(i,1);b.setAttribute('aria-pressed',i<0)}
   else{S[k]=S[k]===v?null:v;fs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S[k]))}render()}})});
@@ -1742,7 +1758,7 @@ go.onclick=()=>{if(go.disabled)return;
  const url='https://wa.me/237620172768?text='+encodeURIComponent(lines.join('\n'));
  goT.textContent=T('déploiement…','deploying…');bar.style.width='100%';
  setTimeout(()=>{window.open(url,'_blank','noopener');render()},650)};
-new MutationObserver(()=>{prev='';render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(()=>{prev='';tiers();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 render();})();
 </script>
 
