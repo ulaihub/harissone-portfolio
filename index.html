@@ -1769,6 +1769,7 @@ render();})();
         <span class="eyebrow"><i class="dot"></i><span data-fr="Me retrouver">Find me</span></span>
         <h2 class="h2" data-fr="Restons en contact.">Let’s stay in touch.</h2>
       </div>
+      <a class="cv-dl" href="assets/cv-harissone-fares-en.pdf" data-cv download><span class="cv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg></span><span class="cv-t"><b data-fr="Télécharger mon CV">Download my CV</b><small>cv-harissone-fares.pdf · A4</small></span><code>$ curl -O cv.pdf</code></a>
       <div class="social-list">
         <a class="srow rv" href="https://www.instagram.com/winterflye/" target="_blank" rel="noopener"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-instagram"/></svg></i></i><b>Instagram</b><span>@winterflye</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
         <a class="srow rv" href="https://www.linkedin.com/in/harissone/" target="_blank" rel="noopener"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-linkedin"/></svg></i></i><b>LinkedIn</b><span>Harissone</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
@@ -1904,7 +1905,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 const line=(h,c='l')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight;return d};
 const link=(label,run)=>`<span class="k" data-run="${esc(run)}">${label}</span>`;
 const C={
- help:()=>[['work',t('projects','projets')],['about',t('who I am','qui je suis')],['services',t('what I do','ce que je fais')],['stack',t('my tools','mes outils')],['socials',t('where to find me','où me trouver')],['hire',t('start a project on WhatsApp','lancer un projet sur WhatsApp')],['open &lt;n&gt;',t('open project n','ouvrir le projet n')],['theme',t('light / dark','clair / sombre')],['lang',t('français / english','english / français')],['ask &lt;question&gt;',t('ask me anything','posez une question')],['clear',t('clear the screen','effacer l’écran')]].forEach(([c,d])=>line(`<div class="row"><span></span><span>${link(c,c.split(' ')[0])}</span><span class="dim">${d}</span></div>`)),
+ help:()=>[['work',t('projects','projets')],['about',t('who I am','qui je suis')],['services',t('what I do','ce que je fais')],['stack',t('my tools','mes outils')],['socials',t('where to find me','où me trouver')],['hire',t('start a project on WhatsApp','lancer un projet sur WhatsApp')],['cv',t('download my CV','télécharger mon CV')],['open &lt;n&gt;',t('open project n','ouvrir le projet n')],['theme',t('light / dark','clair / sombre')],['lang',t('français / english','english / français')],['ask &lt;question&gt;',t('ask me anything','posez une question')],['clear',t('clear the screen','effacer l’écran')]].forEach(([c,d])=>line(`<div class="row"><span></span><span>${link(c,c.split(' ')[0])}</span><span class="dim">${d}</span></div>`)),
  work:()=>{projects.forEach((p,i)=>line(`<div class="row"><span>${String(i+1).padStart(2,'0')}</span><span>${link(p[0],'open '+(i+1))}</span><span class="dim">${p[1]()}</span></div>`));line(t('<span class="dim">Type</span> open 2 <span class="dim">or click a name.</span>','<span class="dim">Tapez</span> open 2 <span class="dim">ou cliquez sur un nom.</span>'))},
  open:a=>{const n=parseInt(a,10);const p=projects[n-1]||projects.find(x=>x[0].toLowerCase().startsWith((a||'').toLowerCase()));if(!a||!p)return line(t('Usage: open 1 … open 5','Utilisation : open 1 … open 5'),'dim');
    line(t('Opening ','Ouverture de ')+'<b>'+p[0]+'</b>…','dim');
@@ -1913,6 +1914,7 @@ const C={
  services:()=>{line(t('Mobile apps · Web apps · Websites · UI/UX design · Graphic design · Maintenance','Apps mobiles · Apps web · Sites web · Design UI/UX · Design graphique · Maintenance'));line(link(t('→ see the services section','→ voir la section services'),'goto services'))},
  stack:()=>line('Flutter · Kotlin · React · Laravel · WordPress · Figma · Photoshop · Illustrator'),
  socials:()=>[['Instagram','https://www.instagram.com/winterflye/','@winterflye'],['LinkedIn','https://www.linkedin.com/in/harissone','in/harissone'],['GitHub','https://github.com/harissonefares','harissonefares'],['WhatsApp',WA,'+237 620 17 27 68'],[t('Phone','Téléphone'),'tel:+237640114064','+237 640 11 40 64']].forEach(([n,u,h])=>line(`<div class="row"><span></span><span>${n}</span><span><a href="${u}" target="_blank" rel="noopener">${h}</a></span></div>`)),
+ cv:()=>{line(t('Downloading the CV…','Téléchargement du CV…'),'dim');const a=document.createElement('a');a.href='assets/cv-harissone-fares-'+(document.documentElement.lang==='fr'?'fr':'en')+'.pdf';a.download='';document.body.appendChild(a);a.click();a.remove()},
  hire:()=>{line(t('Great! Opening WhatsApp with a message ready…','Super ! J’ouvre WhatsApp avec un message prêt…'));window.open(WA+'?text='+encodeURIComponent(t('Hello Harissone, I saw your portfolio and I have a project: ','Bonjour Harissone, j’ai vu votre portfolio et j’ai un projet : ')),'_blank','noopener')},
  theme:()=>{setTheme(theme==='dark'?'light':'dark');line(t('Theme: ','Thème : ')+'<b>'+(theme==='dark'?t('dark','sombre'):t('light','clair'))+'</b>','dim')},
  lang:()=>{document.getElementById('langBtn').click();line(t('Language: English','Langue : français'),'dim')},
@@ -2504,6 +2506,7 @@ html[lang=fr] .pipe a::after{content:attr(data-tip-fr)}
         <a href="#services"><span>Services</span><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
         <a href="#contact"><span>Contact</span><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
       </nav>
+      <a class="fm-cv" href="assets/cv-harissone-fares-en.pdf" data-cv download><span data-fr="↓ Télécharger mon CV">↓ Download my CV</span></a>
       <a class="fm-cta" href="https://wa.me/237620172768" target="_blank" rel="noopener"><span data-fr="Écrivez-moi sur WhatsApp">Message me on WhatsApp</span></a>
     </div>
   </div>
@@ -2651,6 +2654,25 @@ window.__caseInit=box=>{
  bs.forEach((b,i)=>{b.style.transitionDelay=(i%2)*.1+'s';io.observe(b)});ks.forEach(k=>io.observe(k));
  box.querySelector('.cs-go').onclick=()=>{window.__pj&&window.__pj.close();setTimeout(()=>document.getElementById('brief')?.scrollIntoView({behavior:'smooth'}),900)};
 };})();
+</script>
+
+<style>
+.cv-dl{display:flex;align-items:center;gap:16px;margin:34px 0 10px;padding:14px 18px 14px 14px;border-radius:18px;text-decoration:none;color:#e8e6ff;background:#0d0d14;border:1px solid rgba(138,92,255,.3);box-shadow:0 14px 40px rgba(40,20,90,.18);max-width:560px;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.cv-dl:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(138,92,255,.35)}
+.cv-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#ff5fc8,#8a5cff,#3d7bff)}
+.cv-ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cv-dl:hover .cv-ic svg{animation:cvb .8s ease-in-out infinite}@keyframes cvb{50%{transform:translateY(3px)}}
+.cv-t{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.cv-t b{font:600 16px/1.2 var(--font,Inter,system-ui);color:#fff}.cv-t small{font:500 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.5)}
+.cv-dl code{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#7dffb2;white-space:nowrap}
+@media(max-width:600px){.cv-dl code{display:none}}
+.fm-cv{display:block;margin-top:14px;padding:13px;border-radius:16px;text-align:center;color:inherit;text-decoration:none;border:1px solid rgba(0,0,0,.15);font:500 15px/1 var(--font,Inter,system-ui);opacity:0;transition:opacity .35s .26s,border-color .2s}
+html[data-theme=dark] .fm-cv{border-color:rgba(255,255,255,.2)}
+.fm.open .fm-cv{opacity:1}.fm-cv:hover{border-color:#8a5cff;color:#8a5cff}
+.fm-cv+.fm-cta{margin-top:10px}
+</style>
+<script>
+(()=>{const set=()=>{const L=document.documentElement.lang==='fr'?'fr':'en';document.querySelectorAll('[data-cv]').forEach(a=>{a.href='assets/cv-harissone-fares-'+L+'.pdf';a.setAttribute('download','CV-Harissone-Fares-'+L.toUpperCase()+'.pdf')})};
+set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();
 </script>
 
 <script>
