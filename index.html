@@ -1784,7 +1784,7 @@ ms.forEach((m,i)=>{m.onmouseenter=()=>hl(i,1);m.onmouseleave=()=>hl(i,0)});})();
 .br-dots{display:flex;gap:7px}.br-dots i{width:11px;height:11px;border-radius:50%;background:#ff5fc8}.br-dots i:nth-child(2){background:#8a5cff}.br-dots i:nth-child(3){background:#2de0ff}
 .br-tabs{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden}.br-tabs>*{padding:6px 12px;border-radius:8px;color:rgba(232,230,255,.45);white-space:nowrap}.br-tabs b{background:rgba(255,255,255,.07);color:#fff;font-weight:500}
 .br-st{display:flex;align-items:center;gap:7px;color:rgba(232,230,255,.6)}.br-st i{width:7px;height:7px;border-radius:50%;background:#febc2e;box-shadow:0 0 8px #febc2e}
-.br-st.ok i{background:#7dffb2;box-shadow:0 0 8px #7dffb2}.br-st em{font-style:normal}
+.br-st.br-ready i{background:#7dffb2;box-shadow:0 0 8px #7dffb2}.br-st em{font-style:normal}
 .br-grid{display:grid;grid-template-columns:1.05fr .95fr}
 .br-form{padding:26px 26px 30px;display:flex;flex-direction:column;gap:24px;border-right:1px solid rgba(255,255,255,.07)}
 .br-form fieldset{border:0;margin:0;padding:0}
@@ -1883,7 +1883,7 @@ function render(){
  const now=L,old=prev?prev.split('\n'):[];[...pre.children].forEach((el,i)=>{if(prev&&now[i]!==old[i])el.classList.add('new')});prev=now.join('\n');
  const done=[S.type.length>0,!!S.time,!!S.budget,!!nm.value.trim(),!!idea.value.trim()].filter(Boolean).length;
  bar.style.width=(done/5*100)+'%';
- const ok=S.type.length>0&&nm.value.trim();go.disabled=!ok;st.classList.toggle('ok',ok);st.querySelector('em').textContent=ok?T('compilé ✓','compiled ✓'):T('en attente','waiting');
+ const ok=S.type.length>0&&nm.value.trim();go.disabled=!ok;st.classList.toggle('br-ready',ok);st.querySelector('em').textContent=ok?T('compilé ✓','compiled ✓'):T('en attente','waiting');
  goT.textContent=T('npm run envoyer --whatsapp','npm run send --whatsapp');
  hint.textContent=ok?T('Ouvre WhatsApp avec votre message prêt. Rien n’est envoyé sans vous.','Opens WhatsApp with your message ready. Nothing is sent without you.'):T('Il manque au moins le type de projet et votre nom.','At least the project type and your name are needed.');
 }
