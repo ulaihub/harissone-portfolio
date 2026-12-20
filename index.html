@@ -3130,7 +3130,7 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-cv]'
  catch(err){if(err&&err.code&&err.code!=='declined')window.open(a.href,'_blank','noopener')}},true);})();
 </script>
 <!-- ═════════ RECRUITER MODE: the whole profile in 30 seconds ═════════ -->
-<button type="button" class="rc-pill" id="rcPill" aria-haspopup="dialog"><i class="rc-bolt">⚡</i><span data-fr="Pressé ? L’essentiel en 30 s">In a hurry? The essentials in 30 s</span></button>
+<button type="button" class="rc-pill" id="rcPill" aria-haspopup="dialog"><i class="rc-bolt">⚡</i><span class="rc-lg" data-fr="Pressé ? L’essentiel en 30 s">In a hurry? The essentials in 30 s</span><span class="rc-sh" data-fr="L’essentiel · 30 s">Essentials · 30 s</span><span class="rc-xs">30 s</span></button>
 <div class="rc" id="rc" hidden role="dialog" aria-modal="true" aria-labelledby="rcH">
   <div class="rc-back" data-rc-x></div>
   <div class="rc-win">
@@ -3167,6 +3167,7 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-cv]'
 </div>
 <style>
 .rc-pill{position:fixed;right:20px;bottom:20px;z-index:150;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;border:1px solid rgba(138,92,255,.45);background:rgba(18,18,22,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#e9e9ee;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.rc-sh,.rc-xs{display:none}@media(max-width:700px){.rc-lg{display:none}.rc-sh{display:inline}}@media(max-width:360px){.rc-sh{display:none}.rc-xs{display:inline}}
 .rc-pill.show{opacity:1;transform:none;pointer-events:auto}.rc-pill:hover{box-shadow:0 10px 30px rgba(138,92,255,.4)}
 .rc-bolt{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ff5fc8,#8a5cff,#3d7bff);font-size:12px}
 html.booting .rc-pill{display:none}
