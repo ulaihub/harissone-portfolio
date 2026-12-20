@@ -1,0 +1,4 @@
+const { chromium, devices } = require('playwright');(async()=>{const b=await chromium.launch();
+for(const [n,o,l] of [['d',{viewport:{width:1440,height:900}},'fr'],['m',devices['iPhone 13'],'fr'],['me',devices['iPhone 13'],'en']]){const c=await b.newContext(o);const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));await p.addInitScript(l=>{sessionStorage.hfBoot='1';localStorage.lang=l},l);await p.goto('http://localhost:8765/#projet/tara/plateforme');await p.waitForTimeout(2500);const m=await p.$('.pa.lap');await m.scrollIntoViewIfNeeded();await p.waitForTimeout(1200);await m.screenshot({path:'lap-'+n+'-0.png'});
+await p.evaluate(()=>{const s=document.querySelector('.pa.lap .pa-sc');s.scrollTo({left:s.clientWidth*2})});await p.waitForTimeout(900);await m.screenshot({path:'lap-'+n+'-1.png'});
+console.log(n,er,await p.$$eval('.pa-c',e=>e.map(x=>x.textContent)));await c.close()}await b.close()})();

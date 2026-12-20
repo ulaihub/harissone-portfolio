@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · Page introuvable · Harissone Fares</title><meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png"><meta name="theme-color" content="#0d0d14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{display:grid;place-items:center;padding:20px;font-family:Inter,system-ui,sans-serif;color:#e8e6ff;background:radial-gradient(70% 60% at 85% 0,rgba(138,92,255,.25),transparent 60%),radial-gradient(60% 50% at 0 100%,rgba(255,95,200,.18),transparent 60%),#07070c;overflow:hidden}
+.big{position:fixed;inset:auto 0 -8vw 0;text-align:center;font:800 clamp(160px,38vw,520px)/1 Inter,sans-serif;letter-spacing:-.06em;background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff,#2de0ff);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.13;pointer-events:none;user-select:none}
+.win{position:relative;width:min(560px,100%);border-radius:22px;overflow:hidden;background:#0d0d14;border:1px solid rgba(138,92,255,.3);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.bar{position:relative;display:flex;align-items:center;padding:14px 16px;background:linear-gradient(#1c1c27,#15151f);border-bottom:1px solid rgba(255,255,255,.07);font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(232,230,255,.7)}
+.mac{display:flex;gap:8px}.mac i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.mac i:nth-child(2){background:#febc2e}.mac i:nth-child(3){background:#28c840}
+.bar b{position:absolute;left:50%;transform:translateX(-50%);font-weight:500}
+pre{margin:0;padding:24px 22px 8px;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;color:rgba(232,230,255,.85);min-height:190px}
+.p{color:#8a5cff}.e{color:#ff6b8a}.c{color:rgba(232,230,255,.45)}.g{color:#7dffb2}
+.cur{display:inline-block;width:8px;height:16px;vertical-align:-3px;background:#2de0ff;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.act{display:flex;flex-wrap:wrap;gap:10px;padding:14px 22px 24px}
+.act a{flex:1 1 180px;text-align:center;padding:15px;border-radius:14px;text-decoration:none;color:#fff;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.22)}
+.act a:first-child{background:linear-gradient(90deg,#ff5fc8,#8a5cff,#3d7bff);border-color:transparent}.act a:hover{border-color:#8a5cff}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+</style></head><body>
+<div class="big" aria-hidden="true">404</div>
+<main class="win">
+  <div class="bar"><span class="mac"><i></i><i></i><i></i></span><b>~/harissone</b></div>
+  <pre id="t" aria-live="polite"></pre>
+  <div class="act"><a href="/" id="home">← Retour au site</a><a href="/#brief" id="proj">Lancer un projet</a></div>
+</main>
+<script>
+const en=!/^fr/i.test(navigator.language||'fr')&&localStorage.getItem('lang')!=='fr';
+const path=location.pathname.replace(/[<>&]/g,'');
+if(en){document.documentElement.lang='en';document.title='404 · Page not found · Harissone Fares';home.textContent='← Back to the site';proj.textContent='Start a project'}
+const L=en?[['p','$ '],['','cd '+path+'\n'],['e','error 404: '],['','this page does not exist (or not anymore).\n'],['c','// Maybe a typo in the address?\n'],['p','$ '],['','ls ~/harissone\n'],['g','projects/  case-studies/  reviews/  contact/\n'],['p','$ ']]
+:[['p','$ '],['','cd '+path+'\n'],['e','erreur 404 : '],['','cette page n’existe pas (ou plus).\n'],['c','// Une faute de frappe dans l’adresse ?\n'],['p','$ '],['','ls ~/harissone\n'],['g','projets/  etudes-de-cas/  avis/  contact/\n'],['p','$ ']];
+const t=document.getElementById('t'),fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(async()=>{for(const [c,s] of L){const sp=document.createElement('span');if(c)sp.className=c;t.appendChild(sp);for(const ch of s){sp.textContent+=ch;if(!fast)await new Promise(r=>setTimeout(r,c==='g'||c==='c'?12:28))}}
+const k=document.createElement('span');k.className='cur';t.appendChild(k)})();
+</script>
+</body></html>
