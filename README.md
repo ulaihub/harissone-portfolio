@@ -13,6 +13,7 @@ English and French (button at the top right).
 Upload `index.html` and the `assets` folder as they are to any static host
 (GitHub Pages, Netlify, Vercel, or the `public_html` folder of a web host).
 
-## To do
+## Project memory
 
-- Replace `assets/work-web.jpg` and `assets/work-design.jpg` (placeholders) with real screenshots and designs.
+See `MEMOIRE.md` (in French): decisions, rules, what is on the site and what comes next.
+Sources and tests are in `_source/`.
