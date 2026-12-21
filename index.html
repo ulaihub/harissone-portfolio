@@ -2370,7 +2370,6 @@ document.querySelectorAll('.pc-media').forEach(m=>{
 
 <!-- ═════════ CODE + DESIGN FEEL: live code band, inspect mode, compiling titles, design handles ═════════ -->
 <div id="insTip" aria-hidden="true"></div>
-<div id="selBox" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span></div>
 <style>
 .pj-mob.apps{flex-direction:column;align-items:center;text-align:center}.pj-mob.apps .pm-txt{max-width:560px}
 .pa.lap{flex-basis:100%;width:100%;max-width:860px;margin-top:20px}.pa.lap .pa-w{width:100%}
@@ -2531,12 +2530,6 @@ html.inspect body{background-image:linear-gradient(90deg,rgba(138,92,255,.07) 1p
 #insTip b{color:#ff5fc8}#insTip em{font-style:normal;color:#2de0ff}#insTip i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid rgba(255,255,255,.3)}
 html.inspect #insTip.show{display:block}
 
-/* ---- design handles on hover ---- */
-#selBox{position:fixed;z-index:120;pointer-events:none;border:1.5px solid #8a5cff;display:none;border-radius:2px;transition:left .15s,top .15s,width .15s,height .15s}
-#selBox.show{display:block}
-#selBox i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid #8a5cff;transform:translate(-50%,-50%)}
-#selBox i:nth-child(1){left:0;top:0}#selBox i:nth-child(2){left:100%;top:0}#selBox i:nth-child(3){left:0;top:100%}#selBox i:nth-child(4){left:100%;top:100%}
-#selBox span{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);background:#8a5cff;color:#fff;font:600 11px ui-monospace,Menlo,monospace;padding:3px 8px;border-radius:6px;white-space:nowrap}
 
 /* ---- compiling titles ---- */
 .pc-main h3.compiling{font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important;letter-spacing:-.04em}
@@ -2546,7 +2539,7 @@ html.inspect #insTip.show{display:block}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const root=document.documentElement;
-['insTip','selBox'].forEach(id=>document.body.appendChild(document.getElementById(id)));
+['insTip'].forEach(id=>document.body.appendChild(document.getElementById(id)));
 
 /* ===== live code band ===== */
 const S={
@@ -2685,18 +2678,6 @@ if(fine)addEventListener('pointermove',e=>{if(!root.classList.contains('inspect'
   tip.classList.add('show');const x=Math.min(e.clientX+16,innerWidth-tip.offsetWidth-10),y=Math.min(e.clientY+18,innerHeight-tip.offsetHeight-10);
   tip.style.left=x+'px';tip.style.top=y+'px'},{passive:true});
 
-/* ===== design handles: Figma-like selection box over images and cards ===== */
-const box=document.getElementById('selBox'),lbl=box.querySelector('span');let target=null;
-const place=()=>{if(!target)return;const r=target.getBoundingClientRect();Object.assign(box.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
-  lbl.textContent=(target.dataset.name||'Frame')+'  '+Math.round(r.width)+' × '+Math.round(r.height)};
-if(fine&&!reduce){
-  const named=[['.f-front','Folder'],['.f-sheets','Images'],['.pc-media','Image'],['.svc','Card'],['.cb-preview','Preview'],['.phone','iPhone'],['.card-glass','Card']];
-  named.forEach(([s,n])=>document.querySelectorAll(s).forEach(el=>{el.dataset.name=n;
-    el.addEventListener('pointerenter',()=>{target=el;place();box.classList.add('show')});
-    el.addEventListener('pointerleave',()=>{if(target===el){target=null;box.classList.remove('show')}})}));
-  addEventListener('scroll',place,{passive:true});
-  (function tick(){if(target)place();requestAnimationFrame(tick)})();
-}
 })();
 </script>
 
