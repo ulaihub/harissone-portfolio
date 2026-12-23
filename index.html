@@ -2271,7 +2271,7 @@ new MutationObserver(()=>{if(!T.hidden)chipsDraw()}).observe(root,{attributes:tr
 <canvas id="fxBg" aria-hidden="true"></canvas>
 <div id="cur" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"></i></div>
 <style>
-#fxBg{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.55;mix-blend-mode:screen}
+#fxBg{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.55;mix-blend-mode:screen;transition:opacity .4s}#fxBg.off{opacity:0!important}
 html:not([data-theme=dark]) #fxBg{mix-blend-mode:multiply;opacity:.4}
 @media (hover:none){#fxBg{mix-blend-mode:normal!important}}
 #cur{display:none}
@@ -2329,8 +2329,10 @@ if(!reduce){
     const n=Math.round(Math.min(70,innerWidth*innerHeight/22000)*(fine?1:.5));
     P=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*dpr,vy:(Math.random()-.5)*.25*dpr,r:(Math.random()*1.6+.6)*dpr,c:cols[i%4]}))};
   size();addEventListener('resize',size);addEventListener('load',size);setTimeout(size,600);
-  let vis=true;document.addEventListener('visibilitychange',()=>vis=!document.hidden);
-  (function draw(ts){requestAnimationFrame(draw);if(!vis||(!fine&&ts-lastF<33))return;lastF=ts;ctx.clearRect(0,0,W,H);
+  let vis=true,inF=false;document.addEventListener('visibilitychange',()=>vis=!document.hidden);
+  /* pause while the stacked folders fill the screen or a project is open: they hide the background anyway */
+  const fs=document.querySelector('.fstack');if(fs)new IntersectionObserver(es=>{inF=es[0].isIntersecting;cv.classList.toggle('off',inF)},{rootMargin:'-35% 0px -35% 0px'}).observe(fs);
+  (function draw(ts){requestAnimationFrame(draw);if(!vis||inF||document.body.classList.contains('pj-open')||(!fine&&ts-lastF<33))return;lastF=ts;ctx.clearRect(0,0,W,H);
     const mx=mouse.x*dpr,my=mouse.y*dpr,R=160*dpr;
     for(const p of P){
       if(fine&&mouse.in){const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);if(d<R*1.6){p.vx+=dx/d*.012*dpr;p.vy+=dy/d*.012*dpr}}
