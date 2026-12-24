@@ -3831,8 +3831,15 @@ html[data-theme=dark] .fm-tg:hover,html[data-theme=dark] .fm-cta:hover{backgroun
       return {la:Math.asin(Math.max(-1,Math.min(1,v[2]))), lo:Math.atan2(v[1],v[0]), d};
     };
     const line = (pts) => { let d='', on=false; for (const [x,y,z] of pts){ if (z>0){ d += (on?'L':'M')+x.toFixed(1)+' '+y.toFixed(1); on=true; } else on=false; } return d; };
+    // two layers: the map is redrawn only when the scroll moves it, the small moving parts every frame
+    G.innerHTML = '<g></g><g></g>'; const GS = G.firstChild, GA = G.lastChild; let done = [], rot = 0, lastP = -1;
+    c4._anim = () => { let h = '';
+      { const [x,y,z] = proj(pins[0].la,pins[0].lo,rot); if (z>0){ const t=(performance.now()/1600)%1; for (const k of [t,(t+.5)%1]) h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(6+k*34).toFixed(1)}" fill="none" stroke="#ff5fc8" stroke-width="2" opacity="${((1-k)*.8*Math.min(1,z*3)).toFixed(2)}"/>`; } }
+      for (const [i,pts] of done){ const t=((performance.now()/2600)+i*.21)%1, q=pts[Math.round(t*(pts.length-1))]; if (q && q[2]>0) h += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.2" fill="#fff" stroke="#2de0ff" stroke-width="1.6"/>`; }
+      GA.innerHTML = h; };
     c4._upd = p => {
-      const rot = -.45 + p*.95; // Africa/Europe in front, then swing west towards Canada
+      if (p === lastP) return c4._anim(); lastP = p; done = [];
+      rot = -.45 + p*.95; // Africa/Europe in front, then swing west towards Canada
       let h = '';
       // graticule
       let gd = '';
@@ -3840,11 +3847,15 @@ html[data-theme=dark] .fm-tg:hover,html[data-theme=dark] .fm-cta:hover{backgroun
       for (let lo=0; lo<360; lo+=30){ const pts=[]; for (let la=-90; la<=90; la+=6) pts.push(proj(la*D2R, lo*D2R, rot)); gd += line(pts); }
       h += `<path d="${gd}" fill="none" stroke="rgba(61,123,255,.2)" stroke-width="1"/>`;
       // dots
-      for (const [la,lo,land] of dots){ const [x,y,z] = proj(la,lo,rot); if (z<=0) continue;
-        if (land){ const c = la>0.5 ? '#8a5cff' : la>-0.15 ? '#3d7bff' : '#2d9fe0'; h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+z*1.5).toFixed(2)}" fill="${c}" opacity="${(.25+z*.65).toFixed(2)}"/>`; }
-        else h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.6+z*.7).toFixed(2)}" fill="#2a4fb8" opacity="${(.08+z*.18).toFixed(2)}"/>`; }
-      // Douala beacon: expanding rings, timed by scroll and by the clock
-      { const [x,y,z] = proj(pins[0].la,pins[0].lo,rot); if (z>0){ const t=(performance.now()/1600)%1; for (const k of [t,(t+.5)%1]) h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(6+k*34).toFixed(1)}" fill="none" stroke="#ff5fc8" stroke-width="2" opacity="${((1-k)*.8*Math.min(1,z*3)).toFixed(2)}"/>`; } }
+      // dots grouped by colour and depth: about 20 shapes instead of 1,300 circles
+      { const B = {}, NB = 5;
+        for (const [la,lo,land] of dots){ const [x,y,z] = proj(la,lo,rot); if (z<=0) continue;
+          const q = Math.min(NB-1, Math.floor(z*NB)), zq = (q+.5)/NB, c = land ? (la>0.5 ? 0 : la>-0.15 ? 1 : 2) : 3, k = c*NB+q;
+          const r = land ? 1+zq*1.5 : .6+zq*.7;
+          (B[k] ||= []).push(`M${(x-r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2*r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2*r).toFixed(2)} 0`); }
+        const COL = ['#8a5cff','#3d7bff','#2d9fe0','#2a4fb8'];
+        for (const k in B){ const c = Math.floor(k/NB), zq = (k%NB+.5)/NB, op = c<3 ? .25+zq*.65 : .08+zq*.18;
+          h += `<path d="${B[k].join('')}" fill="${COL[c]}" opacity="${op.toFixed(2)}"/>`; } }
       // arcs, each one drawn in as its moment arrives
       routes.forEach(([a,b],i)=>{
         const k = clamp01((p - .12 - i*.07)/.16); if (!k) return;
@@ -3855,11 +3866,11 @@ html[data-theme=dark] .fm-tg:hover,html[data-theme=dark] .fm-cta:hover{backgroun
         const last = pts[pts.length-1], prev = pts[Math.max(0,pts.length-2)];
         if (k<1 && last[2]>0){ const ang = Math.atan2(last[1]-prev[1], last[0]-prev[0])*180/Math.PI;
           h += `<g transform="translate(${last[0].toFixed(1)} ${last[1].toFixed(1)}) rotate(${ang.toFixed(1)})"><path d="M9 0L-6 -6L-3 0L-6 6Z" fill="#fff" stroke="#8a5cff" stroke-width="1.6" stroke-linejoin="round"/></g>`; }
-        else if (k>=1){ const t=((performance.now()/2600)+i*.21)%1, idx=Math.round(t*(pts.length-1)), q=pts[idx]; if (q && q[2]>0) h += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.2" fill="#fff" stroke="#2de0ff" stroke-width="1.6"/>`; }
+        else if (k>=1) done.push([i,pts]);
       });
       // city points
       pins.forEach(pn=>{ const [x,y,z]=proj(pn.la,pn.lo,rot); if (z>0) h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#fff" stroke="#3d7bff" stroke-width="2.5" opacity="${Math.min(1,z*3).toFixed(2)}"/>`; });
-      G.innerHTML = h;
+      GS.innerHTML = h; c4._anim();
       // flag badges follow their cities
       const s = box.offsetWidth/560;
       pins.forEach((pn,i)=>{
