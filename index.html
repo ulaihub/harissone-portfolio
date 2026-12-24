@@ -980,8 +980,8 @@ addEventListener('resize',()=>{if(!done){size();if(phase===2)pts=logoPts()}});
                 <i class="mnotch"></i>
                 <div class="mhd step" style="--at:.62"><i></i><span data-fr="Bonjour 👋">Hello 👋</span><em></em></div>
                 <div class="mbal step" style="--at:.65"><small data-fr="Ventes du jour">Today’s sales</small><strong>125 000 F</strong><svg viewBox="0 0 100 30"><path d="M0 26 L15 20 L30 22 L45 12 L60 15 L75 6 L100 9"/></svg></div>
-                <div class="mrow step" style="--at:.68"><i style="--c:#ff5fc8"></i><span></span><em>+ 5 000</em></div>
-                <div class="mrow step" style="--at:.70"><i style="--c:#2de0ff"></i><span></span><em>+ 12 500</em></div>
+                <div class="mrow step" style="--at:.68"><i style="--c:#ff5fc8"></i><span><b>Akwa</b><small data-fr="Il y a 2 min">2 min ago</small></span><em>+ 5 000</em></div>
+                <div class="mrow step" style="--at:.70"><i style="--c:#2de0ff"></i><span><b>Bonapriso</b><small data-fr="Il y a 9 min">9 min ago</small></span><em>+ 12 500</em></div>
                 <div class="mbtn step" style="--at:.73" data-fr="Nouvelle commande">New order</div>
               </div>
             </div>
@@ -2886,7 +2886,7 @@ if(!reduce){const C=['#ff5fc8','#8a5cff','#3d7bff','#2de0ff','#ffffff'];
 .mbal svg{display:block;width:100%;height:16px;margin-top:3px}
 .mbal path{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-dasharray:140;stroke-dashoffset:calc(140 - clamp(0, (var(--p) - .65) * 8, 1) * 140)}
 .mrow{display:flex;align-items:center;gap:6px;padding:6px;border-radius:9px;background:rgba(255,255,255,.06)}
-.mrow i{width:14px;height:14px;border-radius:5px;background:var(--c)}.mrow span{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
+.mrow i{width:14px;height:14px;border-radius:5px;background:var(--c)}.mrow span{flex:1;display:flex;flex-direction:column;gap:1px;line-height:1.15;overflow:hidden}.mrow b{font-size:7.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrow small{font-size:6.5px;color:rgba(255,255,255,.55);white-space:nowrap}
 .mrow em{font-style:normal;font-size:7.5px;font-weight:600;color:#7dffb2}
 .mbtn{margin-top:auto;border-radius:10px;padding:7px;text-align:center;font-size:8.5px;font-weight:700;color:#0b0b0d;background:#fff}
 .mflow{position:absolute;left:14px;top:44px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -2902,7 +2902,7 @@ if(!reduce){const C=['#ff5fc8','#8a5cff','#3d7bff','#2de0ff','#ffffff'];
 .bar i{display:block;height:100%;width:calc(clamp(0, (var(--p) - .76) * 10, 1) * 100%);border-radius:inherit;background:linear-gradient(90deg,#ff5fc8,#8a5cff,#2de0ff);box-shadow:0 0 12px #2de0ff}
 .ok{position:absolute;left:14px;right:10px;bottom:12px;display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:#fff}
 .ok svg{flex:0 0 22px;height:22px;border-radius:50%;background:#22c55e;padding:4px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 0 16px rgba(34,197,94,.7)}
-@media (max-width:900px){.mflow{display:none}.out.out2{grid-template-rows:118px 100px}.mph{width:52%;right:10px;top:10px;padding:16px 7px 7px;gap:5px}.mrow:nth-of-type(4){display:none}.aa{font-size:34px}.sw i{width:22px;height:22px}.cl{font-size:9.5px;top:32px}.bar{top:50px}.ok{font-size:9.5px}.ok svg{flex-basis:18px;height:18px;padding:3px}}
+@media (max-width:900px){.mflow{display:none}.out.out2{grid-template-rows:118px 100px}.mph{width:52%;right:10px;top:10px;padding:16px 7px 7px;gap:5px}.mrow:nth-of-type(4){display:none}.mrow i{display:none}.mrow{padding:5px 6px}.aa{font-size:34px}.sw i{width:22px;height:22px}.cl{font-size:9.5px;top:32px}.bar{top:50px}.ok{font-size:9.5px}.ok svg{flex-basis:18px;height:18px;padding:3px}}
 @media (prefers-reduced-motion:reduce){.out2>div::before{animation:none}}
 </style>
 <style>
